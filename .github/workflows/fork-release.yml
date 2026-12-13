@@ -87,7 +87,9 @@ jobs:
         run: |
           VER=${{ steps.ver.outputs.ver }}
           # Upstream manifest (version list + changelog) with the downloads pointing at this fork
-          sed "s#github.com/$UP/electriceel#github.com/$GITHUB_REPOSITORY#g" up.json > electriceel_stable.json
+          # (the upstream mirror URLs are dropped: they would serve upstream's APK, signed with another key)
+          jq '.package |= map_values(map(select(contains("github.com/'"$UP"'/"))))' up.json \
+            | sed "s#github.com/$UP/electriceel#github.com/$GITHUB_REPOSITORY#g" > electriceel_stable.json
           D=electriceel/smarttubetv/build/outputs/apk/ststable/release
           ls "$D"/*_${VER}_armeabi-v7a.apk "$D"/*_${VER}_arm64-v8a.apk
           gh release delete "$VER" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true

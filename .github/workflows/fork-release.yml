@@ -11,6 +11,9 @@ on:
         description: 'Rebuild even if this version is already released'
         type: boolean
         default: false
+      notes:
+        description: 'Changelog of a forced rebuild, lines separated by |'
+        default: 'Fork update'
 
 concurrency: fork-release
 
@@ -29,11 +32,18 @@ jobs:
           VER=$(jq -r '.package["downloadUrlList_armeabi-v7a"][0]' up.json | sed -E 's#.*/download/([^/]+)/.*#\1#')
           [ -n "$VER" ] || exit 1
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
-          if gh release view "$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && [ "${{ inputs.force }}" != "true" ]; then
-            echo "$VER already released"; echo "build=false" >> "$GITHUB_OUTPUT"
+          # Fork versions: upstream VER, then VER.1, VER.2... for fork-only rebuilds (the app compares dotted
+          # numbers, so VER.1 > VER and the app offers it; the next upstream version is higher than any of them)
+          LAST=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName -q '.[].tagName' \
+            | sed -nE "s/^${VER//./\\.}(\.([0-9]+))?$/\2/p" | sed 's/^$/0/' | sort -n | tail -1)
+          if [ -z "$LAST" ]; then
+            FVER=$VER; echo "build=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ inputs.force }}" = "true" ]; then
+            FVER=$VER.$((LAST + 1)); echo "build=true" >> "$GITHUB_OUTPUT"
           else
-            echo "build=true" >> "$GITHUB_OUTPUT"
+            FVER=$VER; echo "$VER already released"; echo "build=false" >> "$GITHUB_OUTPUT"
           fi
+          echo "fver=$FVER" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v5
         if: steps.ver.outputs.build == 'true'
@@ -80,19 +90,27 @@ jobs:
             echo "storeFile=$PWD/key.jks"
           } > keystore.properties
           chmod +x gradlew
+          # Fork version (not committed): what the app compares to offer the update
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${{ steps.ver.outputs.fver }}\"/" smarttubetv/build.gradle
           ./gradlew :smarttubetv:assembleStstableRelease
 
       - name: Publish release
         if: steps.ver.outputs.build == 'true'
         run: |
           VER=${{ steps.ver.outputs.ver }}
-          # Upstream manifest (version list + changelog) with the downloads pointing at this fork
-          # (the upstream mirror URLs are dropped: they would serve upstream's APK, signed with another key)
-          jq '.package |= map_values(map(select(contains("github.com/'"$UP"'/"))))' up.json \
-            | sed "s#github.com/$UP/electriceel#github.com/$GITHUB_REPOSITORY#g" > electriceel_stable.json
+          FVER=${{ steps.ver.outputs.fver }}
+          NOTES='${{ inputs.notes }}'
+          # Upstream manifest (version list + changelog), downloads pointing at this fork's release (upstream's
+          # mirrors would serve its APK, signed with another key), plus an entry for a fork-only version
+          B=https://github.com/$GITHUB_REPOSITORY/releases/download/$FVER/ElectricEel_stable_${FVER}
+          jq --arg f "$FVER" --arg v "$VER" --arg n "${NOTES:-Fork update}" --arg b "$B" '
+              .package = {"downloadUrlList_arm64-v8a": [$b + "_arm64-v8a.apk"],
+                          "downloadUrlList_armeabi-v7a": [$b + "_armeabi-v7a.apk"],
+                          "downloadUrlList": [$b + "_armeabi-v7a.apk"]}
+              | if $f != $v then .[$f] = {versionCode: .[$v].versionCode, changelog: ($n | split("|"))} else . end' up.json > electriceel_stable.json
           D=electriceel/smarttubetv/build/outputs/apk/ststable/release
-          ls "$D"/*_${VER}_armeabi-v7a.apk "$D"/*_${VER}_arm64-v8a.apk
-          gh release delete "$VER" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$VER" "$D"/*_${VER}_armeabi-v7a.apk "$D"/*_${VER}_arm64-v8a.apk electriceel_stable.json \
-            --repo "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" --title "$VER (fork)" \
-            --notes "Upstream $VER plus the fork's patches (clock / quality info in controls bar)."
+          ls "$D"/*_${FVER}_armeabi-v7a.apk "$D"/*_${FVER}_arm64-v8a.apk
+          gh release delete "$FVER" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$FVER" "$D"/*_${FVER}_armeabi-v7a.apk "$D"/*_${FVER}_arm64-v8a.apk electriceel_stable.json \
+            --repo "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" --title "$FVER (fork)" \
+            --notes "Upstream $VER plus the fork's patches."

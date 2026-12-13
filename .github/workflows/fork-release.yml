@@ -1,0 +1,96 @@
+name: Fork release (follow upstream)
+
+# Every 3 h: when upstream publishes a new stable release, merge its tag into this branch
+# (which carries the fork's patches), build, sign with the fork's key and publish.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if this version is already released'
+        type: boolean
+        default: false
+
+concurrency: fork-release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      UP: cygnusx-1-org
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+    steps:
+      - name: Latest upstream version
+        id: ver
+        run: |
+          # The version the upstream app itself would update to (manifest is written after the upload)
+          curl -fsSL "https://raw.githubusercontent.com/$UP/electriceel/master/updates/electriceel_stable.json" -o up.json
+          VER=$(jq -r '.package["downloadUrlList_armeabi-v7a"][0]' up.json | sed -E 's#.*/download/([^/]+)/.*#\1#')
+          [ -n "$VER" ] || exit 1
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          if gh release view "$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && [ "${{ inputs.force }}" != "true" ]; then
+            echo "$VER already released"; echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.ver.outputs.build == 'true'
+        with:
+          path: electriceel
+          fetch-depth: 0
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Merge upstream release
+        if: steps.ver.outputs.build == 'true'
+        working-directory: electriceel
+        run: |
+          VER=${{ steps.ver.outputs.ver }}
+          git config user.name "fork-bot"; git config user.email "fork-bot@users.noreply.github.com"
+          git fetch "https://github.com/$UP/electriceel.git" "refs/tags/$VER:refs/tags/up-$VER"
+          # A conflict fails the job (GitHub e-mails it): resolve the patch by hand, then re-run
+          git merge --no-edit "up-$VER"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Sibling repos at the same tag
+        if: steps.ver.outputs.build == 'true'
+        run: |
+          for R in MediaServiceCore SharedModules; do
+            git clone -q --depth 1 --branch "${{ steps.ver.outputs.ver }}" "https://github.com/$UP/$R.git" "$R" \
+              || git clone -q --depth 1 "https://github.com/$UP/$R.git" "$R"
+          done
+
+      - uses: actions/setup-java@v4
+        if: steps.ver.outputs.build == 'true'
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Build signed release
+        if: steps.ver.outputs.build == 'true'
+        working-directory: electriceel
+        run: |
+          echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > "$PWD/key.jks"
+          {
+            echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}"
+            echo "keyAlias=${{ secrets.ALIAS }}"
+            echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
+            echo "storeFile=$PWD/key.jks"
+          } > keystore.properties
+          chmod +x gradlew
+          ./gradlew :smarttubetv:assembleStstableRelease
+
+      - name: Publish release
+        if: steps.ver.outputs.build == 'true'
+        run: |
+          VER=${{ steps.ver.outputs.ver }}
+          # Upstream manifest (version list + changelog) with the downloads pointing at this fork
+          sed "s#github.com/$UP/electriceel#github.com/$GITHUB_REPOSITORY#g" up.json > electriceel_stable.json
+          D=electriceel/smarttubetv/build/outputs/apk/ststable/release
+          ls "$D"/*_${VER}_armeabi-v7a.apk "$D"/*_${VER}_arm64-v8a.apk
+          gh release delete "$VER" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$VER" "$D"/*_${VER}_armeabi-v7a.apk "$D"/*_${VER}_arm64-v8a.apk electriceel_stable.json \
+            --repo "$GITHUB_REPOSITORY" --target "${{ github.ref_name }}" --title "$VER (fork)" \
+            --notes "Upstream $VER plus the fork's patches (clock / quality info in controls bar)."

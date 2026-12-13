@@ -964,19 +964,6 @@ public final class ModernColorScheme {
         return color(context, R.attr.modernAccent, R.color.modern_progress);
     }
 
-    /**
-     * Logo of the top bar, 0 when the scheme hides it (OLED).
-     */
-    public static int logo(Context context) {
-        TypedValue value = new TypedValue();
-
-        if (context.getTheme().resolveAttribute(R.attr.modernLogo, value, true)) {
-            return value.resourceId;
-        }
-
-        return R.mipmap.app_logo_semi_red;
-    }
-
     public static int drawable(Context context, int attr, int defaultResId) {
         TypedValue value = new TypedValue();
 

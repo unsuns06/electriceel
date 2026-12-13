@@ -512,16 +512,12 @@ public class ModernBrowseFragment extends Fragment implements BrowseView, Modern
         Drawable bridgeIcon = Utils.getDrawable(getContext(), splashPresenter.getBridgePackageName(), "app_icon");
         ImageView logo = mTopBar.findViewById(R.id.modern_top_bar_logo);
 
-        // Logo of the color scheme, none on the OLED schemes (like the classic interface)
-        int logoResId = ModernColorScheme.logo(getContext());
-
+        // Only a bridge app's icon is shown: the app logo is gone on every scheme
         if (bridgeIcon != null) {
             logo.setImageDrawable(bridgeIcon);
-        } else if (logoResId != 0) {
-            logo.setImageResource(logoResId);
         }
 
-        logo.setVisibility(bridgeIcon != null || logoResId != 0 ? View.VISIBLE : View.GONE);
+        logo.setVisibility(bridgeIcon != null ? View.VISIBLE : View.GONE);
     }
 
     // Rail

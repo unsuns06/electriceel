@@ -553,12 +553,10 @@ public class BrowseFragment extends BrowseSupportFragment implements BrowseView 
             return;
         }
 
-        int appLogoRes = Helpers.getThemeAttr(getContext(), R.attr.appLogo);
-
         Drawable bridgeIcon = Utils.getDrawable(getContext(), splashPresenter.getBridgePackageName(), "app_icon");
 
-        // Top right corner logo
-        setBadgeDrawable(bridgeIcon != null ? bridgeIcon : appLogoRes > 0 ? ContextCompat.getDrawable(getContext(), appLogoRes) : null);
+        // Top right corner: only a bridge app's icon, no app logo
+        setBadgeDrawable(bridgeIcon);
     }
 
     /**

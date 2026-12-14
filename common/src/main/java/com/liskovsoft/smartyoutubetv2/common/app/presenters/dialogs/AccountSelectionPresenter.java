@@ -131,7 +131,7 @@ public class AccountSelectionPresenter extends BasePresenter<Void> {
      * @return null for None (no account)
      */
     @Nullable
-    static Account getSelected(List<Account> accounts) {
+    public static Account getSelected(List<Account> accounts) {
         for (Account account : accounts) {
             if (account.isSelected()) {
                 return account;
@@ -148,7 +148,7 @@ public class AccountSelectionPresenter extends BasePresenter<Void> {
      * @param current null for None
      */
     @Nullable
-    static Account getNext(List<Account> accounts, @Nullable Account current, boolean isNoneHidden) {
+    public static Account getNext(List<Account> accounts, @Nullable Account current, boolean isNoneHidden) {
         int nextIndex = accounts.indexOf(current) + 1;
 
         if (nextIndex < accounts.size()) {

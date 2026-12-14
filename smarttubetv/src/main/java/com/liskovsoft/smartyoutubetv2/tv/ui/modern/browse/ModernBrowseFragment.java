@@ -48,6 +48,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.CrashRestorer;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager.AccountChangeListener;
+import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AiSListFilterData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.ChannelGroupFilterData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.CollaborationsData;
@@ -549,12 +550,27 @@ public class ModernBrowseFragment extends Fragment implements BrowseView, Modern
 
     @Override
     public void onAccountClicked() {
-        MediaServiceManager.instance().loadAccounts(this::showAccountPicker);
+        // As in the Classic skin: one click goes to the next account, then None
+        MediaServiceManager.instance().loadAccounts(accounts -> {
+            if (accounts == null || accounts.isEmpty()) {
+                AccountSettingsPresenter.instance(getContext()).show();
+                return;
+            }
+
+            Account current = AccountSelectionPresenter.getSelected(accounts);
+            Account next = AccountSelectionPresenter.getNext(accounts, current, AccountsData.instance(getContext()).isNoneAccountHidden());
+
+            if (next == current) {
+                AccountSettingsPresenter.instance(getContext()).show();
+            } else {
+                applyAccount(next);
+            }
+        });
     }
 
     @Override
     public void onAccountLongClicked() {
-        AccountSettingsPresenter.instance(getContext()).show();
+        MediaServiceManager.instance().loadAccounts(this::showAccountPicker);
     }
 
     @Override
@@ -722,6 +738,21 @@ public class ModernBrowseFragment extends Fragment implements BrowseView, Modern
         return false;
     }
 
+    private void applyAccount(@Nullable Account account) {
+        Account selected = MediaServiceManager.instance().getSelectedAccount();
+        AccountSelectionPresenter.instance(getContext()).selectAccount(account);
+
+        // The top of the sidebar, not the section shown before
+        if (!Helpers.equals(account, selected)) {
+            // The new account's sidebar is its own
+            mPresenter.selectTopSection();
+        } else if (mRailModel.size() > 0 && mRailModel.get(0).getId() != mSectionId) {
+            // The same account: as a click in the rail, the section left keeps its position (shown again,
+            // the top would load again)
+            selectSection(0, true);
+        }
+    }
+
     private void showAccountPicker(List<Account> accounts) {
         if (getView() == null) {
             return;
@@ -733,19 +764,7 @@ public class ModernBrowseFragment extends Fragment implements BrowseView, Modern
             mAccountPicker.setListener(new ModernAccountPickerView.Listener() {
                 @Override
                 public void onAccountSelected(@Nullable Account account) {
-                    Account selected = MediaServiceManager.instance().getSelectedAccount();
-                    AccountSelectionPresenter.instance(getContext()).selectAccount(account);
-
-                    // The top of the sidebar, not the section shown before
-                    if (!Helpers.equals(account, selected)) {
-                        // The new account's sidebar is its own
-                        mPresenter.selectTopSection();
-                    } else if (mRailModel.size() > 0 && mRailModel.get(0).getId() != mSectionId) {
-                        // The same account: as a click in the rail, the section left keeps its position (shown again,
-                        // the top would load again)
-                        selectSection(0, true);
-                    }
-
+                    applyAccount(account);
                     hideAccountPicker();
                 }
 

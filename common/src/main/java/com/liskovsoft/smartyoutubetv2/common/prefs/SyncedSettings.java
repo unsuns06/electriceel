@@ -244,6 +244,7 @@ public final class SyncedSettings {
         add("player.skipShorts", 59, Type.BOOL, "Skip Shorts");
         add("player.seekUiHideTimeoutMs", 65, Type.INT, "Hide the seek bar and preview after (ms)");
         whole("player.subtitleSentences", SentenceSubtitlesData.class.getSimpleName(), "Subtitles one sentence at a time");
+        whole("player.secondSubtitles", SecondSubtitlesData.class.getSimpleName(), "Second subtitles");
         whole("player.captionStyles", CaptionStylesData.class.getSimpleName(), "Caption colors and placement");
         // The corner clocks shown with the controls only (Electric Eel)
         section("Player", PlayerClockData.class.getSimpleName(), true);
@@ -390,7 +391,8 @@ public final class SyncedSettings {
         serviceWhole("content.searchHistory", ServiceProfileData.SEARCH_TAGS, "Search history");
 
         section("Remote control", RemoteControlData.DEVICE_LINK_DATA, false);
-        // Not: 2 device link (the device's), 6 last video, 7 connected before
+        // Not: 2 device link (the device's), 6 last video, 7 connected before, 8 the cast list (DIAL) and 9 its name there (the
+        // device's)
         add("remote.finishOnDisconnect", 3, Type.BOOL, "Close on disconnect");
         add("remote.connectMessages", 4, Type.BOOL, "Connection messages");
         add("remote.remoteHistoryDisabled", 5, Type.BOOL, "History off for remote videos");

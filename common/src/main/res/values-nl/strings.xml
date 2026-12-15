@@ -25,6 +25,8 @@
   <string name="video_max_quality">Automatisch (max. kwaliteit)</string>
   <string name="audio_max_quality">Automatisch (max. kwaliteit)</string>
   <string name="subtitles_disabled">Geen ondertiteling</string>
+  <string name="subtitle_original">Oorspronkelijke taal · %s</string>
+  <string name="subtitle_auto_dub">%s (automatisch nagesynchroniseerd)</string>
   <string name="auto_frame_rate">Automatische framerate</string>
   <string name="frame_rate_correction">Corrigeer fps:\n%s</string>
   <string name="category_background_playback">Afspelen op achtergrond</string>
@@ -371,6 +373,7 @@
   <string name="msg_servers_unreachable">De servers van deze video zijn nu niet bereikbaar vanaf dit netwerk. Opnieuw proberen…</string>
   <string name="msg_too_slow_for_format">De verbinding (%s) is te traag voor de gekozen kwaliteit. Kies een lagere om hem af te spelen.</string>
   <string name="msg_too_slow_for_minimum">De verbinding (%1$s) is te traag voor de minimale resolutie (%2$s). Verlaag die in de video-instellingen van de speler om deze video af te spelen.</string>
+  <string name="msg_drops_at_minimum">%1$s op %2$s laat beelden vallen op dit apparaat. %3$s zou soepel spelen, maar ligt onder de minimale resolutie (%4$s): verlaag die in de video-instellingen van de speler, of verlaag de snelheid.</string>
   <string name="msg_drops_at_pick">De gekozen kwaliteit verliest beelden op dit apparaat (%s): er wordt een lagere afgespeeld. Kies hem opnieuw om hem te houden.</string>
   <string name="msg_server_unreachable">De videoserver is niet bereikbaar: %s. YouTube zelf antwoordt, dus je netwerk, een proxy of een VPN blokkeert hem misschien. Opnieuw proberen…</string>
   <string name="msg_attestation_wall">YouTube heeft deze video op elke client gestopt om te controleren dat je geen bot bent. Probeer het later opnieuw.</string>
@@ -724,6 +727,8 @@
   <string name="finish_on_disconnect">Voltooi de app nadat de telefoon/tablet is losgekoppeld</string>
   <string name="update_error">Update fout</string>
   <string name="update_try_again_later">probeer het later opnieuw</string>
+  <string name="update_not_enough_space">Te weinig ruimte voor de update: %1$s vrij, ongeveer %2$s nodig. Maak ruimte vrij en probeer opnieuw.</string>
+  <string name="update_downloading">Update downloaden…</string>
   <string name="disable_screensaver">Schermbeveiliging uitschakelen</string>
   <string name="description_not_found">Beschrijving niet gevonden</string>
   <string name="proxy_port_hint">Proxy poort</string>
@@ -1066,6 +1071,7 @@
   <string name="hide_opened_videos_desc">Elke video met voortgang, hoe weinig ook, in de feeds. Niet in zoekresultaten, kanalen, Geschiedenis, Later bekijken, Afspeellijsten of Mijn video\'s.</string>
   <string name="hide_unwanted_content">Ongewenste inhoud verbergen</string>
   <string name="hide_watched_from_home">Verberg bekeken video\'s van Home</string>
+  <string name="remote_control_dial">Tonen in YouTube cast-lijst (DIAL)</string>
   <string name="remote_control_permission">Achtergrond Afstandsbediening vereist Overlay-machtiging</string>
   <string name="login_from_browser">Inloggen via browser</string>
   <string name="disable_remote_history">Geschiedenis uitschakelen bij gebruik van afstandsbediening</string>
@@ -1410,6 +1416,8 @@
     <string name="mute_censored_words_desc">Dempt de woorden die de automatische ondertiteling van YouTube als [ __ ] toont, met ondertiteling aan of uit. Alleen bij video\'s met automatische ondertiteling.</string>
     <string name="subtitle_sentences">Eén zin tegelijk</string>
     <string name="subtitle_sentences_desc">Toont elke zin in zijn geheel, vanaf het begin tot de volgende begint. Automatische ondertiteling zonder leestekens wordt bij de pauzes gesplitst. Niet bij livestreams.</string>
+    <string name="second_subtitles">Tweede ondertiteling</string>
+    <string name="second_subtitles_failed">De tweede ondertiteling kan niet worden geladen: %s</string>
     <string name="caption_styles">Kleuren en plaats van ondertiteling</string>
     <string name="caption_styles_desc">Toont de kleuren, cursief en plaatsen van de ondertiteling, zoals een kleur per spreker. Vanzelf aan voor ondertiteling die ze heeft.</string>
     <string name="player_end_screen">Eindschermkaarten tonen</string>

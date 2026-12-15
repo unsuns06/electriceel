@@ -25,6 +25,7 @@ import com.google.android.exoplayer2.source.MediaSourceEventListener.MediaLoadDa
 import com.google.android.exoplayer2.source.MediaSource;
 import com.google.android.exoplayer2.source.MergingMediaSource;
 import com.google.android.exoplayer2.source.TrackGroupArray;
+import com.google.android.exoplayer2.text.Subtitle;
 import com.google.android.exoplayer2.source.sabr.SabrInitParts;
 import com.google.android.exoplayer2.source.sabr.SabrMediaSource;
 import com.google.android.exoplayer2.source.sabr.SabrSegmentTimes;
@@ -42,6 +43,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.LiveEdge;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.Connections;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.FormatAttempts;
+import com.liskovsoft.smartyoutubetv2.common.diagnostics.HeapContents;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.LastState;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.LoadErrors;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.MainThreadHolds;
@@ -67,6 +69,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameRateMeter;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameStepper;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.KeyframeResume;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.RangeMuter;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SentenceSubtitles;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.TunnelingFallback;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.VolumeBooster;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.ExoFormatItem;
@@ -194,6 +197,16 @@ public class ExoPlayerController implements Player.EventListener {
      */
     @Nullable
     private DebugInfoMediaCodecVideoRenderer mVideoRenderer;
+    /**
+     * Of the player set (see setSentenceSubtitles): its text renderer's decoders
+     */
+    @Nullable
+    private SentenceSubtitles mSentenceSubtitles;
+    /**
+     * Shown under the first subtitles (see #setSecondSubtitles), kept for the players created after
+     */
+    @Nullable
+    private Subtitle mSecondSubtitles;
     /**
      * What the video surface tells the display (see #setVideoFrameRateHint), till the player is released
      */
@@ -601,6 +614,7 @@ public class ExoPlayerController implements Player.EventListener {
             sample.stalls = FormatAttempts.getStalls();
             sample.stallMs = FormatAttempts.getStallMs();
             sample.longestStallMs = FormatAttempts.getLongestStallMs();
+            sample.longestUnfailedStallMs = FormatAttempts.getLongestUnfailedStallMs();
             sample.playedMs = FormatAttempts.getPlayedMs();
 
             if (mAudioClockInfo != null) {
@@ -1638,6 +1652,30 @@ public class ExoPlayerController implements Player.EventListener {
     }
 
     /**
+     * The decoders of the text renderer of the player set with {@link #setPlayer(SimpleExoPlayer)} (see
+     * CustomOverridesRenderersFactory#getSentenceSubtitles): they show the second subtitles (see #setSecondSubtitles)
+     */
+    public void setSentenceSubtitles(@Nullable SentenceSubtitles sentenceSubtitles) {
+        mSentenceSubtitles = sentenceSubtitles;
+
+        if (sentenceSubtitles != null && mSecondSubtitles != null) {
+            sentenceSubtitles.setSecond(mSecondSubtitles);
+        }
+    }
+
+    /**
+     * A second subtitle file shown under the first subtitles, at once (see SecondSubtitles), null for none. Kept for the players
+     * created after.
+     */
+    public void setSecondSubtitles(@Nullable Subtitle subtitle) {
+        mSecondSubtitles = subtitle;
+
+        if (mSentenceSubtitles != null) {
+            mSentenceSubtitles.setSecond(subtitle);
+        }
+    }
+
+    /**
      * Pauses (if playing) and shows the next frame. Live streams aren't stepped.
      */
     public void nextFrame() {
@@ -2170,6 +2208,7 @@ public class ExoPlayerController implements Player.EventListener {
         LastState.onPlayer(mContext, false, false);
         mFrameStepper.setPlayer(null, null);
         mVideoRenderer = null;
+        mSentenceSubtitles = null;
         // The next video's is given once it's known: till then the surface keeps the one it has, not switched back and forth
         mHasFrameRateHint = false;
         mFrameRateHint = null;
@@ -2195,6 +2234,7 @@ public class ExoPlayerController implements Player.EventListener {
             mPlayer.stop(true); // Cause input lags due to high cpu load?
             mPlayer.clearVideoSurface();
             mPlayer.release();
+            HeapContents.onPlayerReleased(mPlayer);
         } catch (ArrayIndexOutOfBoundsException e) { // thrown on stop()
             e.printStackTrace();
         } finally {

@@ -4,8 +4,6 @@
   <string name="title_search">Sök</string>
   <string name="header_subscriptions">Prenumerationer</string>
   <string name="header_history">Historik</string>
-  <string name="history_videos">Videohistorik</string>
-  <string name="history_shorts">Shorts-historik</string>
   <string name="header_music">Musik</string>
   <string name="header_news">Nyheter</string>
   <string name="header_gaming">Spel</string>
@@ -118,9 +116,12 @@
   <string name="open_channel">Öppna kanalen</string>
   <string name="open_playlist">Öppna spellistan</string>
   <string name="search_in_playlist">Sök i spellistan</string>
-  <string name="search_in_history">Sök i historiken</string>
-  <string name="search_box_playlists">Sök i spellistor</string>
+  <string name="search_box_playlists">Sök i spellistan</string>
   <string name="search_box_history">Sök i historiken</string>
+  <string name="search_box_channels">Sök kanaler</string>
+  <string name="search_box_subscriptions">Sök i prenumerationerna</string>
+  <string name="search_box_watch_later">Sök i Titta senare</string>
+  <string name="search_box_my_videos">Sök i mina videor</string>
   <string name="not_interested">Inte intresserad</string>
   <string name="not_recommend_channel">Rekommendera inte kanalen</string>
   <string name="you_wont_see_this_video">Videon har tagits bort från rekommendationerna</string>
@@ -374,6 +375,8 @@
   <string name="msg_servers_unreachable">Den här videons servrar går inte att nå från det här nätverket just nu. Försöker igen…</string>
   <string name="msg_too_slow_for_format">Anslutningen (%s) är för långsam för den valda kvaliteten. Välj en lägre för att spela den.</string>
   <string name="msg_too_slow_for_minimum">Anslutningen (%1$s) är för långsam för den lägsta upplösningen (%2$s). Sänk den i spelarens videoinställningar för att spela den här videon.</string>
+  <string name="msg_drops_at_pick">Den valda kvaliteten tappar bildrutor på den här enheten (%s): en lägre spelas upp i stället. Välj den igen för att behålla den.</string>
+  <string name="msg_server_unreachable">Videoservern kan inte nås: %s. YouTube självt svarar, så ditt nätverk, en proxy eller ett VPN kanske blockerar den. Försöker igen…</string>
   <string name="msg_attestation_wall">YouTube stoppade den här videon på alla klienter för att kontrollera att du inte är en bot. Försök igen senare.</string>
   <string name="video_preset_disabled">Utan förinställning</string>
   <string name="video_preset_enabled">Formatet för nästa video ställs in enligt förinställningen</string>
@@ -1211,7 +1214,6 @@
   <string name="lb_playback_controls_closed_captioning_disable">Inaktivera textning</string>
   <string name="lb_playback_controls_closed_captioning_enable">Aktivera textning</string>
   <string name="my_videos">Mina videor</string>
-  <string name="my_shorts">Mina Shorts</string>
   <string name="my_videos_shorts">Mina videor - Shorts</string>
   <string name="player_audio_focus">Ljudfokus (pausa om andra spelare upptäcks)</string>
   <string name="paid_content_notification">Avisering om betalt innehåll</string>

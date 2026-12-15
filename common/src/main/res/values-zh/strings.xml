@@ -4,8 +4,6 @@
   <string name="title_search">搜索</string>
   <string name="header_subscriptions">订阅</string>
   <string name="header_history">历史记录</string>
-  <string name="history_videos">视频历史记录</string>
-  <string name="history_shorts">短视频历史记录</string>
   <string name="header_music">音乐</string>
   <string name="header_news">新闻</string>
   <string name="header_gaming">游戏</string>
@@ -113,9 +111,12 @@
   <string name="open_channel">打开频道</string>
   <string name="open_playlist">打开播放列表</string>
   <string name="search_in_playlist">在播放列表中搜索</string>
-  <string name="search_in_history">在历史记录中搜索</string>
   <string name="search_box_playlists">搜索播放列表</string>
   <string name="search_box_history">在历史记录中搜索</string>
+  <string name="search_box_channels">搜索频道</string>
+  <string name="search_box_subscriptions">在订阅中搜索</string>
+  <string name="search_box_watch_later">在稍后观看中搜索</string>
+  <string name="search_box_my_videos">在我的视频中搜索</string>
   <string name="not_interested">不感兴趣</string>
   <string name="not_recommend_channel">不推荐此频道</string>
   <string name="you_wont_see_this_video">已从推荐中移除此视频</string>
@@ -366,6 +367,8 @@
   <string name="msg_servers_unreachable">目前无法从此网络访问此视频的服务器。正在重试…</string>
   <string name="msg_too_slow_for_format">连接（%s）对所选画质来说太慢。请选择更低的画质来播放。</string>
   <string name="msg_too_slow_for_minimum">连接（%1$s）对最低分辨率（%2$s）来说太慢。请在播放器的视频设置中调低它来播放此视频。</string>
+  <string name="msg_drops_at_pick">所选画质在此设备上会丢帧（%s），已改为播放较低画质。再次选择即可保留。</string>
+  <string name="msg_server_unreachable">无法连接视频服务器：%s。YouTube 本身有响应，可能是你的网络、代理或 VPN 拦截了它。正在重试…</string>
   <string name="msg_attestation_wall">YouTube 在所有客户端上停止了此视频，以确认你不是机器人。请稍后再试。</string>
   <string name="video_preset_disabled">无预设</string>
   <string name="video_preset_enabled">下一个视频的格式将根据预设值设置</string>
@@ -1143,7 +1146,6 @@
   <string name="lb_playback_controls_closed_captioning_disable">禁用CC字幕</string>
   <string name="lb_playback_controls_closed_captioning_enable">启用CC字幕</string>
   <string name="my_videos">我的视频</string>
-  <string name="my_shorts">我的短视频</string>
   <string name="my_videos_shorts">我的视频 - 短视频</string>
   <string name="player_audio_focus">音频聚焦（检测到其他播放器时暂停）</string>
   <string name="card_unlocalized_titles">未本地化的视频标题</string>

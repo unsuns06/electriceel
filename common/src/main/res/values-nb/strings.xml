@@ -4,8 +4,6 @@
     <string name="title_search">Søk</string>
     <string name="header_subscriptions">Abonnementer</string>
     <string name="header_history">Historikk</string>
-    <string name="history_videos">Videohistorikk</string>
-    <string name="history_shorts">Shorts-historikk</string>
     <string name="header_music">Musikk</string>
     <string name="header_news">Nyheter</string>
     <string name="header_gaming">Spill</string>
@@ -353,9 +351,12 @@
     <string name="original_lang">Original</string>
     <string name="open_playlist">Åpne spilleliste</string>
     <string name="search_in_playlist">Søk i spilleliste</string>
-    <string name="search_in_history">Søk i historikk</string>
-    <string name="search_box_playlists">Søk i spillelister</string>
+    <string name="search_box_playlists">Søk i spilleliste</string>
     <string name="search_box_history">Søk i historikk</string>
+    <string name="search_box_channels">Søk etter kanaler</string>
+    <string name="search_box_subscriptions">Søk i abonnementer</string>
+    <string name="search_box_watch_later">Søk i Se senere</string>
+    <string name="search_box_my_videos">Søk i mine videoer</string>
     <string name="not_recommend_channel">Ikke anbefal kanal</string>
     <string name="you_wont_see_this_channel">Du vil ikke se denne kanalen i anbefalinger</string>
     <string name="repeat_mode_pause_alt">Spill kun av videoer i spillelisten kontinuerlig</string>
@@ -446,6 +447,8 @@
     <string name="msg_servers_unreachable">Serverne til denne videoen kan ikke nås fra dette nettverket akkurat nå. Prøver igjen…</string>
     <string name="msg_too_slow_for_format">Tilkoblingen (%s) er for treg for den valgte kvaliteten. Velg en lavere for å spille den av.</string>
     <string name="msg_too_slow_for_minimum">Tilkoblingen (%1$s) er for treg for den laveste oppløsningen (%2$s). Senk den i avspillerens videoinnstillinger for å spille av denne videoen.</string>
+    <string name="msg_drops_at_pick">Den valgte kvaliteten mister bilder på denne enheten (%s): en lavere spilles av i stedet. Velg den igjen for å beholde den.</string>
+    <string name="msg_server_unreachable">Videoserveren kan ikke nås: %s. YouTube selv svarer, så nettverket ditt, en proxy eller et VPN blokkerer den kanskje. Prøver igjen…</string>
     <string name="msg_attestation_wall">YouTube stoppet denne videoen på alle klienter for å sjekke at du ikke er en bot. Prøv igjen senere.</string>
     <string name="video_preset_disabled">Uten forhåndsinnstilling</string>
     <string name="video_preset_enabled">Formatet på neste video vil bli satt i henhold til forhåndsinnstillingen</string>
@@ -1165,7 +1168,6 @@
     <string name="lb_playback_controls_closed_captioning_disable">Deaktiver teksting for hørselshemmede</string>
     <string name="lb_playback_controls_closed_captioning_enable">Aktiver teksting for hørselshemmede</string>
     <string name="my_videos">Mine videoer</string>
-    <string name="my_shorts">Mine Shorts</string>
     <string name="my_videos_shorts">Mine videoer - Shorts</string>
     <string name="player_audio_focus">Lydfokus (pause hvis andre avspillere oppdages)</string>
     <string name="paid_content_notification">Varsel om betalt innhold</string>

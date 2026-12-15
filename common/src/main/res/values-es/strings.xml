@@ -4,8 +4,6 @@
   <string name="title_search">Buscar</string>
   <string name="header_subscriptions">Suscripciones</string>
   <string name="header_history">Historial</string>
-  <string name="history_videos">Historial de vídeos</string>
-  <string name="history_shorts">Historial de Shorts</string>
   <string name="header_music">Música</string>
   <string name="header_news">Noticias</string>
   <string name="header_gaming">Videojuegos</string>
@@ -113,9 +111,12 @@
   <string name="open_channel">Abrir canal</string>
   <string name="open_playlist">Abrir lista de reproducción</string>
   <string name="search_in_playlist">Buscar en la lista de reproducción</string>
-  <string name="search_in_history">Buscar en el historial</string>
-  <string name="search_box_playlists">Buscar listas de reproducción</string>
+  <string name="search_box_playlists">Buscar en la lista de reproducción</string>
   <string name="search_box_history">Buscar en el historial</string>
+  <string name="search_box_channels">Buscar canales</string>
+  <string name="search_box_subscriptions">Buscar en las suscripciones</string>
+  <string name="search_box_watch_later">Buscar en Ver más tarde</string>
+  <string name="search_box_my_videos">Buscar en mis vídeos</string>
   <string name="not_interested">No me interesa</string>
   <string name="not_recommend_channel">No recomendar canal</string>
   <string name="you_wont_see_this_video">Vídeo eliminado de recomendaciones</string>
@@ -366,6 +367,8 @@
   <string name="msg_servers_unreachable">Los servidores de este vídeo no son accesibles desde esta red ahora mismo. Volviendo a intentarlo…</string>
   <string name="msg_too_slow_for_format">La conexión (%s) es demasiado lenta para la calidad elegida. Elige una más baja para reproducirlo.</string>
   <string name="msg_too_slow_for_minimum">La conexión (%1$s) es demasiado lenta para la resolución mínima (%2$s). Bájala en los ajustes de vídeo del reproductor para reproducir este vídeo.</string>
+  <string name="msg_drops_at_pick">La calidad elegida pierde fotogramas en este dispositivo (%s): se reproduce una inferior. Vuelve a elegirla para mantenerla.</string>
+  <string name="msg_server_unreachable">No se puede acceder al servidor del vídeo: %s. YouTube sí responde, así que tu red, un proxy o una VPN puede estar bloqueándolo. Reintentando…</string>
   <string name="msg_attestation_wall">YouTube detuvo este vídeo en todos los clientes para comprobar que no eres un bot. Vuelve a intentarlo más tarde.</string>
   <string name="video_preset_disabled">Sin preset</string>
   <string name="video_preset_enabled">El formato del siguiente vídeo se basará en el preset</string>
@@ -1162,7 +1165,6 @@
   <string name="lb_playback_controls_closed_captioning_disable">Desactivar subtítulos</string>
   <string name="lb_playback_controls_closed_captioning_enable">Activar subtítulos</string>
   <string name="my_videos">Mis vídeos</string>
-  <string name="my_shorts">Mis Shorts</string>
   <string name="my_videos_shorts">Mis vídeos - Shorts</string>
   <string name="player_audio_focus">Enfoque de audio (se pausa si detecta otros reproductores)</string>
   <string name="paid_content_notification">Notificación de contenido de pago</string>

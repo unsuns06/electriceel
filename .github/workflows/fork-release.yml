@@ -60,7 +60,13 @@ jobs:
           git config user.name "fork-bot"; git config user.email "fork-bot@users.noreply.github.com"
           git fetch "https://github.com/$UP/electriceel.git" "refs/tags/$VER:refs/tags/up-$VER"
           # A conflict fails the job (GitHub e-mails it): resolve the patch by hand, then re-run
-          git merge --no-edit "up-$VER"
+          if ! git merge --no-edit "up-$VER"; then
+            # Upstream edits this file now and then; the fork's version always wins
+            [ "$(git diff --name-only --diff-filter=U)" = "common/src/ststable/res/values/update_urls.xml" ] || exit 1
+            cp .fork/ststable_update_urls.xml common/src/ststable/res/values/update_urls.xml
+            git add common/src/ststable/res/values/update_urls.xml
+            git commit --no-edit
+          fi
           git push origin HEAD:${{ github.ref_name }}
 
       - name: Sibling repos at the same tag

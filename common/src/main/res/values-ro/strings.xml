@@ -4,8 +4,6 @@
   <string name="title_search">Căutare</string>
   <string name="header_subscriptions">Abonamente</string>
   <string name="header_history">Istoric</string>
-  <string name="history_videos">Istoric videoclipuri</string>
-  <string name="history_shorts">Istoric Shorts</string>
   <string name="header_music">Muzică</string>
   <string name="header_news">Știri</string>
   <string name="header_gaming">Jocuri</string>
@@ -113,9 +111,12 @@
   <string name="open_channel">Deschideți canalul</string>
   <string name="open_playlist">Deschideți playlistul</string>
   <string name="search_in_playlist">Căutați în playlist</string>
-  <string name="search_in_history">Căutați în istoric</string>
-  <string name="search_box_playlists">Căutați în listele de redare</string>
+  <string name="search_box_playlists">Căutați în lista de redare</string>
   <string name="search_box_history">Căutați în istoric</string>
+  <string name="search_box_channels">Căutați canale</string>
+  <string name="search_box_subscriptions">Căutați în abonamente</string>
+  <string name="search_box_watch_later">Căutați în Vizionează mai târziu</string>
+  <string name="search_box_my_videos">Căutați în videoclipurile mele</string>
   <string name="not_interested">Nu mă interesează</string>
   <string name="not_recommend_channel">Nu recomanda acest canal</string>
   <string name="you_wont_see_this_video">Videoclipul a fost eliminat din recomandate</string>
@@ -370,6 +371,8 @@
   <string name="msg_servers_unreachable">Serverele acestui videoclip nu pot fi accesate din această rețea acum. Se încearcă din nou…</string>
   <string name="msg_too_slow_for_format">Conexiunea (%s) este prea lentă pentru calitatea aleasă. Alegeți una mai mică pentru a-l reda.</string>
   <string name="msg_too_slow_for_minimum">Conexiunea (%1$s) este prea lentă pentru rezoluția minimă (%2$s). Micșorați-o în setările video ale playerului pentru a reda acest videoclip.</string>
+  <string name="msg_drops_at_pick">Calitatea aleasă pierde cadre pe acest dispozitiv (%s): se redă una mai mică în schimb. Alegeți-o din nou pentru a o păstra.</string>
+  <string name="msg_server_unreachable">Serverul videoclipului nu poate fi accesat: %s. YouTube însuși răspunde, deci rețeaua dvs., un proxy sau un VPN îl poate bloca. Se încearcă din nou…</string>
   <string name="msg_attestation_wall">YouTube a oprit acest videoclip pe toți clienții pentru a verifica dacă nu sunteți un robot. Încercați din nou mai târziu.</string>
   <string name="video_preset_disabled">Fără presetare</string>
   <string name="video_preset_enabled">Formatul următorului videoclip va fi setat conform presetării</string>
@@ -1218,7 +1221,6 @@
   <string name="lb_playback_controls_closed_captioning_disable">Dezactivați subtitrările</string>
   <string name="lb_playback_controls_closed_captioning_enable">Activați subtitrările</string>
   <string name="my_videos">Videoclipurile mele</string>
-  <string name="my_shorts">Shorts-urile mele</string>
   <string name="my_videos_shorts">Videoclipurile mele - Shorts</string>
   <string name="player_audio_focus">Focalizare audio (pauză dacă sunt detectate alte playere)</string>
   <string name="paid_content_notification">Notificare pentru conținut plătit</string>

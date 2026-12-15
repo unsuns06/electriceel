@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="update_urls">
+        <item>https://github.com/unsuns06/electriceel/releases/latest/download/electriceel_stable.json</item>
+    </string-array>
+    <string-array name="update_url_names" translatable="false">
+        <item>GitHub (fork)</item>
+    </string-array>
+</resources>

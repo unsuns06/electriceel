@@ -150,7 +150,7 @@
   <string name="channels_section_sorting">Sortowanie sekcji Kanały</string>
   <string name="sorting_by_new_content">Nowe treści</string>
   <string name="sorting_alphabetically">Alfabetycznie</string>
-  <string name="sorting_last_viewed">Ostatnio oglądane</string>
+  <string name="sorting_most_relevant">Najtrafniejsze</string>
   <string name="add_to_playlist_sorting">Sortowanie w „Dodaj/Usuń z listy odtwarzania”</string>
   <string name="playlists_section_sorting">Sortowanie sekcji Playlisty</string>
   <string name="sorting_last_edited">Ostatnio edytowane (jak w YouTube)</string>
@@ -208,6 +208,7 @@
   <string name="msg_applying">Stosuję %s…</string>
   <string name="msg_done">Zrobione</string>
   <string name="msg_live_no_media">%s nie ma nic do odtworzenia tej transmisji na żywo. Próba z innym klientem…</string>
+  <string name="msg_live_head_switch">Serwer transmisji na żywo nie odpowiedział: %s. Próba z innym klientem…</string>
   <string name="msg_live_head_wait">Transmisja na żywo nie wysyła teraz obrazu. Czekam…</string>
   <string name="msg_live_no_rewind">Tej transmisji na żywo nie można przewinąć do tyłu</string>
   <string name="msg_subtitles_original_for_video">Przetłumaczone napisy się nie wczytały, więc dla tego filmu pokazane są oryginalne.</string>
@@ -258,6 +259,8 @@
   <string name="submit_data_on_startup_desc">Przy uruchomieniu aplikacji wysyła dane w tle, jeśli od ostatniego wysłania zapisano błędy odtwarzacza</string>
   <string name="start_graph">Pokazuj uruchomienia filmów</string>
   <string name="start_graph_desc">Przycisk błędu w odtwarzaczu pokazuje wykres tego, na co poszedł czas podczas uruchamiania filmu</string>
+  <string name="super_logging">Superrejestrowanie</string>
+  <string name="super_logging_desc">Co 2 sekundy zapisuje, co robi aplikacja i ile pamięci używa, aby dane pokazały ostatnie sekundy przed samoczynnym zamknięciem aplikacji. Nieco więcej pracy dla urządzenia</string>
   <string name="start_graph_title">%1$d ms do startu · %2$s</string>
   <string name="start_graph_title_waiting">%1$d ms i wciąż nie odtwarza · %2$s</string>
   <string name="start_graph_title_never">Nie odtwarza po %1$d ms · %2$s</string>
@@ -371,6 +374,7 @@
   <string name="msg_player_error">Wystąpił błąd odtwarzacza %s. Wznawiam odtwarzanie…</string>
   <string name="msg_device_refuses_audio">Urządzenie odmawia odtwarzania dźwięku. Uruchom ponownie urządzenie, aby to naprawić.</string>
   <string name="msg_attestation_sign_in">YouTube zatrzymał ten film na wszystkich klientach, by sprawdzić, czy nie jesteś botem. Zaloguj się, aby go odtworzyć.</string>
+  <string name="msg_protected_media">Ten film jest chroniony przez DRM i nie można go odtworzyć w tej aplikacji.</string>
   <string name="msg_refused_on_every_client">YouTube odrzucił ten film na wszystkich wypróbowanych klientach: %s. Spróbuj ponownie później.</string>
   <string name="msg_servers_unreachable">Serwery tego filmu są teraz nieosiągalne z tej sieci. Ponawianie…</string>
   <string name="msg_too_slow_for_format">Połączenie (%s) jest za wolne dla wybranej jakości. Wybierz niższą, aby go odtworzyć.</string>
@@ -606,7 +610,7 @@
   <string name="quick_toggle_watch_later">Ukryj filmy z Do obejrzenia</string>
   <string name="quick_toggle_watch_later_on">Ukryto filmy z Do obejrzenia</string>
   <string name="quick_toggle_watch_later_off">Oznaczono filmy z Do obejrzenia</string>
-  <string name="quick_toggle_ai">Ukryj filmy AI (AiSList)</string>
+  <string name="quick_toggle_ai">Ukryj filmy AI</string>
   <string name="quick_toggle_ai_on">Ukryto filmy AI</string>
   <string name="quick_toggle_ai_off">Oznaczono filmy AI</string>
   <string name="quick_toggle_streamed">Ukryj transmitowane filmy i transmisje na żywo</string>
@@ -1454,6 +1458,10 @@
     <string name="aislist_report_as_account_name_desc">Każde zgłoszenie zawiera nazwę zalogowanego konta, którą AiSList może pokazać w swoim publicznym rankingu. Anonimowo po wylogowaniu.</string>
     <string name="aislist_block_on_report">Blokuj kanał przy zgłaszaniu</string>
     <string name="aislist_block_on_report_desc">Gdy AiSList przyjmie zgłoszenie, tak jak robi to \"Zablokuj Kanał\"</string>
+    <string name="ai_filtering">Filtrowanie AI</string>
+    <string name="youtube_ai_label">Etykieta AI w YouTube</string>
+    <string name="youtube_ai_label_desc">Ukrywa lub oznacza filmy, które YouTube oznacza jako stworzone przy użyciu AI. Każdy film jest sprawdzany przed wyświetleniem.</string>
+    <string name="ai_label_notification">Powiadomienie typu Toast o etykiecie AI YouTube w odtwarzaczu</string>
     <string name="mute_censored_words">Wyciszaj ocenzurowane słowa</string>
     <string name="mute_censored_words_desc">Wycisza słowa, które automatyczne napisy YouTube pokazują jako [ __ ], przy włączonych lub wyłączonych napisach. Tylko w filmach z automatycznymi napisami.</string>
     <string name="subtitle_sentences">Jedno zdanie naraz</string>
@@ -1485,6 +1493,7 @@
     <string name="card_desc_hide_content">Ukrywa Shorts, składanki oraz obejrzane, nadchodzące, powtórzone, stare lub pasujące do słów kluczowych filmy</string>
     <string name="card_desc_sponsorblock">Pomija sponsorów, wstępy, autopromocję i inne fragmenty filmów oznaczone przez społeczność</string>
     <string name="card_desc_aislist">Ukrywa lub oznacza filmy z kanałów, które lista społeczności wskazuje jako publikujące treści generowane przez AI</string>
+    <string name="card_desc_ai_filtering">Ukrywa lub oznacza filmy AI: z kanałów wskazanych przez listę społeczności oraz te, które YouTube oznacza jako stworzone przy użyciu AI</string>
     <string name="card_desc_auto_frame_rate">Przełącza częstotliwość odświeżania telewizora zgodnie z filmem, aby szybkie ruchy kamery nie szarpały</string>
     <string name="card_desc_network_engine">Wybiera bibliotekę sieciową, która wczytuje filmy. Wypróbuj inną, jeśli filmy się buforują lub nie wczytują.</string>
     <string name="card_desc_client_order">Kolejność, w jakiej aplikacja próbuje klientów YouTube, aby uzyskać strumienie filmu, aż któryś go odtworzy</string>

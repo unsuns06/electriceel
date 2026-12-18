@@ -136,7 +136,7 @@
   <string name="channels_section_sorting">Ταξινόμηση ενότητας καναλιού</string>
   <string name="sorting_by_new_content">Νέο περιεχόμενο</string>
   <string name="sorting_alphabetically">Αλφαβητικά</string>
-  <string name="sorting_last_viewed">Τελευταίες προβολές</string>
+  <string name="sorting_most_relevant">Πιο σχετικά</string>
   <string name="add_to_playlist_sorting">Ταξινόμηση Προσθήκης/Αφαίρεσης από λίστα αναπαραγωγής</string>
   <string name="playlists_section_sorting">Ταξινόμηση ενότητας λιστών αναπαραγωγής</string>
   <string name="sorting_last_edited">Τελευταία επεξεργασία (όπως στο YouTube)</string>
@@ -191,6 +191,7 @@
   <string name="msg_applying">Εφαρμογή %s</string>
   <string name="msg_done">Έτοιμο</string>
   <string name="msg_live_no_media">Το %s δεν έχει τίποτα για να παίξει αυτή τη ζωντανή μετάδοση. Δοκιμή άλλου προγράμματος-πελάτη…</string>
+  <string name="msg_live_head_switch">Ο διακομιστής της ζωντανής μετάδοσης δεν απάντησε: %s. Δοκιμή άλλου προγράμματος-πελάτη…</string>
   <string name="msg_live_head_wait">Η ζωντανή μετάδοση δεν στέλνει βίντεο αυτή τη στιγμή. Αναμονή…</string>
   <string name="msg_live_no_rewind">Αυτή η ζωντανή μετάδοση δεν μπορεί να γυρίσει πίσω</string>
   <string name="msg_subtitles_original_for_video">Οι μεταφρασμένοι υπότιτλοι δεν φορτώθηκαν, οπότε σε αυτό το βίντεο εμφανίζονται οι αρχικοί.</string>
@@ -239,6 +240,8 @@
   <string name="submit_data_on_startup_desc">Όταν ξεκινά η εφαρμογή, στέλνει τα δεδομένα στο παρασκήνιο αν καταγράφηκαν αποτυχίες της συσκευής αναπαραγωγής από την τελευταία αποστολή</string>
   <string name="start_graph">Εμφάνιση εκκινήσεων βίντεο</string>
   <string name="start_graph_desc">Το κουμπί σφάλματος στη συσκευή αναπαραγωγής δείχνει ένα γράφημα με το πού πήγε ο χρόνος κατά την εκκίνηση του βίντεο</string>
+  <string name="super_logging">Υπερ-καταγραφή</string>
+  <string name="super_logging_desc">Καταγράφει κάθε 2 δευτερόλεπτα τι κάνει η εφαρμογή και πόση μνήμη χρησιμοποιεί, ώστε τα δεδομένα να δείχνουν τα τελευταία δευτερόλεπτα πριν η εφαρμογή κλείσει μόνη της. Λίγη περισσότερη δουλειά για τη συσκευή</string>
   <string name="start_graph_title">%1$d ms για εκκίνηση · %2$s</string>
   <string name="start_graph_title_waiting">%1$d ms και δεν παίζει ακόμη · %2$s</string>
   <string name="start_graph_title_never">Δεν παίζει μετά από %1$d ms · %2$s</string>
@@ -350,6 +353,7 @@
   <string name="msg_player_error">Προκλήθηκε σφάλμα αναπαραγωγής %s. Επανεκκίνηση αναπαραγωγής…</string>
   <string name="msg_device_refuses_audio">Η συσκευή αρνείται να αναπαράγει ήχο. Επανεκκινήστε τη συσκευή για να το διορθώσετε.</string>
   <string name="msg_attestation_sign_in">Το YouTube σταμάτησε αυτό το βίντεο σε όλα τα προγράμματα-πελάτες για να ελέγξει ότι δεν είστε bot. Συνδεθείτε για να το αναπαράγετε.</string>
+  <string name="msg_protected_media">Αυτό το βίντεο προστατεύεται με DRM και δεν μπορεί να αναπαραχθεί σε αυτήν την εφαρμογή.</string>
   <string name="msg_refused_on_every_client">Το YouTube απέρριψε αυτό το βίντεο σε όλα τα προγράμματα-πελάτες που δοκιμάστηκαν: %s. Δοκιμάστε ξανά αργότερα.</string>
   <string name="msg_servers_unreachable">Οι διακομιστές αυτού του βίντεο δεν είναι προσβάσιμοι από αυτό το δίκτυο αυτή τη στιγμή. Νέα προσπάθεια…</string>
   <string name="msg_too_slow_for_format">Η σύνδεση (%s) είναι πολύ αργή για την ποιότητα που επιλέξατε. Επιλέξτε χαμηλότερη για να το αναπαράγετε.</string>
@@ -564,7 +568,7 @@
   <string name="quick_toggle_watch_later">Απόκρυψη βίντεο Παρακολούθησης αργότερα</string>
   <string name="quick_toggle_watch_later_on">Απόκρυψη βίντεο Παρακολούθησης αργότερα</string>
   <string name="quick_toggle_watch_later_off">Σήμανση βίντεο Παρακολούθησης αργότερα</string>
-  <string name="quick_toggle_ai">Απόκρυψη βίντεο ΤΝ (AiSList)</string>
+  <string name="quick_toggle_ai">Απόκρυψη βίντεο ΤΝ</string>
   <string name="quick_toggle_ai_on">Απόκρυψη βίντεο ΤΝ</string>
   <string name="quick_toggle_ai_off">Σήμανση βίντεο ΤΝ</string>
   <string name="quick_toggle_streamed">Απόκρυψη μεταδοθέντων και ζωντανών βίντεο</string>
@@ -1412,6 +1416,10 @@
     <string name="aislist_report_as_account_name_desc">Κάθε αναφορά φέρει το όνομα του συνδεδεμένου λογαριασμού, το οποίο το AiSList μπορεί να δείξει στον δημόσιο πίνακα κατάταξής του. Ανώνυμα όταν είστε αποσυνδεδεμένοι.</string>
     <string name="aislist_block_on_report">Αποκλεισμός του καναλιού κατά την αναφορά</string>
     <string name="aislist_block_on_report_desc">Μόλις το AiSList δεχτεί την αναφορά, όπως κάνει ο Αποκλεισμός καναλιού</string>
+    <string name="ai_filtering">Φιλτράρισμα ΤΝ</string>
+    <string name="youtube_ai_label">Ετικέτα ΤΝ του YouTube</string>
+    <string name="youtube_ai_label_desc">Κρύβει ή επισημαίνει τα βίντεο που το YouTube χαρακτηρίζει ως φτιαγμένα με ΤΝ. Κάθε βίντεο ελέγχεται πριν εμφανιστεί.</string>
+    <string name="ai_label_notification">Μήνυμα ειδοποίησης για την ετικέτα ΤΝ του YouTube στο πρόγραμμα αναπαραγωγής</string>
     <string name="mute_censored_words">Σίγαση λογοκριμένων λέξεων</string>
     <string name="mute_censored_words_desc">Κάνει σίγαση στις λέξεις που οι αυτόματοι υπότιτλοι του YouTube δείχνουν ως [ __ ], με τους υπότιτλους ενεργούς ή όχι. Μόνο σε βίντεο με αυτόματους υπότιτλους.</string>
     <string name="subtitle_sentences">Μία πρόταση κάθε φορά</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">Κρύβει τα Shorts, τις μίξεις και τα βίντεο που έχετε δει, τα επερχόμενα, τα διπλότυπα, τα παλιά ή όσα ταιριάζουν με λέξεις-κλειδιά</string>
     <string name="card_desc_sponsorblock">Παραλείπει χορηγίες, εισαγωγές, αυτοπροβολή και άλλα τμήματα βίντεο που έχει επισημάνει η κοινότητα</string>
     <string name="card_desc_aislist">Κρύβει ή επισημαίνει βίντεο από κανάλια που μια λίστα της κοινότητας χαρακτηρίζει ότι δημοσιεύουν περιεχόμενο από τεχνητή νοημοσύνη</string>
+    <string name="card_desc_ai_filtering">Κρύβει ή επισημαίνει βίντεο ΤΝ: όσα προέρχονται από κανάλια που επισημαίνει μια λίστα της κοινότητας και όσα το YouTube χαρακτηρίζει ως φτιαγμένα με ΤΝ</string>
     <string name="card_desc_auto_frame_rate">Αλλάζει τον ρυθμό ανανέωσης της τηλεόρασης ώστε να ταιριάζει με το βίντεο, για να μην κολλάνε οι γρήγορες κινήσεις της κάμερας</string>
     <string name="card_desc_network_engine">Επιλέγει τη βιβλιοθήκη δικτύου που φορτώνει τα βίντεο. Δοκιμάστε άλλη αν τα βίντεο κολλάνε στη φόρτωση ή δεν φορτώνουν.</string>
     <string name="card_desc_client_order">Η σειρά με την οποία η εφαρμογή δοκιμάζει τους πελάτες του YouTube για να πάρει τις ροές ενός βίντεο, μέχρι να το παίξει κάποιος</string>

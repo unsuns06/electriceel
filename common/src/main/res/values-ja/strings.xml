@@ -155,7 +155,7 @@
     <string name="channels_section_sorting">チャンネルセクションの並べ替え</string>
     <string name="sorting_by_new_content">投稿順</string>
     <string name="sorting_alphabetically">アルファベット順</string>
-    <string name="sorting_last_viewed">視聴順</string>
+    <string name="sorting_most_relevant">関連度順</string>
     <string name="add_to_playlist_sorting">再生リストへの追加または削除の並べ替え</string>
     <string name="playlists_section_sorting">再生リストセクションの並べ替え</string>
     <string name="sorting_last_edited">最終編集順（YouTube と同じ）</string>
@@ -214,6 +214,7 @@
     <string name="msg_applying">「%s」を適用中…</string>
     <string name="msg_done">完了</string>
     <string name="msg_live_no_media">%s にはこのライブ配信を再生できるものがありません。別のクライアントを試しています…</string>
+    <string name="msg_live_head_switch">ライブ配信のサーバーから応答がありませんでした: %s。別のクライアントを試しています…</string>
     <string name="msg_live_head_wait">ライブ配信は現在映像を送信していません。待機中…</string>
     <string name="msg_live_no_rewind">このライブ配信は巻き戻せません</string>
     <string name="msg_subtitles_original_for_video">翻訳された字幕を読み込めなかったため、この動画では元の字幕を表示しています。</string>
@@ -261,6 +262,8 @@
     <string name="submit_data_on_startup_desc">アプリの起動時、前回の送信以降にプレーヤーのエラーが記録されていれば、バックグラウンドでデータを送信します</string>
     <string name="start_graph">動画の開始を表示</string>
     <string name="start_graph_desc">プレーヤーのバグボタンで、動画の開始中にどこで時間がかかったかのグラフを表示します</string>
+    <string name="super_logging">スーパーログ</string>
+    <string name="super_logging_desc">アプリの動作と使用メモリを2秒ごとに記録し、アプリが勝手に閉じる直前の数秒をデータで確認できるようにします。デバイスの負荷が少し増えます</string>
     <string name="start_graph_title">開始まで %1$d ms · %2$s</string>
     <string name="start_graph_title_waiting">%1$d ms 経過、まだ再生されていません · %2$s</string>
     <string name="start_graph_title_never">%1$d ms 経過しても再生されません · %2$s</string>
@@ -371,6 +374,7 @@
     <string name="msg_player_error">プレーヤーエラー %s が発生しました。再生を再開します…</string>
     <string name="msg_device_refuses_audio">デバイスが音声の再生を拒否しています。デバイスを再起動すると直ります。</string>
     <string name="msg_attestation_sign_in">YouTube がボットでないことを確認するため、すべてのクライアントでこの動画を停止しました。再生するにはログインしてください。</string>
+    <string name="msg_protected_media">この動画は DRM で保護されているため、このアプリでは再生できません。</string>
     <string name="msg_refused_on_every_client">YouTube が試したすべてのクライアントでこの動画を拒否しました: %s。しばらくしてからもう一度お試しください。</string>
     <string name="msg_servers_unreachable">現在このネットワークからこの動画のサーバーに接続できません。再試行しています…</string>
     <string name="msg_too_slow_for_format">接続 (%s) が選択した画質には遅すぎます。再生するには低い画質を選んでください。</string>
@@ -605,7 +609,7 @@
     <string name="quick_toggle_watch_later">後で見るの動画を非表示</string>
     <string name="quick_toggle_watch_later_on">後で見るの動画を非表示中</string>
     <string name="quick_toggle_watch_later_off">後で見るの動画をマーク中</string>
-    <string name="quick_toggle_ai">AI 動画を非表示 (AiSList)</string>
+    <string name="quick_toggle_ai">AI 動画を非表示</string>
     <string name="quick_toggle_ai_on">AI 動画を非表示中</string>
     <string name="quick_toggle_ai_off">AI 動画をマーク中</string>
     <string name="quick_toggle_streamed">配信済み・ライブ配信中の動画を非表示</string>
@@ -1391,6 +1395,10 @@
     <string name="aislist_report_as_account_name_desc">各報告にはログイン中のアカウント名が含まれ、AiSList の公開ランキングに表示されることがあります。ログアウト中は匿名です。</string>
     <string name="aislist_block_on_report">報告時にチャンネルをブロック</string>
     <string name="aislist_block_on_report_desc">AiSList が報告を受け付けたら、「チャンネルをブロック」と同じようにブロックします</string>
+    <string name="ai_filtering">AI フィルタリング</string>
+    <string name="youtube_ai_label">YouTube の AI ラベル</string>
+    <string name="youtube_ai_label_desc">YouTube が AI 生成とラベル付けした動画を非表示にするか印を付けます。各動画は表示前に確認されます。</string>
+    <string name="ai_label_notification">プレーヤーでの YouTube AI ラベルのトースト通知</string>
     <string name="mute_censored_words">伏せ字の単語をミュート</string>
     <string name="mute_censored_words_desc">YouTube の自動字幕で [ __ ] と表示される単語を、字幕のオン・オフにかかわらずミュートします。自動字幕のある動画のみ。</string>
     <string name="subtitle_sentences">1 文ずつ表示</string>
@@ -1422,6 +1430,7 @@
     <string name="card_desc_hide_content">ショート、ミックス、視聴済み・近日公開・重複・古い・キーワードに一致する動画を非表示にします</string>
     <string name="card_desc_sponsorblock">コミュニティが指定したスポンサー、イントロ、自己宣伝などの動画の部分をスキップします</string>
     <string name="card_desc_aislist">コミュニティのリストが AI 生成コンテンツを投稿しているとするチャンネルの動画を非表示にするか印を付けます</string>
+    <string name="card_desc_ai_filtering">AI 動画を非表示にするか印を付けます: コミュニティのリストが指定するチャンネルの動画と、YouTube が AI 生成とラベル付けした動画</string>
     <string name="card_desc_auto_frame_rate">テレビのリフレッシュレートを動画に合わせて切り替え、速いカメラの動きがカクつかないようにします</string>
     <string name="card_desc_network_engine">動画を読み込むネットワーク ライブラリを選びます。動画がバッファリングしたり読み込まれない場合は別のものを試してください。</string>
     <string name="card_desc_client_order">動画のストリームを取得するためにアプリが YouTube のクライアントを試す順序（いずれかで再生できるまで）</string>

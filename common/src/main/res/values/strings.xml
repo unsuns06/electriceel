@@ -156,7 +156,7 @@
     <string name="channels_section_sorting">Channels section sorting</string>
     <string name="sorting_by_new_content">New content</string>
     <string name="sorting_alphabetically">Alphabetically</string>
-    <string name="sorting_last_viewed">Last viewed</string>
+    <string name="sorting_most_relevant">Most relevant</string>
     <string name="add_to_playlist_sorting">Add/Remove from playlist sorting</string>
     <string name="playlists_section_sorting">Playlists section sorting</string>
     <string name="sorting_last_edited">Last edited (as on YouTube)</string>
@@ -223,6 +223,7 @@
     <string name="msg_applying">Applying %s…</string>
     <string name="msg_done">Done</string>
     <string name="msg_live_no_media">%s has nothing to play this live stream from. Trying another client…</string>
+    <string name="msg_live_head_switch">The live stream\'s server didn\'t answer: %s. Trying another client…</string>
     <string name="msg_live_head_wait">The live stream isn\'t sending video right now. Waiting for it…</string>
     <string name="msg_live_no_rewind">This live stream can\'t be rewound</string>
     <string name="msg_subtitles_original_for_video">The translated subtitles didn\'t load, so the original ones are shown for this video.</string>
@@ -271,6 +272,8 @@
     <string name="submit_data_on_startup_desc">When the app starts, sends the data in the background if player failures were recorded since the last submission</string>
     <string name="start_graph">Show video starts</string>
     <string name="start_graph_desc">The bug button in the player shows a graph of where the time went while the video started</string>
+    <string name="super_logging">Super logging</string>
+    <string name="super_logging_desc">Records what the app is doing and the memory it uses every 2 seconds, so the data shows the last seconds before the app closes by itself. A little more work for the device</string>
     <string name="start_graph_title">%1$d ms to start · %2$s</string>
     <string name="start_graph_title_waiting">%1$d ms and not playing yet · %2$s</string>
     <string name="start_graph_title_never">Not playing after %1$d ms · %2$s</string>
@@ -382,6 +385,7 @@
     <string name="msg_player_error">Player error occurred %s. Restarting playback…</string>
     <string name="msg_device_refuses_audio">The device refuses to play sound. Restart the device to fix it.</string>
     <string name="msg_attestation_sign_in">YouTube stopped this video on every client to check that you\'re not a bot. Sign in to play it.</string>
+    <string name="msg_protected_media">This video is DRM-protected and can\'t be played in this app.</string>
     <string name="msg_refused_on_every_client">YouTube refused this video on every client tried: %s. Try it again later.</string>
     <string name="msg_servers_unreachable">This video\'s servers can\'t be reached from this network right now. Trying again…</string>
     <string name="msg_too_slow_for_format">The connection (%s) is too slow for the quality picked. Pick a lower one to play it.</string>
@@ -633,7 +637,7 @@
     <string name="quick_toggle_watch_later">Hide Watch later videos</string>
     <string name="quick_toggle_watch_later_on">Hiding Watch later videos</string>
     <string name="quick_toggle_watch_later_off">Marking Watch later videos</string>
-    <string name="quick_toggle_ai">Hide AI videos (AiSList)</string>
+    <string name="quick_toggle_ai">Hide AI videos</string>
     <string name="quick_toggle_ai_on">Hiding AI videos</string>
     <string name="quick_toggle_ai_off">Marking AI videos</string>
     <string name="quick_toggle_streamed">Hide streamed and live videos</string>
@@ -1362,6 +1366,10 @@
     <string name="aislist_report_as_account_name_desc">Each report carries the name of the signed-in account, which AiSList can show on its public leaderboard. Anonymous while signed out.</string>
     <string name="aislist_block_on_report">Block the channel when reporting</string>
     <string name="aislist_block_on_report_desc">Once AiSList takes the report, as Block the channel does</string>
+    <string name="ai_filtering">AI filtering</string>
+    <string name="youtube_ai_label">YouTube\'s AI label</string>
+    <string name="youtube_ai_label_desc">Hides or marks the videos YouTube labels as made with AI. Each video is looked up before it\'s shown.</string>
+    <string name="ai_label_notification">YouTube AI label toast in Player</string>
     <string name="mute_censored_words">Mute censored words</string>
     <string name="mute_censored_words_desc">Mutes the words YouTube\'s automatic captions show as [ __ ], with subtitles on or off. Only on videos with automatic captions.</string>
     <string name="subtitle_sentences">One sentence at a time</string>
@@ -1476,6 +1484,7 @@
     <string name="card_desc_hide_content">Hides Shorts, mixes, and watched, upcoming, duplicate, old or keyword-matched videos</string>
     <string name="card_desc_sponsorblock">Skips sponsors, intros, self-promotion and other parts of videos that the community has marked</string>
     <string name="card_desc_aislist">Hides or marks videos from channels that a community list flags as posting AI-generated content</string>
+    <string name="card_desc_ai_filtering">Hides or marks AI videos: the ones from channels a community list flags, and the ones YouTube labels as made with AI</string>
     <string name="card_desc_auto_frame_rate">Switches the TV\'s refresh rate to match the video, so fast camera moves don\'t judder</string>
     <string name="card_desc_network_engine">Picks the network library that loads videos. Try another if videos buffer or won\'t load.</string>
     <string name="card_desc_client_order">The order the app tries YouTube\'s clients in to get the streams of a video, until one plays</string>

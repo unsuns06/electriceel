@@ -155,7 +155,7 @@
     <string name="channels_section_sorting">Kanäle-Kategorie sortieren</string>
     <string name="sorting_by_new_content">Neue Inhalte</string>
     <string name="sorting_alphabetically">Alphabetisch</string>
-    <string name="sorting_last_viewed">Zuletzt angesehen</string>
+    <string name="sorting_most_relevant">Relevanteste</string>
     <string name="add_to_playlist_sorting">Hinzufügen/Entfernen aus Wiedergabeliste sortieren</string>
     <string name="playlists_section_sorting">Wiedergabelisten-Kategorie sortieren</string>
     <string name="sorting_last_edited">Zuletzt bearbeitet (wie auf YouTube)</string>
@@ -214,6 +214,7 @@
     <string name="msg_applying">%s aktiv</string>
     <string name="msg_done">Fertig</string>
     <string name="msg_live_no_media">%s hat nichts, um diesen Livestream abzuspielen. Ein anderer Client wird versucht…</string>
+    <string name="msg_live_head_switch">Der Server des Livestreams hat nicht geantwortet: %s. Ein anderer Client wird versucht…</string>
     <string name="msg_live_head_wait">Der Livestream sendet gerade kein Video. Es wird darauf gewartet…</string>
     <string name="msg_live_no_rewind">Dieser Livestream kann nicht zurückgespult werden</string>
     <string name="msg_subtitles_original_for_video">Die übersetzten Untertitel wurden nicht geladen, daher werden für dieses Video die Originaluntertitel angezeigt.</string>
@@ -262,6 +263,8 @@
     <string name="submit_data_on_startup_desc">Sendet beim App-Start die Daten im Hintergrund, wenn seit der letzten Sendung Player-Fehler aufgezeichnet wurden</string>
     <string name="start_graph">Videostarts anzeigen</string>
     <string name="start_graph_desc">Die Fehler-Taste im Player zeigt eine Grafik, wofür beim Videostart die Zeit gebraucht wurde</string>
+    <string name="super_logging">Super-Protokollierung</string>
+    <string name="super_logging_desc">Zeichnet alle 2 Sekunden auf, was die App tut und wie viel Speicher sie belegt, damit die Daten die letzten Sekunden zeigen, bevor sich die App von selbst schließt. Etwas mehr Arbeit für das Gerät</string>
     <string name="start_graph_title">%1$d ms bis zum Start · %2$s</string>
     <string name="start_graph_title_waiting">%1$d ms und noch keine Wiedergabe · %2$s</string>
     <string name="start_graph_title_never">Keine Wiedergabe nach %1$d ms · %2$s</string>
@@ -373,6 +376,7 @@
     <string name="msg_player_error">Wiedergabefehler %s. Neu starten…</string>
     <string name="msg_device_refuses_audio">Das Gerät verweigert die Tonwiedergabe. Starten Sie das Gerät neu, um das zu beheben.</string>
     <string name="msg_attestation_sign_in">YouTube hat dieses Video auf allen Clients angehalten, um zu prüfen, dass Sie kein Bot sind. Melden Sie sich an, um es abzuspielen.</string>
+    <string name="msg_protected_media">Dieses Video ist DRM-geschützt und kann in dieser App nicht abgespielt werden.</string>
     <string name="msg_refused_on_every_client">YouTube hat dieses Video auf allen versuchten Clients abgelehnt: %s. Versuchen Sie es später erneut.</string>
     <string name="msg_servers_unreachable">Die Server dieses Videos sind von diesem Netzwerk aus gerade nicht erreichbar. Neuer Versuch…</string>
     <string name="msg_too_slow_for_format">Die Verbindung (%s) ist zu langsam für die gewählte Qualität. Wählen Sie eine niedrigere, um es abzuspielen.</string>
@@ -607,7 +611,7 @@
     <string name="quick_toggle_watch_later">Videos aus „Später ansehen“ ausblenden</string>
     <string name="quick_toggle_watch_later_on">Videos aus „Später ansehen“ werden ausgeblendet</string>
     <string name="quick_toggle_watch_later_off">Videos aus „Später ansehen“ werden markiert</string>
-    <string name="quick_toggle_ai">KI-Videos ausblenden (AiSList)</string>
+    <string name="quick_toggle_ai">KI-Videos ausblenden</string>
     <string name="quick_toggle_ai_on">KI-Videos werden ausgeblendet</string>
     <string name="quick_toggle_ai_off">KI-Videos werden markiert</string>
     <string name="quick_toggle_streamed">Gestreamte und Live-Videos ausblenden</string>
@@ -1412,6 +1416,10 @@
     <string name="aislist_report_as_account_name_desc">Jede Meldung enthält den Namen des angemeldeten Kontos, den AiSList in seiner öffentlichen Rangliste zeigen kann. Anonym, wenn Sie abgemeldet sind.</string>
     <string name="aislist_block_on_report">Kanal beim Melden blockieren</string>
     <string name="aislist_block_on_report_desc">Sobald AiSList die Meldung annimmt, wie es „Kanal blockieren“ tut</string>
+    <string name="ai_filtering">KI-Filter</string>
+    <string name="youtube_ai_label">KI-Kennzeichnung von YouTube</string>
+    <string name="youtube_ai_label_desc">Blendet Videos aus oder markiert sie, die YouTube als mit KI erstellt kennzeichnet. Jedes Video wird vor der Anzeige abgefragt.</string>
+    <string name="ai_label_notification">Toast-Meldung zur KI-Kennzeichnung von YouTube im Player</string>
     <string name="mute_censored_words">Zensierte Wörter stummschalten</string>
     <string name="mute_censored_words_desc">Schaltet die Wörter stumm, die YouTubes automatische Untertitel als [ __ ] zeigen, mit oder ohne eingeschaltete Untertitel. Nur bei Videos mit automatischen Untertiteln.</string>
     <string name="subtitle_sentences">Ein Satz nach dem anderen</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">Blendet Shorts, Mixe sowie angesehene, bevorstehende, doppelte, alte oder zu Stichwörtern passende Videos aus</string>
     <string name="card_desc_sponsorblock">Überspringt Sponsoren, Intros, Eigenwerbung und andere Teile von Videos, die die Community markiert hat</string>
     <string name="card_desc_aislist">Blendet Videos von Kanälen aus oder markiert sie, die eine Community-Liste als Verbreiter KI-generierter Inhalte führt</string>
+    <string name="card_desc_ai_filtering">Blendet KI-Videos aus oder markiert sie: Videos von Kanälen, die eine Community-Liste führt, und Videos, die YouTube als mit KI erstellt kennzeichnet</string>
     <string name="card_desc_auto_frame_rate">Stellt die Bildwiederholrate des Fernsehers auf das Video ein, damit schnelle Kamerabewegungen nicht ruckeln</string>
     <string name="card_desc_network_engine">Wählt die Netzwerkbibliothek, die Videos lädt. Probieren Sie eine andere, wenn Videos puffern oder nicht laden.</string>
     <string name="card_desc_client_order">Die Reihenfolge, in der die App die YouTube-Clients ausprobiert, um die Streams eines Videos zu erhalten, bis einer abspielt</string>

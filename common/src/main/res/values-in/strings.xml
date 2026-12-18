@@ -152,7 +152,7 @@
   <string name="channels_section_sorting">Penyortiran channel</string>
   <string name="sorting_by_new_content">Konten baru</string>
   <string name="sorting_alphabetically">Menurut abjad</string>
-  <string name="sorting_last_viewed">Terakhir dilihat</string>
+  <string name="sorting_most_relevant">Paling relevan</string>
   <string name="add_to_playlist_sorting">Penyortiran Tambah/Hapus dari playlist</string>
   <string name="playlists_section_sorting">Penyortiran playlist</string>
   <string name="sorting_last_edited">Terakhir diedit (seperti di YouTube)</string>
@@ -211,6 +211,7 @@
   <string name="msg_applying">Menerapkan %s…</string>
   <string name="msg_done">Selesai</string>
   <string name="msg_live_no_media">%s tidak punya apa pun untuk memutar live stream ini. Mencoba klien lain…</string>
+  <string name="msg_live_head_switch">Server live stream tidak menjawab: %s. Mencoba klien lain…</string>
   <string name="msg_live_head_wait">Siaran langsung sedang tidak mengirim video. Menunggu…</string>
   <string name="msg_live_no_rewind">Siaran langsung ini tidak bisa diputar mundur</string>
   <string name="msg_subtitles_original_for_video">Subtitle terjemahan tidak termuat, jadi subtitle asli ditampilkan untuk video ini.</string>
@@ -258,6 +259,8 @@
   <string name="submit_data_on_startup_desc">Saat aplikasi dimulai, mengirim data di latar belakang jika ada kegagalan pemutar yang tercatat sejak kiriman terakhir</string>
   <string name="start_graph">Tampilkan awal pemutaran video</string>
   <string name="start_graph_desc">Tombol bug di pemutar menampilkan grafik ke mana waktu habis saat video dimulai</string>
+  <string name="super_logging">Pencatatan super</string>
+  <string name="super_logging_desc">Setiap 2 detik mencatat apa yang dilakukan aplikasi dan berapa banyak memori yang digunakannya, agar data menunjukkan detik-detik terakhir sebelum aplikasi tertutup sendiri. Sedikit lebih banyak kerja bagi perangkat</string>
   <string name="start_graph_title">%1$d md untuk mulai · %2$s</string>
   <string name="start_graph_title_waiting">%1$d md dan belum diputar · %2$s</string>
   <string name="start_graph_title_never">Tidak diputar setelah %1$d md · %2$s</string>
@@ -367,6 +370,7 @@
   <string name="msg_player_error">Terjadi eror pemutar %s. Memulai ulang pemutaran…</string>
   <string name="msg_device_refuses_audio">Perangkat menolak memutar suara. Mulai ulang perangkat untuk memperbaikinya.</string>
   <string name="msg_attestation_sign_in">YouTube menghentikan video ini di semua klien untuk memeriksa bahwa Anda bukan bot. Masuk untuk memutarnya.</string>
+  <string name="msg_protected_media">Video ini dilindungi DRM dan tidak dapat diputar di aplikasi ini.</string>
   <string name="msg_refused_on_every_client">YouTube menolak video ini di semua klien yang dicoba: %s. Coba lagi nanti.</string>
   <string name="msg_servers_unreachable">Server video ini sedang tidak dapat dijangkau dari jaringan ini. Mencoba lagi…</string>
   <string name="msg_too_slow_for_format">Koneksi (%s) terlalu lambat untuk kualitas yang dipilih. Pilih yang lebih rendah untuk memutarnya.</string>
@@ -597,7 +601,7 @@
   <string name="quick_toggle_watch_later">Sembunyikan video Tonton nanti</string>
   <string name="quick_toggle_watch_later_on">Menyembunyikan video Tonton nanti</string>
   <string name="quick_toggle_watch_later_off">Menandai video Tonton nanti</string>
-  <string name="quick_toggle_ai">Sembunyikan video AI (AiSList)</string>
+  <string name="quick_toggle_ai">Sembunyikan video AI</string>
   <string name="quick_toggle_ai_on">Menyembunyikan video AI</string>
   <string name="quick_toggle_ai_off">Menandai video AI</string>
   <string name="quick_toggle_streamed">Sembunyikan video yang sudah disiarkan dan live</string>
@@ -1391,6 +1395,10 @@
     <string name="aislist_report_as_account_name_desc">Setiap laporan membawa nama akun yang sedang login, yang dapat ditampilkan AiSList di papan peringkat publiknya. Anonim saat logout.</string>
     <string name="aislist_block_on_report">Blokir channel saat melapor</string>
     <string name="aislist_block_on_report_desc">Begitu AiSList menerima laporan, seperti yang dilakukan Blokir channel</string>
+    <string name="ai_filtering">Pemfilteran AI</string>
+    <string name="youtube_ai_label">Label AI YouTube</string>
+    <string name="youtube_ai_label_desc">Menyembunyikan atau menandai video yang diberi label buatan AI oleh YouTube. Setiap video diperiksa sebelum ditampilkan.</string>
+    <string name="ai_label_notification">Pop-up label AI YouTube di pemutar</string>
     <string name="mute_censored_words">Bisukan kata yang disensor</string>
     <string name="mute_censored_words_desc">Membisukan kata yang ditampilkan teks otomatis YouTube sebagai [ __ ], dengan teks aktif maupun nonaktif. Hanya pada video dengan teks otomatis.</string>
     <string name="subtitle_sentences">Satu kalimat sekaligus</string>
@@ -1422,6 +1430,7 @@
     <string name="card_desc_hide_content">Menyembunyikan Shorts, mix, serta video yang sudah ditonton, akan datang, duplikat, lama, atau cocok dengan kata kunci</string>
     <string name="card_desc_sponsorblock">Melewati sponsor, intro, promosi diri, dan bagian video lain yang telah ditandai komunitas</string>
     <string name="card_desc_aislist">Menyembunyikan atau menandai video dari saluran yang ditandai oleh daftar komunitas sebagai pengunggah konten buatan AI</string>
+    <string name="card_desc_ai_filtering">Menyembunyikan atau menandai video AI: video dari saluran yang ditandai daftar komunitas, dan video yang diberi label buatan AI oleh YouTube</string>
     <string name="card_desc_auto_frame_rate">Mengubah kecepatan refresh TV agar sesuai dengan video, sehingga gerakan kamera yang cepat tidak tersendat</string>
     <string name="card_desc_network_engine">Memilih pustaka jaringan yang memuat video. Coba yang lain jika video terus buffering atau tidak dimuat.</string>
     <string name="card_desc_client_order">Urutan aplikasi mencoba klien YouTube untuk mendapatkan stream video, hingga salah satunya berhasil memutarnya</string>

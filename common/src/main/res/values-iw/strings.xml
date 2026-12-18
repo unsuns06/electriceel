@@ -159,7 +159,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="channels_section_sorting">מיון מדור ערוצים</string>
     <string name="sorting_by_new_content">תוכן חדש</string>
     <string name="sorting_alphabetically">בסדר אלפביתי</string>
-    <string name="sorting_last_viewed">נצפה לאחרונה</string>
+    <string name="sorting_most_relevant">הרלוונטיים ביותר</string>
     <string name="add_to_playlist_sorting">מיון הוספה/הסרה מפלייליסט</string>
     <string name="playlists_section_sorting">מיון מדור פלייליסטים</string>
     <string name="sorting_last_edited">נערך לאחרונה (כמו ב-YouTube)</string>
@@ -218,6 +218,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="msg_applying">מתבצעת החלת %s…</string>
     <string name="msg_done">בוצע</string>
     <string name="msg_live_no_media">ל-%s אין במה להפעיל את השידור החי הזה. מתבצע ניסיון עם לקוח אחר…</string>
+    <string name="msg_live_head_switch">השרת של השידור החי לא ענה: %s. מתבצע ניסיון עם לקוח אחר…</string>
     <string name="msg_live_head_wait">השידור החי לא שולח וידאו כרגע. ממתין…</string>
     <string name="msg_live_no_rewind">לא ניתן להריץ אחורה את השידור החי הזה</string>
     <string name="msg_subtitles_original_for_video">הכתוביות המתורגמות לא נטענו, לכן מוצגות הכתוביות המקוריות בסרטון הזה.</string>
@@ -267,6 +268,8 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="submit_data_on_startup_desc">כשהאפליקציה מופעלת, שולח את הנתונים ברקע אם נרשמו תקלות נגן מאז השליחה האחרונה</string>
     <string name="start_graph">הצגת הפעלות סרטונים</string>
     <string name="start_graph_desc">כפתור הבאגים בנגן מציג גרף של לאן הלך הזמן בזמן שהסרטון התחיל</string>
+    <string name="super_logging">רישום־על</string>
+    <string name="super_logging_desc">מתעד כל 2 שניות מה האפליקציה עושה וכמה זיכרון היא משתמשת, כדי שהנתונים יראו את השניות האחרונות לפני שהאפליקציה נסגרת מעצמה. קצת יותר עבודה למכשיר</string>
     <string name="start_graph_title">%1$d אלפ׳ שנ׳ עד ההתחלה · %2$s</string>
     <string name="start_graph_title_waiting">%1$d אלפ׳ שנ׳ ועדיין לא מתנגן · %2$s</string>
     <string name="start_graph_title_never">לא מתנגן אחרי %1$d אלפ׳ שנ׳ · %2$s</string>
@@ -379,6 +382,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="msg_player_error">אירעה שגיאת נגן %s. מתבצעת התחלה מחדש של ההפעלה…</string>
     <string name="msg_device_refuses_audio">המכשיר מסרב להשמיע צליל. הפעילו מחדש את המכשיר כדי לתקן זאת.</string>
     <string name="msg_attestation_sign_in">YouTube עצר את הסרטון הזה בכל הלקוחות כדי לוודא שאינכם בוט. היכנסו לחשבון כדי להפעיל אותו.</string>
+    <string name="msg_protected_media">הסרטון הזה מוגן ב-DRM ולא ניתן להפעיל אותו באפליקציה הזו.</string>
     <string name="msg_refused_on_every_client">YouTube דחה את הסרטון הזה בכל הלקוחות שנוסו: %s. נסו שוב מאוחר יותר.</string>
     <string name="msg_servers_unreachable">השרתים של הסרטון הזה לא נגישים מהרשת הזו כרגע. מנסה שוב…</string>
     <string name="msg_too_slow_for_format">החיבור (%s) איטי מדי לאיכות שנבחרה. בחרו איכות נמוכה יותר כדי להפעיל אותו.</string>
@@ -614,7 +618,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="quick_toggle_watch_later">הסתרת סרטוני לצפייה בהמשך</string>
     <string name="quick_toggle_watch_later_on">סרטוני לצפייה בהמשך מוסתרים</string>
     <string name="quick_toggle_watch_later_off">סרטוני לצפייה בהמשך מסומנים</string>
-    <string name="quick_toggle_ai">הסתרת סרטוני AI ‏(AiSList)</string>
+    <string name="quick_toggle_ai">הסתרת סרטוני AI</string>
     <string name="quick_toggle_ai_on">סרטוני AI מוסתרים</string>
     <string name="quick_toggle_ai_off">סרטוני AI מסומנים</string>
     <string name="quick_toggle_streamed">הסתרת סרטונים ששודרו ושידורים חיים</string>
@@ -1437,6 +1441,10 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="aislist_report_as_account_name_desc">כל דיווח נושא את שם החשבון המחובר, ש-AiSList עשוי להציג בטבלת המובילים הציבורית שלו. אנונימי כשאין חשבון מחובר.</string>
     <string name="aislist_block_on_report">חסימת הערוץ בעת הדיווח</string>
     <string name="aislist_block_on_report_desc">ברגע ש-AiSList מקבל את הדיווח, כמו \"חסימת הערוץ\"</string>
+    <string name="ai_filtering">סינון AI</string>
+    <string name="youtube_ai_label">תווית ה-AI של YouTube</string>
+    <string name="youtube_ai_label_desc">מסתיר או מסמן סרטונים ש-YouTube מתייג כסרטונים שנוצרו באמצעות AI. כל סרטון נבדק לפני שהוא מוצג.</string>
+    <string name="ai_label_notification">הודעה קופצת על תווית ה-AI של YouTube בנגן</string>
     <string name="mute_censored_words">השתקת מילים מצונזרות</string>
     <string name="mute_censored_words_desc">משתיק את המילים שהכתוביות האוטומטיות של YouTube מציגות כ-[ __ ], עם כתוביות או בלעדיהן. רק בסרטונים עם כתוביות אוטומטיות.</string>
     <string name="subtitle_sentences">משפט אחד בכל פעם</string>
@@ -1468,6 +1476,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="card_desc_hide_content">מסתיר את Shorts, מיקסים וסרטונים שנצפו, עתידיים, כפולים, ישנים או כאלה שתואמים מילות מפתח</string>
     <string name="card_desc_sponsorblock">מדלג על חסויות, פתיחים, קידום עצמי וחלקים אחרים של סרטונים שהקהילה סימנה</string>
     <string name="card_desc_aislist">מסתיר או מסמן סרטונים מערוצים שרשימה קהילתית מסמנת כמפרסמים תוכן שנוצר בבינה מלאכותית</string>
+    <string name="card_desc_ai_filtering">מסתיר או מסמן סרטוני AI: סרטונים מערוצים שרשימה קהילתית מסמנת, וסרטונים ש-YouTube מתייג כסרטונים שנוצרו באמצעות AI</string>
     <string name="card_desc_auto_frame_rate">מחליף את קצב הרענון של הטלוויזיה כך שיתאים לסרטון, כדי שתנועות מצלמה מהירות לא יקפצו</string>
     <string name="card_desc_network_engine">בוחר את ספריית הרשת שטוענת את הסרטונים. נסה אחרת אם הסרטונים נתקעים בטעינה או לא נטענים.</string>
     <string name="card_desc_client_order">הסדר שבו האפליקציה מנסה את לקוחות YouTube כדי לקבל את הזרמים של סרטון, עד שאחד מהם מנגן</string>

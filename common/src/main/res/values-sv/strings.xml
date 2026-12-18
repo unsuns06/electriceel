@@ -155,7 +155,7 @@
   <string name="channels_section_sorting">Sortera avsnittet Kanaler</string>
   <string name="sorting_by_new_content">Nytt innehåll</string>
   <string name="sorting_alphabetically">Alfabetiskt</string>
-  <string name="sorting_last_viewed">Senast tittat på</string>
+  <string name="sorting_most_relevant">Mest relevanta</string>
   <string name="add_to_playlist_sorting">Sortering i Lägg till/ta bort från spellista</string>
   <string name="playlists_section_sorting">Sortera avsnittet Spellistor</string>
   <string name="sorting_last_edited">Senast redigerad (som på YouTube)</string>
@@ -214,6 +214,7 @@
   <string name="msg_applying">Tillämpar %s …</string>
   <string name="msg_done">Klart</string>
   <string name="msg_live_no_media">%s har inget att spela upp den här livesändningen med. Provar en annan klient…</string>
+  <string name="msg_live_head_switch">Livesändningens server svarade inte: %s. Provar en annan klient…</string>
   <string name="msg_live_head_wait">Livesändningen skickar ingen video just nu. Väntar…</string>
   <string name="msg_live_no_rewind">Den här livesändningen kan inte spolas tillbaka</string>
   <string name="msg_subtitles_original_for_video">De översatta undertexterna lästes inte in, så originalundertexterna visas för den här videon.</string>
@@ -262,6 +263,8 @@
   <string name="submit_data_on_startup_desc">När appen startar skickas data i bakgrunden om spelarfel har registrerats sedan senaste sändningen</string>
   <string name="start_graph">Visa videostarter</string>
   <string name="start_graph_desc">Buggknappen i spelaren visar ett diagram över vart tiden tog vägen medan videon startade</string>
+  <string name="super_logging">Superloggning</string>
+  <string name="super_logging_desc">Registrerar varannan sekund vad appen gör och hur mycket minne den använder, så att data visar de sista sekunderna innan appen stängs av sig själv. Lite mer arbete för enheten</string>
   <string name="start_graph_title">%1$d ms till start · %2$s</string>
   <string name="start_graph_title_waiting">%1$d ms och spelar inte än · %2$s</string>
   <string name="start_graph_title_never">Spelar inte efter %1$d ms · %2$s</string>
@@ -373,6 +376,7 @@
   <string name="msg_player_error">Ett spelarfel uppstod: %s. Uppspelningen startas om …</string>
   <string name="msg_device_refuses_audio">Enheten vägrar spela upp ljud. Starta om enheten för att åtgärda det.</string>
   <string name="msg_attestation_sign_in">YouTube stoppade den här videon på alla klienter för att kontrollera att du inte är en bot. Logga in för att spela den.</string>
+  <string name="msg_protected_media">Den här videon är DRM-skyddad och kan inte spelas upp i den här appen.</string>
   <string name="msg_refused_on_every_client">YouTube nekade den här videon på alla klienter som provades: %s. Försök igen senare.</string>
   <string name="msg_servers_unreachable">Den här videons servrar går inte att nå från det här nätverket just nu. Försöker igen…</string>
   <string name="msg_too_slow_for_format">Anslutningen (%s) är för långsam för den valda kvaliteten. Välj en lägre för att spela den.</string>
@@ -608,7 +612,7 @@
   <string name="quick_toggle_watch_later">Dölj videor i Titta senare</string>
   <string name="quick_toggle_watch_later_on">Döljer videor i Titta senare</string>
   <string name="quick_toggle_watch_later_off">Markerar videor i Titta senare</string>
-  <string name="quick_toggle_ai">Dölj AI-videor (AiSList)</string>
+  <string name="quick_toggle_ai">Dölj AI-videor</string>
   <string name="quick_toggle_ai_on">Döljer AI-videor</string>
   <string name="quick_toggle_ai_off">Markerar AI-videor</string>
   <string name="quick_toggle_streamed">Dölj streamade videor och livevideor</string>
@@ -1412,6 +1416,10 @@
     <string name="aislist_report_as_account_name_desc">Varje rapport innehåller namnet på det inloggade kontot, som AiSList kan visa på sin offentliga topplista. Anonym när du är utloggad.</string>
     <string name="aislist_block_on_report">Blockera kanalen vid rapportering</string>
     <string name="aislist_block_on_report_desc">När AiSList tar emot rapporten, som Blockera kanalen gör</string>
+    <string name="ai_filtering">AI-filtrering</string>
+    <string name="youtube_ai_label">YouTubes AI-etikett</string>
+    <string name="youtube_ai_label_desc">Döljer eller markerar de videor som YouTube märker som gjorda med AI. Varje video slås upp innan den visas.</string>
+    <string name="ai_label_notification">Popup-meddelande om YouTubes AI-etikett i spelaren</string>
     <string name="mute_censored_words">Tysta censurerade ord</string>
     <string name="mute_censored_words_desc">Tystar orden som YouTubes automatiska textning visar som [ __ ], med textning på eller av. Bara på videor med automatisk textning.</string>
     <string name="subtitle_sentences">En mening i taget</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">Döljer Shorts, mixar och sedda, kommande, dubblerade, gamla eller sökordsmatchande videor</string>
     <string name="card_desc_sponsorblock">Hoppar över sponsorer, intron, egenreklam och andra delar av videor som communityn har markerat</string>
     <string name="card_desc_aislist">Döljer eller markerar videor från kanaler som en communitylista anger publicerar AI-genererat innehåll</string>
+    <string name="card_desc_ai_filtering">Döljer eller markerar AI-videor: de från kanaler som en communitylista anger, och de som YouTube märker som gjorda med AI</string>
     <string name="card_desc_auto_frame_rate">Byter tv:ns uppdateringsfrekvens efter videon, så att snabba kamerarörelser inte hackar</string>
     <string name="card_desc_network_engine">Väljer nätverksbiblioteket som läser in videor. Prova ett annat om videor buffrar eller inte läses in.</string>
     <string name="card_desc_client_order">Ordningen som appen provar YouTubes klienter i för att hämta en videos strömmar, tills en spelar upp den</string>

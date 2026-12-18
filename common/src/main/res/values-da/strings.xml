@@ -135,7 +135,7 @@
   <string name="channels_section_sorting">Sortering i kanalsektion</string>
   <string name="sorting_by_new_content">Nyt indhold</string>
   <string name="sorting_alphabetically">Alfabetisk</string>
-  <string name="sorting_last_viewed">Sidst set</string>
+  <string name="sorting_most_relevant">Mest relevante</string>
   <string name="add_to_playlist_sorting">Sortering i Tilføj/fjern fra playliste</string>
   <string name="playlists_section_sorting">Sortering i Playlister-sektionen</string>
   <string name="sorting_last_edited">Senest redigeret (som på YouTube)</string>
@@ -318,6 +318,7 @@
   <string name="msg_player_error">Afpillerfejl opstod %s. Genstarter afspilning…</string>
   <string name="msg_device_refuses_audio">Enheden nægter at afspille lyd. Genstart enheden for at løse det.</string>
   <string name="msg_attestation_sign_in">YouTube stoppede denne video på alle klienter for at tjekke, at du ikke er en bot. Log ind for at afspille den.</string>
+  <string name="msg_protected_media">Denne video er DRM-beskyttet og kan ikke afspilles i denne app.</string>
   <string name="msg_refused_on_every_client">YouTube afviste denne video på alle de prøvede klienter: %s. Prøv igen senere.</string>
   <string name="msg_servers_unreachable">Denne videos servere kan ikke nås fra dette netværk lige nu. Prøver igen…</string>
   <string name="msg_too_slow_for_format">Forbindelsen (%s) er for langsom til den valgte kvalitet. Vælg en lavere for at afspille den.</string>
@@ -389,6 +390,8 @@
   <string name="submit_data_on_startup_desc">Når appen starter, sendes dataene i baggrunden, hvis der er registreret afspillerfejl siden sidste afsendelse</string>
   <string name="start_graph">Vis videostarter</string>
   <string name="start_graph_desc">Fejlknappen i afspilleren viser et diagram over, hvor tiden gik, mens videoen startede</string>
+  <string name="super_logging">Superlogning</string>
+  <string name="super_logging_desc">Registrerer hvert 2. sekund, hvad appen laver, og hvor meget hukommelse den bruger, så dataene viser de sidste sekunder, før appen lukker af sig selv. Lidt mere arbejde for enheden</string>
   <string name="start_graph_title">%1$d ms til start · %2$s</string>
   <string name="start_graph_title_waiting">%1$d ms og afspiller endnu ikke · %2$s</string>
   <string name="start_graph_title_never">Afspiller ikke efter %1$d ms · %2$s</string>
@@ -477,6 +480,7 @@
   <string name="content_filtering_filtering">Skjul eller markér indhold</string>
   <string name="msg_done">Færdig</string>
   <string name="msg_live_no_media">%s har intet at afspille denne livestream med. Prøver en anden klient…</string>
+  <string name="msg_live_head_switch">Livestreamens server svarede ikke: %s. Prøver en anden klient…</string>
   <string name="msg_live_head_wait">Livestreamen sender ikke video lige nu. Venter…</string>
   <string name="msg_live_no_rewind">Denne livestream kan ikke spoles tilbage</string>
   <string name="msg_subtitles_original_for_video">De oversatte undertekster blev ikke indlæst, så de originale vises for denne video.</string>
@@ -572,7 +576,7 @@
   <string name="quick_toggle_watch_later">Skjul videoer i Se senere</string>
   <string name="quick_toggle_watch_later_on">Skjuler videoer i Se senere</string>
   <string name="quick_toggle_watch_later_off">Markerer videoer i Se senere</string>
-  <string name="quick_toggle_ai">Skjul AI-videoer (AiSList)</string>
+  <string name="quick_toggle_ai">Skjul AI-videoer</string>
   <string name="quick_toggle_ai_on">Skjuler AI-videoer</string>
   <string name="quick_toggle_ai_off">Markerer AI-videoer</string>
   <string name="quick_toggle_streamed">Skjul streamede videoer og livevideoer</string>
@@ -1412,6 +1416,10 @@
     <string name="aislist_report_as_account_name_desc">Hver rapport indeholder navnet på den indloggede konto, som AiSList kan vise på sin offentlige rangliste. Anonym, når du er logget ud.</string>
     <string name="aislist_block_on_report">Blokér kanalen ved rapportering</string>
     <string name="aislist_block_on_report_desc">Når AiSList tager imod rapporten, ligesom \"Blokér kanalen\" gør</string>
+    <string name="ai_filtering">AI-filtrering</string>
+    <string name="youtube_ai_label">YouTubes AI-mærkat</string>
+    <string name="youtube_ai_label_desc">Skjuler eller markerer de videoer, som YouTube mærker som lavet med AI. Hver video slås op, før den vises.</string>
+    <string name="ai_label_notification">Toast om YouTubes AI-mærkat i afspilleren</string>
     <string name="mute_censored_words">Slå censurerede ord fra</string>
     <string name="mute_censored_words_desc">Slår lyden fra for de ord, YouTubes automatiske undertekster viser som [ __ ], med undertekster til eller fra. Kun på videoer med automatiske undertekster.</string>
     <string name="subtitle_sentences">Én sætning ad gangen</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">Skjuler Shorts, mixes og sete, kommende, dublerede, gamle eller søgeordsmatchende videoer</string>
     <string name="card_desc_sponsorblock">Springer sponsorer, intros, selvpromovering og andre dele af videoer over, som fællesskabet har markeret</string>
     <string name="card_desc_aislist">Skjuler eller markerer videoer fra kanaler, som en fællesskabsliste angiver som udgivere af AI-genereret indhold</string>
+    <string name="card_desc_ai_filtering">Skjuler eller markerer AI-videoer: dem fra kanaler, som en fællesskabsliste angiver, og dem, som YouTube mærker som lavet med AI</string>
     <string name="card_desc_auto_frame_rate">Skifter tv\'ets opdateringshastighed, så den passer til videoen, så hurtige kamerabevægelser ikke hakker</string>
     <string name="card_desc_network_engine">Vælger det netværksbibliotek, der indlæser videoer. Prøv et andet, hvis videoer buffer eller ikke indlæses.</string>
     <string name="card_desc_client_order">Rækkefølgen, appen prøver YouTubes klienter i for at hente en videos streams, indtil én afspiller den</string>

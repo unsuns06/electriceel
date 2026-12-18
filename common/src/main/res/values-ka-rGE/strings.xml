@@ -155,7 +155,7 @@
   <string name="channels_section_sorting">არხების სექციის დახარისხება</string>
   <string name="sorting_by_new_content">ახალი კონტენტი</string>
   <string name="sorting_alphabetically">ანბანის მიხედვით</string>
-  <string name="sorting_last_viewed">ბოლო ნანახი</string>
+  <string name="sorting_most_relevant">ყველაზე შესაბამისი</string>
   <string name="add_to_playlist_sorting">დასაკრავ სიაში დამატება/წაშლის დახარისხება</string>
   <string name="playlists_section_sorting">ფლეილისტების განყოფილების დახარისხება</string>
   <string name="sorting_last_edited">ბოლოს რედაქტირებული (როგორც YouTube-ზე)</string>
@@ -214,6 +214,7 @@
   <string name="msg_applying">მზადდება %s…</string>
   <string name="msg_done">მზადაა</string>
   <string name="msg_live_no_media">%s-ს არაფერი აქვს ამ პირდაპირი ტრანსლაციის დასაკრავად. ცდილობს სხვა კლიენტს…</string>
+  <string name="msg_live_head_switch">პირდაპირი ტრანსლაციის სერვერმა არ უპასუხა: %s. ცდილობს სხვა კლიენტს…</string>
   <string name="msg_live_head_wait">პირდაპირი ეთერი ახლა ვიდეოს არ აგზავნის. ლოდინი…</string>
   <string name="msg_live_no_rewind">ამ პირდაპირი ეთერის უკან გადახვევა შეუძლებელია</string>
   <string name="msg_subtitles_original_for_video">თარგმნილი სუბტიტრები ვერ ჩაიტვირთა, ამიტომ ამ ვიდეოსთვის ორიგინალი ნაჩვენებია.</string>
@@ -262,6 +263,8 @@
   <string name="submit_data_on_startup_desc">აპის გაშვებისას ფონურად აგზავნის მონაცემებს, თუ ბოლო გაგზავნის შემდეგ ფლეიერის შეფერხებები დაფიქსირდა</string>
   <string name="start_graph">ვიდეოს გაშვებების ჩვენება</string>
   <string name="start_graph_desc">ფლეიერის ხარვეზის ღილაკი აჩვენებს გრაფიკს, თუ სად დაიხარჯა დრო ვიდეოს გაშვებისას</string>
+  <string name="super_logging">სუპერ ჟურნალი</string>
+  <string name="super_logging_desc">ყოველ 2 წამში იწერს, რას აკეთებს აპი და რამდენ მეხსიერებას იყენებს, რათა მონაცემებმა აჩვენოს ბოლო წამები, სანამ აპი თავისით დაიხურება. ცოტა მეტი სამუშაო მოწყობილობისთვის</string>
   <string name="start_graph_title">%1$d მწმ დაწყებამდე · %2$s</string>
   <string name="start_graph_title_waiting">%1$d მწმ და ჯერ არ უკრავს · %2$s</string>
   <string name="start_graph_title_never">არ უკრავს %1$d მწმ-ის შემდეგ · %2$s</string>
@@ -373,6 +376,7 @@
   <string name="msg_player_error">ფლეიერში წარმოიშვა შეცდომა %s. ვაჩერებ და ვრთავ ხელახლა…</string>
   <string name="msg_device_refuses_audio">მოწყობილობა უარს ამბობს ხმის დაკვრაზე. გამოსასწორებლად გადატვირთეთ მოწყობილობა.</string>
   <string name="msg_attestation_sign_in">YouTube-მა ეს ვიდეო ყველა კლიენტზე შეაჩერა, რომ შეამოწმოს, რომ ბოტი არ ხართ. დასაკრავად შედით ანგარიშში.</string>
+  <string name="msg_protected_media">ეს ვიდეო დაცულია DRM-ით და ამ აპში მისი დაკვრა შეუძლებელია.</string>
   <string name="msg_refused_on_every_client">YouTube-მა ეს ვიდეო ყველა ნაცად კლიენტზე უარყო: %s. სცადეთ მოგვიანებით.</string>
   <string name="msg_servers_unreachable">ამ ვიდეოს სერვერები ახლა ამ ქსელიდან მიუწვდომელია. ხელახლა ცდა…</string>
   <string name="msg_too_slow_for_format">კავშირი (%s) არჩეული ხარისხისთვის ძალიან ნელია. დასაკრავად აირჩიეთ უფრო დაბალი.</string>
@@ -611,7 +615,7 @@
   <string name="quick_toggle_watch_later">მოგვიანებით სანახავი ვიდეოების დამალვა</string>
   <string name="quick_toggle_watch_later_on">მოგვიანებით სანახავი ვიდეოები იმალება</string>
   <string name="quick_toggle_watch_later_off">მოგვიანებით სანახავი ვიდეოები ინიშნება</string>
-  <string name="quick_toggle_ai">AI ვიდეოების დამალვა (AiSList)</string>
+  <string name="quick_toggle_ai">AI ვიდეოების დამალვა</string>
   <string name="quick_toggle_ai_on">AI ვიდეოები იმალება</string>
   <string name="quick_toggle_ai_off">AI ვიდეოები ინიშნება</string>
   <string name="quick_toggle_streamed">ნატრანსლირები და პირდაპირი ვიდეოების დამალვა</string>
@@ -1333,6 +1337,10 @@
   <string name="aislist_report_as_account_name_desc">ყოველი შეტყობინება შეიცავს შესული ანგარიშის სახელს, რომელიც AiSList-მა შეიძლება აჩვენოს თავის საჯარო ლიდერბორდზე. გასვლის შემდეგ ანონიმურად.</string>
   <string name="aislist_block_on_report">არხის დაბლოკვა შეტყობინებისას</string>
   <string name="aislist_block_on_report_desc">როგორც კი AiSList მიიღებს შეტყობინებას, ისე, როგორც არხის დაბლოკვა აკეთებს</string>
+  <string name="ai_filtering">AI ფილტრაცია</string>
+  <string name="youtube_ai_label">YouTube-ის AI ნიშანი</string>
+  <string name="youtube_ai_label_desc">მალავს ან მონიშნავს ვიდეოებს, რომლებსაც YouTube AI-ით შექმნილად მიიჩნევს. თითოეული ვიდეო ჩვენებამდე მოწმდება.</string>
+  <string name="ai_label_notification">YouTube-ის AI ნიშნის ამოვარდნილი შეტყობინება ფლეიერში</string>
   <string name="mute_censored_words">ცენზურირებული სიტყვების დადუმება</string>
   <string name="mute_censored_words_desc">ადუმებს სიტყვებს, რომლებსაც YouTube-ის ავტომატური სუბტიტრები აჩვენებს როგორც [ __ ], სუბტიტრები ჩართული იქნება თუ არა. მხოლოდ ავტომატური სუბტიტრების მქონე ვიდეოებზე.</string>
   <string name="subtitle_sentences">თითო წინადადება</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">მალავს Shorts-ს, მიქსებს და ნანახ, მომავალ, დუბლირებულ, ძველ ან საკვანძო სიტყვების შესაბამის ვიდეოებს</string>
     <string name="card_desc_sponsorblock">გამოტოვებს სპონსორებს, შესავლებს, თვითრეკლამას და ვიდეოს სხვა ნაწილებს, რომლებიც საზოგადოებამ მონიშნა</string>
     <string name="card_desc_aislist">მალავს ან მონიშნავს ვიდეოებს იმ არხებიდან, რომლებსაც საზოგადოების სია ხელოვნური ინტელექტით შექმნილი კონტენტის გამომქვეყნებლად მიიჩნევს</string>
+    <string name="card_desc_ai_filtering">მალავს ან მონიშნავს AI ვიდეოებს: საზოგადოების სიაში მითითებული არხების ვიდეოებს და მათ, რომლებსაც YouTube AI-ით შექმნილად მიიჩნევს</string>
     <string name="card_desc_auto_frame_rate">ცვლის ტელევიზორის განახლების სიხშირეს ვიდეოს შესაბამისად, რომ კამერის სწრაფი მოძრაობა არ ხტუნავდეს</string>
     <string name="card_desc_network_engine">ირჩევს ქსელის ბიბლიოთეკას, რომელიც ვიდეოებს ტვირთავს. სცადეთ სხვა, თუ ვიდეოები ბუფერდება ან არ იტვირთება.</string>
     <string name="card_desc_client_order">თანმიმდევრობა, რომლითაც აპი ცდის YouTube-ის კლიენტებს ვიდეოს ნაკადების მისაღებად, სანამ რომელიმე არ დაუკრავს</string>

@@ -136,7 +136,7 @@
     <string name="channels_section_sorting">Channel section sorting</string>
     <string name="sorting_by_new_content">Conținut nou</string>
     <string name="sorting_alphabetically">Alfabetic</string>
-    <string name="sorting_last_viewed">Văzut ultima dată</string>
+    <string name="sorting_most_relevant">Cele mai relevante</string>
     <string name="add_to_playlist_sorting">Sortarea pentru „Adaugă în lista de redare”</string>
     <string name="playlists_section_sorting">Sortarea secțiunii Liste de redare</string>
     <string name="sorting_last_edited">Editate ultima dată (ca pe YouTube)</string>
@@ -214,6 +214,7 @@
     <string name="msg_applying">Se aplică %s</string>
     <string name="msg_done">Terminat</string>
     <string name="msg_live_no_media">%s nu are cu ce reda această transmisiune în direct. Se încearcă alt client…</string>
+    <string name="msg_live_head_switch">Serverul transmisiunii în direct nu a răspuns: %s. Se încearcă alt client…</string>
     <string name="msg_live_head_wait">Transmisiunea live nu trimite video acum. Se așteaptă…</string>
     <string name="msg_live_no_rewind">Această transmisiune live nu poate fi derulată înapoi</string>
     <string name="msg_subtitles_original_for_video">Subtitrările traduse nu s-au încărcat, așa că pentru acest videoclip se afișează cele originale.</string>
@@ -263,6 +264,8 @@
     <string name="submit_data_on_startup_desc">La pornirea aplicației, trimite datele în fundal dacă de la ultima trimitere au fost înregistrate erori ale playerului</string>
     <string name="start_graph">Arată pornirile videoclipurilor</string>
     <string name="start_graph_desc">Butonul de erori din player arată un grafic cu timpul consumat cât a pornit videoclipul</string>
+    <string name="super_logging">Super jurnalizare</string>
+    <string name="super_logging_desc">La fiecare 2 secunde înregistrează ce face aplicația și câtă memorie folosește, ca datele să arate ultimele secunde înainte ca aplicația să se închidă singură. Puțin mai multă muncă pentru dispozitiv</string>
     <string name="start_graph_title">%1$d ms până la pornire · %2$s</string>
     <string name="start_graph_title_waiting">%1$d ms și încă nu rulează · %2$s</string>
     <string name="start_graph_title_never">Nu rulează după %1$d ms · %2$s</string>
@@ -375,6 +378,7 @@
     <string name="msg_player_error">A apărut eroarea %s la player. Se repornește redării..</string>
     <string name="msg_device_refuses_audio">Dispozitivul refuză să redea sunetul. Reporniți dispozitivul pentru a remedia problema.</string>
     <string name="msg_attestation_sign_in">YouTube a oprit acest videoclip pe toți clienții pentru a verifica dacă nu sunteți un robot. Conectați-vă pentru a-l reda.</string>
+    <string name="msg_protected_media">Acest videoclip este protejat prin DRM și nu poate fi redat în această aplicație.</string>
     <string name="msg_refused_on_every_client">YouTube a refuzat acest videoclip pe toți clienții încercați: %s. Încercați din nou mai târziu.</string>
     <string name="msg_servers_unreachable">Serverele acestui videoclip nu pot fi accesate din această rețea acum. Se încearcă din nou…</string>
     <string name="msg_too_slow_for_format">Conexiunea (%s) este prea lentă pentru calitatea aleasă. Alegeți una mai mică pentru a-l reda.</string>
@@ -618,7 +622,7 @@
     <string name="quick_toggle_watch_later">Ascunde videoclipurile din Vizionează mai târziu</string>
     <string name="quick_toggle_watch_later_on">Se ascund videoclipurile din Vizionează mai târziu</string>
     <string name="quick_toggle_watch_later_off">Se marchează videoclipurile din Vizionează mai târziu</string>
-    <string name="quick_toggle_ai">Ascunde videoclipurile IA (AiSList)</string>
+    <string name="quick_toggle_ai">Ascunde videoclipurile IA</string>
     <string name="quick_toggle_ai_on">Se ascund videoclipurile IA</string>
     <string name="quick_toggle_ai_off">Se marchează videoclipurile IA</string>
     <string name="quick_toggle_streamed">Ascunde videoclipurile transmise și în direct</string>
@@ -1339,6 +1343,10 @@
     <string name="aislist_report_as_account_name_desc">Fiecare raportare poartă numele contului conectat, pe care AiSList îl poate afișa în clasamentul său public. Anonim când nu sunteți conectat.</string>
     <string name="aislist_block_on_report">Blochează canalul la raportare</string>
     <string name="aislist_block_on_report_desc">Imediat ce AiSList acceptă raportarea, așa cum face \"Blocați canalul\"</string>
+    <string name="ai_filtering">Filtrare IA</string>
+    <string name="youtube_ai_label">Eticheta IA a YouTube</string>
+    <string name="youtube_ai_label_desc">Ascunde sau marchează videoclipurile pe care YouTube le etichetează ca fiind create cu IA. Fiecare videoclip este verificat înainte de a fi afișat.</string>
+    <string name="ai_label_notification">Notificare toast pentru eticheta IA a YouTube în player</string>
     <string name="mute_censored_words">Dezactivează sunetul cuvintelor cenzurate</string>
     <string name="mute_censored_words_desc">Dezactivează sunetul cuvintelor pe care subtitrările automate YouTube le afișează ca [ __ ], cu subtitrările activate sau nu. Doar la videoclipurile cu subtitrări automate.</string>
     <string name="subtitle_sentences">O propoziție pe rând</string>
@@ -1464,6 +1472,7 @@
     <string name="card_desc_hide_content">Ascunde Shorts, mixurile și videoclipurile vizionate, viitoare, duplicate, vechi sau potrivite cu cuvinte cheie</string>
     <string name="card_desc_sponsorblock">Sare peste sponsori, introduceri, autopromovare și alte părți ale videoclipurilor marcate de comunitate</string>
     <string name="card_desc_aislist">Ascunde sau marchează videoclipurile de pe canalele pe care o listă a comunității le semnalează că publică conținut generat de IA</string>
+    <string name="card_desc_ai_filtering">Ascunde sau marchează videoclipurile IA: cele de pe canalele semnalate de o listă a comunității și cele pe care YouTube le etichetează ca fiind create cu IA</string>
     <string name="card_desc_auto_frame_rate">Schimbă rata de reîmprospătare a televizorului după videoclip, astfel încât mișcările rapide ale camerei să nu sacadeze</string>
     <string name="card_desc_network_engine">Alege biblioteca de rețea care încarcă videoclipurile. Încercați alta dacă videoclipurile se încarcă în buffer sau nu se încarcă.</string>
     <string name="card_desc_client_order">Ordinea în care aplicația încearcă clienții YouTube pentru a obține fluxurile unui videoclip, până când unul îl redă</string>

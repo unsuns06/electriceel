@@ -150,7 +150,7 @@
   <string name="channels_section_sorting">ordenación das seccións de canles</string>
   <string name="sorting_by_new_content">Novo contido</string>
   <string name="sorting_alphabetically">Alfabéticamente</string>
-  <string name="sorting_last_viewed">Derradeira visualización</string>
+  <string name="sorting_most_relevant">Máis relevantes</string>
   <string name="add_to_playlist_sorting">Ordenación de Engadir/Eliminar da lista de reprodución</string>
   <string name="playlists_section_sorting">Ordenación da sección de listaxes de reprodución</string>
   <string name="sorting_last_edited">Última edición (como en YouTube)</string>
@@ -208,6 +208,7 @@
   <string name="msg_applying">Aplicando %s</string>
   <string name="msg_done">Feito</string>
   <string name="msg_live_no_media">%s non ten nada para reproducir esta emisión en directo. Probando outro cliente…</string>
+  <string name="msg_live_head_switch">O servidor da emisión en directo non respondeu: %s. Probando outro cliente…</string>
   <string name="msg_live_head_wait">A emisión en directo non está a enviar vídeo agora mesmo. Agardando…</string>
   <string name="msg_live_no_rewind">Esta emisión en directo non se pode rebobinar</string>
   <string name="msg_subtitles_original_for_video">Os subtítulos traducidos non se cargaron, así que se amosan os orixinais neste vídeo.</string>
@@ -256,6 +257,8 @@
   <string name="submit_data_on_startup_desc">Ao iniciar a aplicación, envía os datos en segundo plano se se rexistraron fallos do reprodutor desde o último envío</string>
   <string name="start_graph">Mostrar os inicios de vídeo</string>
   <string name="start_graph_desc">O botón de erros do reprodutor mostra un gráfico de en que se foi o tempo mentres o vídeo comezaba</string>
+  <string name="super_logging">Superrexistro</string>
+  <string name="super_logging_desc">Cada 2 segundos rexistra o que fai a aplicación e a memoria que usa, para que os datos amosen os últimos segundos antes de que a aplicación se peche soa. Un pouco máis de traballo para o dispositivo</string>
   <string name="start_graph_title">%1$d ms ata comezar · %2$s</string>
   <string name="start_graph_title_waiting">%1$d ms e aínda sen reproducir · %2$s</string>
   <string name="start_graph_title_never">Sen reproducir tras %1$d ms · %2$s</string>
@@ -367,6 +370,7 @@
   <string name="msg_player_error">Produciuse un erro do reprodutor %s. Reiniciando a reprodución…</string>
   <string name="msg_device_refuses_audio">O dispositivo négase a reproducir son. Reinicia o dispositivo para solucionalo.</string>
   <string name="msg_attestation_sign_in">YouTube detivo este vídeo en todos os clientes para comprobar que non es un bot. Inicia sesión para reproducilo.</string>
+  <string name="msg_protected_media">Este vídeo está protexido con DRM e non se pode reproducir nesta aplicación.</string>
   <string name="msg_refused_on_every_client">YouTube rexeitou este vídeo en todos os clientes probados: %s. Téntao de novo máis tarde.</string>
   <string name="msg_servers_unreachable">Os servidores deste vídeo non son accesibles desde esta rede agora mesmo. Tentándoo de novo…</string>
   <string name="msg_too_slow_for_format">A conexión (%s) é lenta de máis para a calidade escollida. Escolle unha máis baixa para reproducilo.</string>
@@ -600,7 +604,7 @@
   <string name="quick_toggle_watch_later">Ocultar os vídeos de Ver máis tarde</string>
   <string name="quick_toggle_watch_later_on">Ocultando os vídeos de Ver máis tarde</string>
   <string name="quick_toggle_watch_later_off">Marcando os vídeos de Ver máis tarde</string>
-  <string name="quick_toggle_ai">Ocultar os vídeos de IA (AiSList)</string>
+  <string name="quick_toggle_ai">Ocultar os vídeos de IA</string>
   <string name="quick_toggle_ai_on">Ocultando os vídeos de IA</string>
   <string name="quick_toggle_ai_off">Marcando os vídeos de IA</string>
   <string name="quick_toggle_streamed">Ocultar os vídeos emitidos e ao vivo</string>
@@ -1412,6 +1416,10 @@
     <string name="aislist_report_as_account_name_desc">Cada denuncia leva o nome da conta con sesión iniciada, que AiSList pode mostrar na súa clasificación pública. Anónimo se pechaches a sesión.</string>
     <string name="aislist_block_on_report">Bloquear a canle ao denunciala</string>
     <string name="aislist_block_on_report_desc">En canto AiSList acepta a denuncia, como fai \"Bloquear a canle\"</string>
+    <string name="ai_filtering">Filtrado de IA</string>
+    <string name="youtube_ai_label">Etiqueta de IA de YouTube</string>
+    <string name="youtube_ai_label_desc">Oculta ou marca os vídeos que YouTube etiqueta como feitos con IA. Cada vídeo consúltase antes de mostralo.</string>
+    <string name="ai_label_notification">Mensaxe emerxente da etiqueta de IA de YouTube no reprodutor</string>
     <string name="mute_censored_words">Silenciar as palabras censuradas</string>
     <string name="mute_censored_words_desc">Silencia as palabras que os subtítulos automáticos de YouTube mostran como [ __ ], cos subtítulos activados ou non. Só en vídeos con subtítulos automáticos.</string>
     <string name="subtitle_sentences">Unha frase de cada vez</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">Oculta os Curtos, as mesturas e os vídeos vistos, próximos, duplicados, antigos ou que coinciden con palabras clave</string>
     <string name="card_desc_sponsorblock">Salta patrocinios, introducións, autopromoción e outras partes dos vídeos que marcou a comunidade</string>
     <string name="card_desc_aislist">Oculta ou marca os vídeos de canles que unha lista da comunidade sinala por publicar contido xerado por IA</string>
+    <string name="card_desc_ai_filtering">Oculta ou marca os vídeos de IA: os de canles que sinala unha lista da comunidade e os que YouTube etiqueta como feitos con IA</string>
     <string name="card_desc_auto_frame_rate">Cambia a frecuencia de actualización do televisor para que coincida co vídeo e os movementos rápidos de cámara non tremen</string>
     <string name="card_desc_network_engine">Escolle a biblioteca de rede que carga os vídeos. Proba outra se os vídeos se deteñen a cargar ou non cargan.</string>
     <string name="card_desc_client_order">A orde na que a aplicación proba os clientes de YouTube para obter as emisións dun vídeo, ata que un o reproduce</string>

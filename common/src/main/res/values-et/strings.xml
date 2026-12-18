@@ -137,7 +137,7 @@
   <string name="channels_section_sorting">Kanalite jaotise sorteerimine</string>
   <string name="sorting_by_new_content">Uudsuse järgi</string>
   <string name="sorting_alphabetically">Tähestiku järgi</string>
-  <string name="sorting_last_viewed">Viimati vaatamise järgi</string>
+  <string name="sorting_most_relevant">Kõige asjakohasemad</string>
   <string name="add_to_playlist_sorting">Esitusloendisse lisamise sorteerimine</string>
   <string name="playlists_section_sorting">Esitusloendite jaotise sorteerimine</string>
   <string name="sorting_last_edited">Viimati muudetud (nagu YouTube\'is)</string>
@@ -192,6 +192,7 @@
   <string name="msg_applying">Kasutatakse %s</string>
   <string name="msg_done">Valmis</string>
   <string name="msg_live_no_media">Kliendil %s pole midagi, millega seda otseülekannet esitada. Proovitakse teist klienti…</string>
+  <string name="msg_live_head_switch">Otseülekande server ei vastanud: %s. Proovitakse teist klienti…</string>
   <string name="msg_live_head_wait">Otseülekanne ei saada praegu videot. Ootan…</string>
   <string name="msg_live_no_rewind">Seda otseülekannet ei saa tagasi kerida</string>
   <string name="msg_subtitles_original_for_video">Tõlgitud subtiitrid ei laadinud, seega kuvatakse selle video jaoks originaalsed.</string>
@@ -240,6 +241,8 @@
   <string name="submit_data_on_startup_desc">Rakenduse käivitamisel saadab andmed taustal, kui pärast viimast saatmist on salvestatud pleieri tõrkeid</string>
   <string name="start_graph">Näita video käivitusi</string>
   <string name="start_graph_desc">Pleieri veanupp näitab graafikut sellest, kuhu aeg video käivitumise ajal kulus</string>
+  <string name="super_logging">Superlogimine</string>
+  <string name="super_logging_desc">Salvestab iga 2 sekundi järel, mida rakendus teeb ja kui palju mälu see kasutab, et andmed näitaksid viimaseid sekundeid enne, kui rakendus ise sulgub. Seadmele veidi rohkem tööd</string>
   <string name="start_graph_title">%1$d ms käivitumiseni · %2$s</string>
   <string name="start_graph_title_waiting">%1$d ms ja ikka ei mängi · %2$s</string>
   <string name="start_graph_title_never">Ei mängi ka %1$d ms järel · %2$s</string>
@@ -350,6 +353,7 @@
   <string name="msg_player_error">Viga %s. Uuesti laadimine…</string>
   <string name="msg_device_refuses_audio">Seade keeldub heli esitamast. Parandamiseks taaskäivitage seade.</string>
   <string name="msg_attestation_sign_in">YouTube peatas selle video kõigil klientidel, et kontrollida, et sa pole robot. Selle esitamiseks logi sisse.</string>
+  <string name="msg_protected_media">See video on DRM-kaitsega ja seda ei saa selles rakenduses esitada.</string>
   <string name="msg_refused_on_every_client">YouTube keeldus seda videot esitamast kõigil proovitud klientidel: %s. Proovi hiljem uuesti.</string>
   <string name="msg_servers_unreachable">Selle video servereid ei saa sellest võrgust praegu kätte. Proovitakse uuesti…</string>
   <string name="msg_too_slow_for_format">Ühendus (%s) on valitud kvaliteedi jaoks liiga aeglane. Selle esitamiseks vali madalam.</string>
@@ -596,7 +600,7 @@
   <string name="quick_toggle_watch_later">Peida loendi Vaata hiljem videod</string>
   <string name="quick_toggle_watch_later_on">Loendi Vaata hiljem videod peidetakse</string>
   <string name="quick_toggle_watch_later_off">Loendi Vaata hiljem videod märgistatakse</string>
-  <string name="quick_toggle_ai">Peida TI-videod (AiSList)</string>
+  <string name="quick_toggle_ai">Peida TI-videod</string>
   <string name="quick_toggle_ai_on">TI-videod peidetakse</string>
   <string name="quick_toggle_ai_off">TI-videod märgistatakse</string>
   <string name="quick_toggle_streamed">Peida voogesitatud ja otsevideod</string>
@@ -1412,6 +1416,10 @@
     <string name="aislist_report_as_account_name_desc">Iga teade sisaldab sisselogitud konto nime, mida AiSList võib näidata oma avalikus edetabelis. Väljalogituna anonüümne.</string>
     <string name="aislist_block_on_report">Blokeeri kanal teatamisel</string>
     <string name="aislist_block_on_report_desc">Kui AiSList teate vastu võtab, nagu teeb Blokeeri kanal</string>
+    <string name="ai_filtering">TI filtreerimine</string>
+    <string name="youtube_ai_label">YouTube\'i TI-silt</string>
+    <string name="youtube_ai_label_desc">Peidab või märgib videod, mille YouTube märgistab tehisintellektiga loodud videoteks. Iga videot kontrollitakse enne kuvamist.</string>
+    <string name="ai_label_notification">YouTube\'i TI-sildi ujuv teavitus pleieris</string>
     <string name="mute_censored_words">Vaigista tsenseeritud sõnad</string>
     <string name="mute_censored_words_desc">Vaigistab sõnad, mida YouTube\'i automaatsed subtiitrid näitavad kujul [ __ ], subtiitrid sees või väljas. Ainult automaatsete subtiitritega videotes.</string>
     <string name="subtitle_sentences">Üks lause korraga</string>
@@ -1443,6 +1451,7 @@
     <string name="card_desc_hide_content">Peidab lühivideod, miksid ning vaadatud, tulevased, korduvad, vanad või märksõnadele vastavad videod</string>
     <string name="card_desc_sponsorblock">Jätab vahele sponsorid, sissejuhatused, enesereklaami ja muud videoosad, mille kogukond on märkinud</string>
     <string name="card_desc_aislist">Peidab või märgib videod kanalitelt, mille kogukonna loend märgib tehisintellektiga loodud sisu postitajateks</string>
+    <string name="card_desc_ai_filtering">Peidab või märgib TI-videod: kogukonna loendis märgitud kanalite videod ja need, mille YouTube märgistab tehisintellektiga loodud videoteks</string>
     <string name="card_desc_auto_frame_rate">Lülitab teleri värskendussageduse videoga sobivaks, et kiired kaameraliikumised ei hakiks</string>
     <string name="card_desc_network_engine">Valib võrguteegi, mis videod laadib. Proovi teist, kui videod puhverdavad või ei laadi.</string>
     <string name="card_desc_client_order">Järjekord, milles rakendus proovib YouTube\'i kliente video voogude saamiseks, kuni üks neist mängib</string>

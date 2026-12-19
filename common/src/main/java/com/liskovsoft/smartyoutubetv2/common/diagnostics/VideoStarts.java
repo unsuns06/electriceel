@@ -377,6 +377,11 @@ public final class VideoStarts {
     private static final java.util.Set<String> SEEK_PASS_THROUGHS = new java.util.HashSet<>(java.util.Arrays.asList(
             "setPositionMs", "setResumePositionMs", "seekTo", "onSeek", "run", "handleMessage", "dispatchMessage", "dispatchSeekTo"));
     /**
+     * The methods that pass a play or a pause on to the player (see describeCommandCaller): not what told it
+     */
+    private static final java.util.Set<String> COMMAND_PASS_THROUGHS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "setPlayWhenReady", "setPlay", "setPlayEnabled", "run", "handleMessage", "dispatchMessage"));
+    /**
      * The whole of a fetch (see FetchStages#open): its stages are shown, not it
      */
     private static final String FETCH = "fetch";
@@ -555,6 +560,21 @@ public final class VideoStarts {
      */
     private static final boolean[] sIsChunkStarted = new boolean[CHUNK_STAGES.length];
     private static final boolean[] sIsChunkDone = new boolean[CHUNK_STAGES.length];
+    /**
+     * Of each kind of first segment (see CHUNK_STAGES) since the player was prepared: when it first started to load, in the clock's time,
+     * -1 for not yet (see #isTrackStuck). The first: an init asked for again keeps the time it was first asked at (V6Q9HA5D #3).
+     */
+    private static final long[] sChunkStartedMs = new long[CHUNK_STAGES.length];
+    /**
+     * Of each kind of first segment since the player was prepared: when it last loaded, in the clock's time, -1 for not yet (see
+     * #getInitLoadedAtMs)
+     */
+    private static final long[] sChunkDoneMs = new long[CHUNK_STAGES.length];
+    /**
+     * A first segment that started to load and hasn't loaded is stuck once it's been loading this long (see #isTrackStuck)
+     */
+    @VisibleForTesting
+    static final long MIN_STUCK_LOAD_MS = 3_000;
     /**
      * When the player was prepared, in the clock's time: a load of the source before is told after it
      */
@@ -853,6 +873,11 @@ public final class VideoStarts {
         boolean isCached;
         String client;
         String protocol;
+        /**
+         * See VideoStart#signedIn
+         */
+        @Nullable
+        Boolean signedIn;
         /**
          * Of the player, when it was prepared
          */
@@ -1296,6 +1321,17 @@ public final class VideoStarts {
      * Why the formats came from another client than the order's first, e.g. "moved for the video", "after TV http_403": a moment of the
      * formats' stage. Y82PWJXE's videos started on TV_SAMSUNG, whose DASH refused them, and nothing said why not on TV.
      */
+    /**
+     * Its formats were asked with the account or not (see VideoStart#signedIn), after #onFormats
+     */
+    public static void onSignedIn(String videoId, boolean signedIn) {
+        Timer timer = getTimer(videoId);
+
+        if (timer != null) {
+            timer.signedIn = signedIn;
+        }
+    }
+
     public static void onClientReason(String videoId, @Nullable String reason) {
         Timer timer = getTimer(videoId);
 
@@ -1585,6 +1621,8 @@ public final class VideoStarts {
     public static void onPrepare(@Nullable String engine) {
         Arrays.fill(sIsChunkStarted, false);
         Arrays.fill(sIsChunkDone, false);
+        Arrays.fill(sChunkStartedMs, -1);
+        Arrays.fill(sChunkDoneMs, -1);
         sPreparedMs = sClock.now();
         Timer timer = getTimer();
 
@@ -1663,6 +1701,10 @@ public final class VideoStarts {
                 sIsChunkDone[chunk] = false;
             }
 
+            if (!sIsChunkStarted[chunk]) {
+                sChunkStartedMs[chunk] = startMs;
+            }
+
             sIsChunkStarted[chunk] = true;
         }
 
@@ -1705,6 +1747,7 @@ public final class VideoStarts {
 
         if (chunk >= 0 && startMs >= sPreparedMs) {
             sIsChunkDone[chunk] = true;
+            sChunkDoneMs[chunk] = endMs;
         }
 
         if (timer == null || chunk < 0 || timer.prepareMs < 0 || startMs < timer.prepareMs) {
@@ -1841,8 +1884,30 @@ public final class VideoStarts {
     private static boolean isTrackStuck(boolean isVideo) {
         int init = chunkOf(true, isVideo, !isVideo);
         int media = chunkOf(false, isVideo, !isVideo);
+        long nowMs = sClock.now();
 
-        return sIsChunkStarted[init] && !sIsChunkDone[init] || sIsChunkStarted[media] && !sIsChunkDone[media];
+        return isChunkStuck(init, nowMs) || isChunkStuck(media, nowMs);
+    }
+
+    /**
+     * When the track's init segment loaded since the player was prepared, in the clock's time (elapsed realtime), -1 for not yet: a
+     * request of the other track's still unanswered is held by its server, not slow on its path (see the app's
+     * SabrInitRetryDataSource#getEarlyResend)
+     */
+    public static long getInitLoadedAtMs(boolean isVideo) {
+        int chunk = chunkOf(true, isVideo, !isVideo);
+
+        return chunk >= 0 && sIsChunkDone[chunk] ? sChunkDoneMs[chunk] : -1;
+    }
+
+    /**
+     * It started to load MIN_STUCK_LOAD_MS ago or more and hasn't loaded: a request that hangs, not one just asked. MY1KNMNW #1: the start
+     * was reloaded 10 s in for the audio's first chunk, asked 474 ms before, its init having come 0.4 s before that, on a Wi-Fi whose
+     * new connections took 1-2.6 s; the reload cost 1.5 s more. The stuck ones this helps took 8 s and more (DMSTNYZ2 #1, WJC1078J #1).
+     */
+    private static boolean isChunkStuck(int chunk, long nowMs) {
+        return sIsChunkStarted[chunk] && !sIsChunkDone[chunk] && sChunkStartedMs[chunk] >= 0
+                && nowMs - sChunkStartedMs[chunk] >= MIN_STUCK_LOAD_MS;
     }
 
     /**
@@ -2249,6 +2314,21 @@ public final class VideoStarts {
      */
     @Nullable
     static String describeSeekCaller(StackTraceElement[] stack) {
+        return describeCaller(stack, SEEK_PASS_THROUGHS);
+    }
+
+    /**
+     * Of a play or a pause the app told the player (see ExoPlayerController#setPlayWhenReady), the app's code that told it, as a seek's
+     * (see #describeSeekCaller): e.g. "PlaybackFragment.onSeekStarted". Null when none is the app's. D0NKKXXQ's first play counted six
+     * pauses "by app", 0.1 s each, one at each 10 s skip: the skip's own pause, with nothing to tell it from the app pausing the video.
+     */
+    @Nullable
+    public static String describeCommandCaller(StackTraceElement[] stack) {
+        return describeCaller(stack, COMMAND_PASS_THROUGHS);
+    }
+
+    @Nullable
+    private static String describeCaller(StackTraceElement[] stack, java.util.Set<String> passThroughs) {
         boolean isResume = false;
 
         for (StackTraceElement frame : stack) {
@@ -2267,7 +2347,7 @@ public final class VideoStarts {
                 return null;
             }
 
-            if (SEEK_PASS_THROUGHS.contains(method) || method.startsWith("lambda$")) {
+            if (passThroughs.contains(method) || method.startsWith("lambda$")) {
                 isResume |= "setResumePositionMs".equals(method);
                 continue;
             }
@@ -2870,6 +2950,7 @@ public final class VideoStarts {
                 timer.client, timer.protocol, timer.engine, timer.isCached, outcome, endMs - timer.t0, stages, timer.positionMs, timer.video,
                 timer.videoBitrateKbps, warmUps, state, timer.reason, previousExit);
         start.origin = timer.origin;
+        start.signedIn = timer.signedIn;
         // The first one recorded since an install or an update: its code wasn't compiled yet
         start.afterUpdate = !isLookedAt ? getAfterUpdateSafely() : null;
 
@@ -3267,6 +3348,8 @@ public final class VideoStarts {
         sRecoveryReloads = 0;
         Arrays.fill(sIsChunkStarted, false);
         Arrays.fill(sIsChunkDone, false);
+        Arrays.fill(sChunkStartedMs, -1);
+        Arrays.fill(sChunkDoneMs, -1);
         sPreparedMs = -1;
         sEngine = VideoStarts::getEffectiveEngine;
         sHasStarted = false;

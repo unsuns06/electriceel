@@ -28,6 +28,7 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
+import com.liskovsoft.youtubeapi.videoinfo.V2.WarmUps;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -72,9 +73,16 @@ public final class DiagnosticsReport {
     public static JSONObject build(Context context, List<JSONObject> failures, List<JSONObject> videoStarts) {
         MediaServiceManager service = MediaServiceManager.instance();
         List<Account> accounts = service.getAccounts();
+        int vrSignedInAccounts = 0;
 
-        return build(context, service.getSelectedAccount(), accounts != null ? accounts.size() : 0, failures, videoStarts,
-                System.currentTimeMillis());
+        if (accounts != null) {
+            for (Account account : accounts) {
+                vrSignedInAccounts += account.isVrSignedIn() ? 1 : 0;
+            }
+        }
+
+        return build(context, service.getSelectedAccount(), accounts != null ? accounts.size() : 0, vrSignedInAccounts,
+                YouTubeServiceManager.instance().getSignInService().getVrSignInError(), failures, videoStarts, System.currentTimeMillis());
     }
 
     /**
@@ -105,6 +113,17 @@ public final class DiagnosticsReport {
     @VisibleForTesting
     static JSONObject build(Context context, @Nullable Account selectedAccount, int signedInAccounts, List<JSONObject> failures,
                             List<JSONObject> videoStarts, long nowMs) {
+        return build(context, selectedAccount, signedInAccounts, 0, null, failures, videoStarts, nowMs);
+    }
+
+    /**
+     * @param vrSignedInAccounts of the accounts, the ones signed in to the YouTube VR app too (see SignInService#vrSignInObserve)
+     * @param vrSignInError why the VR clients' authorization couldn't be made last, null when it could since (see
+     *                      SignInService#getVrSignInError)
+     */
+    @VisibleForTesting
+    static JSONObject build(Context context, @Nullable Account selectedAccount, int signedInAccounts, int vrSignedInAccounts,
+                            @Nullable String vrSignInError, List<JSONObject> failures, List<JSONObject> videoStarts, long nowMs) {
         Scrubber.update(context);
         DebuggingData debuggingData = DebuggingData.instance(context);
         JSONObject result = new JSONObject();
@@ -140,6 +159,13 @@ public final class DiagnosticsReport {
             JSONObject accountsJson = new JSONObject();
             accountsJson.put("signedIn", signedInAccounts);
             accountsJson.put("active", debuggingData.getAccountNumber(selectedAccount));
+            // The ANDROID_VR clients go with the VR sign-in of the account in use, and aren't asked without it
+            accountsJson.put("vrSignedIn", vrSignedInAccounts);
+            accountsJson.put("activeVrSignedIn", selectedAccount != null && selectedAccount.isVrSignedIn());
+
+            if (vrSignInError != null) {
+                accountsJson.put("vrSignInError", Scrubber.scrub(vrSignInError));
+            }
             app.put("accounts", accountsJson);
             result.put("app", app);
 
@@ -183,7 +209,54 @@ public final class DiagnosticsReport {
             // Sent without them
         }
 
+        try {
+            // This run's warm-ups (see WarmUps), whether a video started or not: how each step ended (the player data ready or not, the
+            // poToken got or none) was told on a start's record only, and a submission sent before any play had nothing of them
+            // (TWPE0NDR, GN82ZFXA, C4PF4VP6)
+            result.put("warmUps", buildWarmUps(android.os.SystemClock.elapsedRealtime()));
+        } catch (JSONException | RuntimeException e) {
+            // Sent without them
+        }
+
         return result;
+    }
+
+    /**
+     * [{"agoMs", "ms" (null while it runs), "steps": [{"name", "ms", "result", "detail"}]}], the oldest first (see WarmUps#snapshot)
+     *
+     * @param nowMs elapsed realtime, as the warm-ups' times are
+     */
+    @VisibleForTesting
+    static JSONArray buildWarmUps(long nowMs) throws JSONException {
+        JSONArray runs = new JSONArray();
+
+        for (WarmUps.Run run : WarmUps.snapshot()) {
+            JSONObject item = new JSONObject();
+            item.put("agoMs", Math.max(0, nowMs - run.startMs));
+            item.put("ms", run.isOpen() ? JSONObject.NULL : run.endMs - run.startMs);
+            JSONArray steps = new JSONArray();
+
+            for (WarmUps.Step step : run.steps) {
+                JSONObject stepJson = new JSONObject();
+                stepJson.put("name", step.name);
+                stepJson.put("ms", step.isOpen() ? JSONObject.NULL : step.endMs - step.startMs);
+
+                if (step.result != null) {
+                    stepJson.put("result", step.result);
+                }
+
+                if (step.detail != null) {
+                    stepJson.put("detail", step.detail);
+                }
+
+                steps.put(stepJson);
+            }
+
+            item.put("steps", steps);
+            runs.put(item);
+        }
+
+        return runs;
     }
 
     /**

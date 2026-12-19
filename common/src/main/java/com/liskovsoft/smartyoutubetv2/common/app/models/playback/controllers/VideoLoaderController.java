@@ -1107,6 +1107,7 @@ public class VideoLoaderController extends BasePlayerController {
         String bgImageUrl = null;
 
         VideoStarts.onFormats(getVideo().videoId, getClientName(formatInfo), formatInfo.getCreatedTimeMs());
+        VideoStarts.onSignedIn(getVideo().videoId, formatInfo.isSignedIn());
         // Before the video takes its formats' live state (see Video#sync): whether it was listed live
         VideoStarts.onLiveState(getVideo().videoId, VideoStarts.describeLiveState(formatInfo, getVideo().isLive));
         VideoStarts.onClientReason(getVideo().videoId, describeClientReason(getVideo().videoId, getClientName(formatInfo)));
@@ -1141,6 +1142,25 @@ public class VideoLoaderController extends BasePlayerController {
 
         if (formatInfo.getPaidContentText() != null && getSponsorBlockData().isPaidContentNotificationEnabled()) {
             MessageHelpers.showMessage(getContext(), formatInfo.getPaidContentText());
+        }
+
+        // Protected (DRM) in every format its answer has: stopped here, told, before any client, format or reload is tried for it (see
+        // ErrorFixerController#stopProtectedMedia). NSY5ACZ7 slSgbbS1XCo: VISIONOS's formats were all protected, and three clients and
+        // five reloads went by before the player said so.
+        if (formatInfo.isProtected() && mErrorFixerController != null) {
+            PlayerFailure failure = newFailure(PlayerFailure.KIND_UNPLAYABLE, formatInfo).detail("protected", true);
+            mErrorFixerController.stopProtectedMedia(failure);
+            failure.record();
+            VideoStarts.onProtocol(null); // none: the video isn't played
+
+            if (!isEmbedPlayer()) {
+                // As an unplayable video's: the player isn't given the formats, so its suggestions don't load with it (see
+                // SuggestionsController#onVideoLoaded), and the video before stays on the screen behind the title
+                mSuggestionsController.loadSuggestions(video);
+                player.showBackground(video.getBackgroundUrl());
+            }
+
+            return;
         }
 
         if (formatInfo.isUnplayable()) {
@@ -1251,7 +1271,7 @@ public class VideoLoaderController extends BasePlayerController {
 
         // Their average bitrates, before the player's tracks are known (see FormatAttempts#onTracks)
         FormatAttempts.onFormats(mFormatProtocol != null ? formatInfo.getAdaptiveFormats() : null);
-        FormatAttempts.onSource(mFormatClient, mFormatProtocol);
+        FormatAttempts.onSource(mFormatClient, mFormatProtocol, formatInfo.isSignedIn());
         FormatAttempts.onFormatsMade(formatInfo.getCreatedTimeMs(), mFormatsAskedMs);
         player.showBackground(bgImageUrl); // remove bg (if video playing) or set another bg
     }

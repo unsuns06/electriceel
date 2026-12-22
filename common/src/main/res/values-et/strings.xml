@@ -174,6 +174,7 @@
   <string name="wait_data_loading">Andmeid laetakse…</string>
   <string name="msg_next_video_retry">Järgmist videot ei saa laadida: %s. Proovitakse uuesti…</string>
   <string name="msg_next_video_failed">Järgmist videot ei saa laadida: %s. Uuesti proovimiseks vajuta Järgmine</string>
+  <string name="msg_video_data_failed">Video andmeid ei saa laadida: %s</string>
   <string name="msg_next_video_unknown_error">vastust pole</string>
   <string name="auto_frame_rate_pause">Automaatse kaadrisageduse vahetuse peatamise aeg</string>
   <string name="auto_frame_rate_applying">Kasutatakse automaatset kaadrisagedust %1$sx%2$s\@%3$s</string>
@@ -339,6 +340,7 @@
   <string name="content_block_self_promo">Enesereklaam</string>
   <string name="content_block_music_off_topic">Mittemusikaalne osa</string>
   <string name="confirm_segment_skip">Jäta %s vahele\?</string>
+  <string name="undo_segment_skip">Võta \"%s\" vahelejätmine tagasi</string>
   <string name="msg_skipping_segment">%s vahele jätmine…</string>
   <string name="content_block_notification_type">Teavituse tüüp</string>
   <string name="content_block_notify_none">Ilma teavituseta</string>
@@ -575,7 +577,9 @@
   <string name="content_block_action_only_skip">Jäta vahele</string>
   <string name="content_block_action_toast">Jäta vahele (teavitusega)</string>
   <string name="content_block_action_dialog">Kuva kinnitusdialoog</string>
+  <string name="content_block_action_undo">Jäta vahele (tagasivõtmise nupuga)</string>
   <string name="content_block_filler">Teemaväline (täide)</string>
+  <string name="content_block_hook">Konks/tervitused</string>
   <string name="keyboard_auto_show">Kuva klaviatuur automaatselt</string>
   <string name="cancel_dialog">Tühista</string>
   <string name="msg_player_error_source2">URL ei tööta või seadme kellaaeg on vale.</string>
@@ -598,6 +602,18 @@
   <string name="hide_old_videos_on">Peidetakse videod vanusega %s või rohkem</string>
   <string name="hide_old_videos_off">Näidatakse igas vanuses videoid</string>
   <string name="hide_old_videos_period">Peida videod vanusega %s või rohkem</string>
+  <string name="hide_videos_by_duration">Peida videod pikkuse järgi</string>
+  <string name="hide_videos_shorter_than">Lühemad kui %s</string>
+  <string name="hide_videos_longer_than">Pikemad kui %s</string>
+  <string name="hide_videos_by_duration_on">Videod peidetakse pikkuse järgi</string>
+  <string name="hide_videos_by_duration_off">Näidatakse igas pikkuses videoid</string>
+  <string name="hide_videos_by_duration_desc">Otse- ja tulevased videod, lühivideod, miksid ja esitusloendid on alati nähtaval, samuti videod, millel pole pikkust.</string>
+  <string name="hide_videos_by_views">Peida videod vaatamiste arvu järgi</string>
+  <string name="hide_videos_fewer_views">Alla %s vaatamise</string>
+  <string name="hide_videos_more_views">Üle %s vaatamise</string>
+  <string name="hide_videos_by_views_on">Videod peidetakse vaatamiste arvu järgi</string>
+  <string name="hide_videos_by_views_off">Näidatakse mis tahes vaatamiste arvuga videoid</string>
+  <string name="hide_videos_by_views_desc">Loeb vaatamiste arvu ainult inglise keeles. Otse- ja tulevased videod, lühivideod, miksid ja esitusloendid on alati nähtaval, samuti videod, millel pole vaatamiste arvu.</string>
   <string name="hide_shorts_on">Lühivideod peidetakse</string>
   <string name="hide_shorts_off">Lühivideod kuvatakse</string>
   <string name="enable_hide_shorts_options">Luba lühivideote peitmise valikud</string>
@@ -791,6 +807,7 @@
   <string name="msg_tunneling_off">Tunneldatud video taasesitus peatas video, seega on see rakenduse taaskäivituseni väljas. Selle väljas hoidmiseks lülita see Arendaja valikutes välja.</string>
   <string name="msg_tunneling_suspended">Tunneldatud video taasesitus peatas video uuesti, seega on see sellel seadmel nüüdsest väljas. Uuesti proovimiseks lülita see Arendaja valikutes välja ja sisse.</string>
   <string name="tunneled_video_playback_suspended_desc">Peatatud: see peatas sellel seadmel video rohkem kui korra, seega esitatakse videod ilma selleta. Uuesti proovimiseks lülita see välja ja sisse.</string>
+  <string name="setting_needs_other_off">Lülita jaotises %2$s välja \"%1$s\", et avada \"%3$s\"</string>
   <string name="master_volume">Peamine helitugevus</string>
   <string name="volume_limit">Helitugevuse piirang</string>
   <string name="player_volume">Helitugevus</string>
@@ -883,6 +900,19 @@
   <string name="set_stream_reminder">Sea otseülekande meeldetuletus</string>
   <string name="playback_starts_shortly">Taasesitus algab automaatselt, kui otseülekanne algab</string>
   <string name="starting_stream">Otseülekande alustamine…</string>
+  <string name="upcoming_starts_in_time">Algab %s pärast</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Algab %d tunni pärast</item>
+    <item quantity="other">Algab %d tunni pärast</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Algab %d päeva pärast</item>
+    <item quantity="other">Algab %d päeva pärast</item>
+  </plurals>
+  <string name="upcoming_today_at">täna kell %s</string>
+  <string name="upcoming_tomorrow_at">homme kell %s</string>
+  <string name="upcoming_date_at">%1$s kell %2$s</string>
+  <string name="upcoming_starting_soon">Algab peagi</string>
   <string name="action_playlist_remove">Eemalda esitusloendist</string>
   <string name="signin_view_title">Kasutaja kood laeb…</string>
   <string name="signin_view_description">Sisselogimiseks sisesta see kood lehel %s</string>
@@ -1133,6 +1163,8 @@
   <string name="hide_watched_from_subscription_groups">Peida vaadatud videod tellimuste rühmadest</string>
   <string name="hide_opened_videos">Peida videod, mille oled avanud</string>
   <string name="hide_opened_videos_desc">Iga video, millel on edenemist, kui väikestki, voogudes. Mitte otsingus, kanalitel ega jaotistes Ajalugu, Vaata hiljem, Esitusloendid, Minu videod.</string>
+  <string name="hide_watched_from_shorts">Peida vaadatud videod jaotisest Lühivideod</string>
+  <string name="hide_watched_from_shorts_desc">Iga lühivideo, mida oled selles rakenduses esitanud, kui vähegi. YouTube ei märgi mujal vaadatud lühivideoid.</string>
   <string name="auto_frame_rate_desc">See valik eemaldab hüplemise kiire kaameraliikumisega stseenides, nt spordiülekannetes</string>
   <string name="channel_filter_hint">Filtreeri kanaleid</string>
   <string name="player_loop_shorts">Korda Shortse</string>
@@ -1290,6 +1322,10 @@
         <item quantity="one">%s tund</item>
         <item quantity="other">%s tundi</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s minut</item>
+      <item quantity="other">%s minutit</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s sekund</item>
         <item quantity="other">%s sekundit</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">Videod, esitusloendid, kanalid ja lingid, mille autor paneb video lõpu peale. Vajuta üles, et ühe valida.</string>
     <string name="player_info_cards">Näita kaarte video keskel</string>
     <string name="player_info_cards_desc">Videod, esitusloendid, kanalid ja lingid, mille looja video keskele lisab, kuvatakse mõne sekundi ülanurgas. Ühe valimiseks vajuta üles.</string>
+    <string name="player_most_replayed">Enim uuesti vaadatud osade graafik</string>
+    <string name="player_most_replayed_desc">Graafik kerimisriba kohal video osadest, mida inimesed kõige rohkem uuesti vaatavad, YouTube\'ist. Populaarsetel videotel on see olemas.</string>
     <string name="add_remove_from_home_rows">Lisa/Eemalda Avalehelt</string>
     <string name="add_channel_to_home">Lisa kanal avalehele</string>
     <string name="remove_channel_from_home">Eemalda kanal avalehelt</string>

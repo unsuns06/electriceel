@@ -195,6 +195,7 @@
     <string name="wait_data_loading">Lūdzu, uzgaidiet, kamēr tiek ielādēti dati…</string>
     <string name="msg_next_video_retry">Nevar ielādēt nākamo video: %s. Mēģina vēlreiz…</string>
     <string name="msg_next_video_failed">Nevar ielādēt nākamo video: %s. Nospiediet Nākamais, lai mēģinātu vēlreiz</string>
+    <string name="msg_video_data_failed">Nevar ielādēt video datus: %s</string>
     <string name="msg_next_video_unknown_error">nav atbildes</string>
     <string name="auto_frame_rate_pause">Automātiskais kadru ātrums (pauze pārslēdzot)</string>
     <string name="auto_frame_rate_applying">Tiek lietots automātiskais kadru ātrums %1$sx%2$s\@%3$s</string>
@@ -362,6 +363,7 @@
     <string name="content_block_self_promo">Neapmaksāta/pašreklāma</string>
     <string name="content_block_music_off_topic">Klipa daļa bez mūzikas</string>
     <string name="confirm_segment_skip">Izlaist segmentu \"%s\"\?</string>
+    <string name="undo_segment_skip">Atsaukt \"%s\" izlaišanu</string>
     <string name="cancel_segment_skip">Atcelt segmenta izlaišanu</string>
     <string name="msg_skipping_segment">Tiek izlaists segments \"%s\"…</string>
     <string name="content_block_notification_type">Paziņojuma veids</string>
@@ -589,7 +591,9 @@
     <string name="content_block_action_only_skip">Tikai izlaist</string>
     <string name="content_block_action_toast">Izlaist ar paziņojumu</string>
     <string name="content_block_action_dialog">Rādīt apstiprinājuma dialoglodziņu</string>
+    <string name="content_block_action_undo">Izlaist ar atsaukšanas pogu</string>
     <string name="content_block_filler">Ārpus tēmas (pildviela)</string>
+    <string name="content_block_hook">Āķis/sveicieni</string>
     <string name="keyboard_auto_show">Rādīt tastatūru automātiski</string>
     <string name="cancel_dialog">Atcelt</string>
     <string name="msg_player_error_source2">URL nedarbojas vai ierīces laiks ir nepareizs.\nParasti tā ir lietotnes kļūda.</string>
@@ -612,6 +616,18 @@
     <string name="hide_old_videos_on">Tiek slēpti video, kuru vecums ir %s vai vairāk</string>
     <string name="hide_old_videos_off">Tiek rādīti jebkura vecuma video</string>
     <string name="hide_old_videos_period">Paslēpt video, kuru vecums ir %s vai vairāk</string>
+    <string name="hide_videos_by_duration">Paslēpt video pēc ilguma</string>
+    <string name="hide_videos_shorter_than">Īsāki nekā %s</string>
+    <string name="hide_videos_longer_than">Garāki nekā %s</string>
+    <string name="hide_videos_by_duration_on">Tiek slēpti video pēc ilguma</string>
+    <string name="hide_videos_by_duration_off">Tiek rādīti jebkura ilguma video</string>
+    <string name="hide_videos_by_duration_desc">Tiešraides un gaidāmie video, Shorts, miksi un atskaņošanas saraksti vienmēr tiek rādīti, tāpat kā video bez ilguma.</string>
+    <string name="hide_videos_by_views">Paslēpt video pēc skatījumu skaita</string>
+    <string name="hide_videos_fewer_views">Mazāk nekā %s skatījumu</string>
+    <string name="hide_videos_more_views">Vairāk nekā %s skatījumu</string>
+    <string name="hide_videos_by_views_on">Tiek slēpti video pēc skatījumu skaita</string>
+    <string name="hide_videos_by_views_off">Tiek rādīti video ar jebkuru skatījumu skaitu</string>
+    <string name="hide_videos_by_views_desc">Skatījumu skaitu nolasa tikai angļu valodā. Tiešraides un gaidāmie video, Shorts, miksi un atskaņošanas saraksti vienmēr tiek rādīti, tāpat kā video bez skatījumu skaita.</string>
     <string name="hide_shorts_on">Shorts tiek slēpti</string>
     <string name="hide_shorts_off">Shorts tiek rādīti</string>
     <string name="enable_hide_shorts_options">Iespējot Shorts slēpšanas opcijas</string>
@@ -814,6 +830,7 @@
     <string name="msg_tunneling_off">Tuneļa video atskaņošana apturēja video, tāpēc tā ir izslēgta līdz lietotnes restartēšanai. Lai tā paliktu izslēgta, izslēdziet to sadaļā Izstrādātāja opcijas.</string>
     <string name="msg_tunneling_suspended">Tuneļa video atskaņošana atkal apturēja video, tāpēc turpmāk tā šajā ierīcē ir izslēgta. Lai mēģinātu vēlreiz, izslēdziet un ieslēdziet to sadaļā Izstrādātāja opcijas.</string>
     <string name="tunneled_video_playback_suspended_desc">Apturēta: šajā ierīcē tā apturēja video vairāk nekā vienreiz, tāpēc video tiek atskaņoti bez tās. Izslēdziet un ieslēdziet, lai mēģinātu vēlreiz.</string>
+    <string name="setting_needs_other_off">Izslēdziet \"%1$s\" sadaļā %2$s, lai atbloķētu \"%3$s\"</string>
     <string name="master_volume">Galvenais skaļums</string>
     <string name="volume_limit">Skaļuma ierobežojums</string>
     <string name="player_volume">Skaļums</string>
@@ -914,6 +931,21 @@
     <string name="set_stream_reminder">Iestatīt straumes atgādinājumu</string>
     <string name="playback_starts_shortly">Atskaņošana sāksies automātiski, kad straume būs gatava</string>
     <string name="starting_stream">Tiek sākta straume…</string>
+    <string name="upcoming_starts_in_time">Sāksies pēc %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="zero">Sāksies pēc %d stundām</item>
+        <item quantity="one">Sāksies pēc %d stundas</item>
+        <item quantity="other">Sāksies pēc %d stundām</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="zero">Sāksies pēc %d dienām</item>
+        <item quantity="one">Sāksies pēc %d dienas</item>
+        <item quantity="other">Sāksies pēc %d dienām</item>
+    </plurals>
+    <string name="upcoming_today_at">šodien plkst. %s</string>
+    <string name="upcoming_tomorrow_at">rīt plkst. %s</string>
+    <string name="upcoming_date_at">%1$s plkst. %2$s</string>
+    <string name="upcoming_starting_soon">Drīz sāksies</string>
     <string name="action_playlist_remove">Noņemt no atskaņošanas saraksta</string>
     <string name="signin_view_title">Tiek ielādēts lietotāja kods…</string>
     <string name="signin_view_description">Lai pierakstītos, ievadiet šo kodu lapā %s\nPIEZĪME. Darbojas tikai ar Firefox vai Chrome pārlūkiem.</string>
@@ -1040,6 +1072,8 @@
     <string name="player_end_screen_desc">Video, atskaņošanas saraksti, kanāli un saites, ko autors novieto pāri video beigām. Nospiediet uz augšu, lai izvēlētos vienu.</string>
     <string name="player_info_cards">Rādīt kartītes video vidū</string>
     <string name="player_info_cards_desc">Video, saraksti, kanāli un saites, ko autors ievieto video vidū, dažas sekundes augšējā stūrī. Nospiediet uz augšu, lai izvēlētos.</string>
+    <string name="player_most_replayed">Visvairāk atkārtoti skatīto daļu grafiks</string>
+    <string name="player_most_replayed_desc">Grafiks virs meklēšanas joslas ar video daļām, kuras cilvēki visvairāk skatās atkārtoti, no YouTube. Populāriem video tāds ir.</string>
     <string name="add_remove_from_home_rows">Pievienot/noņemt no Sākuma</string>
     <string name="add_channel_to_home">Pievienot kanālu sadaļai Sākums</string>
     <string name="remove_channel_from_home">Noņemt kanālu no sadaļas Sākums</string>
@@ -1194,6 +1228,8 @@
     <string name="hide_watched_from_subscription_groups">Paslēpt skatītos video abonementu grupās</string>
     <string name="hide_opened_videos">Paslēpt atvērtos video</string>
     <string name="hide_opened_videos_desc">Jebkurš video ar progresu, lai cik mazu, plūsmās. Ne meklēšanā, kanālos, sadaļās Vēsture, Skatīties vēlāk, Atskaņošanas saraksti vai Mani video.</string>
+    <string name="hide_watched_from_shorts">Paslēpt skatītos video no Shorts</string>
+    <string name="hide_watched_from_shorts_desc">Jebkurš Shorts video, ko atskaņojāt šajā lietotnē, lai cik maz. YouTube neatzīmē citur skatītos Shorts.</string>
     <string name="hide_unwanted_content">Paslēpt saturu</string>
     <string name="hide_watched_from_home">Paslēpt skatītos video no sākuma</string>
     <string name="remote_control_dial">Rādīt YouTube pārraides sarakstā (DIAL)</string>
@@ -1360,6 +1396,11 @@
         <item quantity="zero">%s stundu</item>
         <item quantity="one">%s stunda</item>
         <item quantity="other">%s stundas</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="zero">%s minūšu</item>
+        <item quantity="one">%s minūte</item>
+        <item quantity="other">%s minūtes</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="zero">%s sekunžu</item>

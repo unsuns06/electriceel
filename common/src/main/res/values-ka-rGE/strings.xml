@@ -196,6 +196,7 @@
   <string name="wait_data_loading">გთხოვთ მოიცადოთ, სანამ მონაცემები იტვირთება…</string>
   <string name="msg_next_video_retry">შემდეგი ვიდეო ვერ ჩაიტვირთა: %s. ხელახლა ცდა…</string>
   <string name="msg_next_video_failed">შემდეგი ვიდეო ვერ ჩაიტვირთა: %s. ხელახლა საცდელად დააჭირეთ „შემდეგს“</string>
+  <string name="msg_video_data_failed">ვიდეოს მონაცემები ვერ ჩაიტვირთა: %s</string>
   <string name="msg_next_video_unknown_error">პასუხი არ არის</string>
   <string name="auto_frame_rate_pause">ავტომატური კადრების სიხშირე (გადართვისას პაუზა)</string>
   <string name="auto_frame_rate_applying">ავტომატური კადრების სიხშირის გამოყენება %1$sx%2$s\@%3$s</string>
@@ -361,6 +362,7 @@
   <string name="content_block_self_promo">თვითრეკლამა</string>
   <string name="content_block_music_off_topic">კლიპის არამუსიკალური სექცია</string>
   <string name="confirm_segment_skip">გამოვტოვო სეგმენტი \"%s\"\?</string>
+  <string name="undo_segment_skip">გაუქმდეს \"%s\"-ის გამოტოვება</string>
   <string name="cancel_segment_skip">სეგმენტის გამოტოვების გაუქმება</string>
   <string name="msg_skipping_segment">სეგმენტის გამოტოვება \"%s\"…</string>
   <string name="content_block_notification_type">შეტყობინების ტიპი</string>
@@ -590,7 +592,9 @@
   <string name="content_block_action_only_skip">მხოლოდ გამოტოვება</string>
   <string name="content_block_action_toast">გამოტოვება შეტყობინებით</string>
   <string name="content_block_action_dialog">დადასტურების დიალოგის ჩვენება</string>
+  <string name="content_block_action_undo">გამოტოვება გაუქმების ღილაკით</string>
   <string name="content_block_filler">თემასთან შეუსაბამო (შემავსებელი)</string>
+  <string name="content_block_hook">მისაზიდი/მისალმებები</string>
   <string name="keyboard_auto_show">კლავიატურის ავტომატურად ჩვენება</string>
   <string name="cancel_dialog">გაუქმება</string>
   <string name="msg_player_error_source2">ბმული არ მუშაობს ან არასწორი დროა მოწყობილობაზე.\nსავარაუდოდ, პრობლემა აპლიკაციაშია.</string>
@@ -613,6 +617,18 @@
   <string name="hide_old_videos_on">იმალება %s და მეტი ხნის ვიდეოები</string>
   <string name="hide_old_videos_off">ჩანს ნებისმიერი ასაკის ვიდეოები</string>
   <string name="hide_old_videos_period">%s და მეტი ხნის ვიდეოების დამალვა</string>
+  <string name="hide_videos_by_duration">ვიდეოების დამალვა ხანგრძლივობის მიხედვით</string>
+  <string name="hide_videos_shorter_than">უფრო მოკლე, ვიდრე %s</string>
+  <string name="hide_videos_longer_than">უფრო გრძელი, ვიდრე %s</string>
+  <string name="hide_videos_by_duration_on">ვიდეოები იმალება ხანგრძლივობის მიხედვით</string>
+  <string name="hide_videos_by_duration_off">ჩანს ნებისმიერი ხანგრძლივობის ვიდეოები</string>
+  <string name="hide_videos_by_duration_desc">პირდაპირი და მოსალოდნელი ვიდეოები, Shorts, მიქსები და ფლეილისტები ყოველთვის ჩანს, ისევე როგორც ვიდეოები ხანგრძლივობის გარეშე.</string>
+  <string name="hide_videos_by_views">ვიდეოების დამალვა ნახვების რაოდენობის მიხედვით</string>
+  <string name="hide_videos_fewer_views">%s ნახვაზე ნაკლები</string>
+  <string name="hide_videos_more_views">%s ნახვაზე მეტი</string>
+  <string name="hide_videos_by_views_on">ვიდეოები იმალება ნახვების რაოდენობის მიხედვით</string>
+  <string name="hide_videos_by_views_off">ჩანს ნახვების ნებისმიერი რაოდენობის ვიდეოები</string>
+  <string name="hide_videos_by_views_desc">ნახვების რაოდენობას კითხულობს მხოლოდ ინგლისურად. პირდაპირი და მოსალოდნელი ვიდეოები, Shorts, მიქსები და ფლეილისტები ყოველთვის ჩანს, ისევე როგორც ვიდეოები ნახვების რაოდენობის გარეშე.</string>
   <string name="hide_shorts_on">Shorts იმალება</string>
   <string name="hide_shorts_off">Shorts ჩანს</string>
   <string name="enable_hide_shorts_options">Shorts-ის დამალვის პარამეტრების ჩართვა</string>
@@ -814,6 +830,7 @@
   <string name="msg_tunneling_off">გვირაბიანმა ჩვენებამ ვიდეო შეაჩერა, ამიტომ აპის გადატვირთვამდე გამორთულია. რომ გამორთული დარჩეს, გამორთეთ ის დეველოპერებისთვის პარამეტრებში.</string>
   <string name="msg_tunneling_suspended">გვირაბიანმა ჩვენებამ ვიდეო ისევ შეაჩერა, ამიტომ ამიერიდან ამ მოწყობილობაზე გამორთულია. ხელახლა საცდელად გამორთეთ და ჩართეთ ის დეველოპერებისთვის პარამეტრებში.</string>
   <string name="tunneled_video_playback_suspended_desc">შეჩერებულია: ამ მოწყობილობაზე ვიდეო ერთზე მეტჯერ შეაჩერა, ამიტომ ვიდეოები მის გარეშე უკრავს. ხელახლა საცდელად გამორთეთ და ჩართეთ.</string>
+  <string name="setting_needs_other_off">\"%3$s\"-ის გასახსნელად გამორთეთ \"%1$s\" აქ: %2$s</string>
   <string name="master_volume">ძირითადი ხმა</string>
   <string name="volume_limit">ხმის შეზღუდვა</string>
   <string name="player_volume">ხმა</string>
@@ -911,6 +928,19 @@
   <string name="set_stream_reminder">ტრანსლაციის შეხსენების დაყენება</string>
   <string name="playback_starts_shortly">ჩვენება ავტომატურად დაიწყება, როდესაც ტრანსლაცია მზად იქნება</string>
   <string name="starting_stream">სტრიმინგის დაწყება…</string>
+  <string name="upcoming_starts_in_time">დაიწყება %s-ში</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">დაიწყება %d საათში</item>
+    <item quantity="other">დაიწყება %d საათში</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">დაიწყება %d დღეში</item>
+    <item quantity="other">დაიწყება %d დღეში</item>
+  </plurals>
+  <string name="upcoming_today_at">დღეს %s-ზე</string>
+  <string name="upcoming_tomorrow_at">ხვალ %s-ზე</string>
+  <string name="upcoming_date_at">%1$s, %2$s-ზე</string>
+  <string name="upcoming_starting_soon">მალე დაიწყება</string>
   <string name="action_playlist_remove">ფლეილისტიდან წაშლა</string>
   <string name="signin_view_title">მომხმარებლის კოდი იტვირთება…</string>
   <string name="signin_view_description">ანგარიშში შესასვლელად შეიყვანეთ ეს კოდი %s გვერდზე\nშენიშვნა. მუშაობს მხოლოდ Firefox ან Chrome ბრაუზერებით.</string>
@@ -1124,6 +1154,8 @@
   <string name="hide_watched_from_subscription_groups">ნანახი ვიდეოების დამალვა გამოწერების ჯგუფებიდან</string>
   <string name="hide_opened_videos">თქვენ მიერ გახსნილი ვიდეოების დამალვა</string>
   <string name="hide_opened_videos_desc">ნებისმიერი ვიდეო ყურების პროგრესით, რაც არ უნდა მცირე იყოს, ლენტებში. არა ძიებაში, არხებში, ისტორიაში, მოგვიანებით ნახვაში, ფლეილისტებში ან ჩემს ვიდეოებში.</string>
+  <string name="hide_watched_from_shorts">ნანახი ვიდეოების დამალვა Shorts-იდან</string>
+  <string name="hide_watched_from_shorts_desc">ნებისმიერი Shorts, რომელიც ამ აპში დაუკრავთ, რაც არ უნდა ცოტა. YouTube არ ნიშნავს სხვაგან ნანახ Shorts-ებს.</string>
   <string name="hide_unwanted_content">კონტენტის დამალვა</string>
   <string name="hide_watched_from_home">ნანახი ვიდეოების დამალვა მთავარი გვერდიდან</string>
   <string name="remote_control_dial">ჩვენება YouTube-ის გადაცემის სიაში (DIAL)</string>
@@ -1297,6 +1329,10 @@
         <item quantity="one">%s საათი</item>
         <item quantity="other">%s საათი</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s წუთი</item>
+      <item quantity="other">%s წუთი</item>
+  </plurals>
   <string name="header_blocked_ai_channels">დაბლოკილი AI არხები</string>
   <string name="blocked_ai_channels_message">არხები, რომელთა ვიდეოებიც AiSList-მა დამალა თქვენი არხებიდან აპის გაშვების შემდეგ, და არა მთელი სია</string>
   <string name="blocked_channel_not_found">YouTube-ზე ვერ მოიძებნა</string>
@@ -1358,6 +1394,8 @@
   <string name="player_end_screen_desc">ვიდეოები, ფლეილისტები, არხები და ბმულები, რომლებსაც ავტორი ვიდეოს დასასრულზე ათავსებს. დააჭირეთ ზემოთ ერთის ასარჩევად.</string>
   <string name="player_info_cards">ბარათების ჩვენება ვიდეოს შუაში</string>
   <string name="player_info_cards_desc">ვიდეოები, ფლეილისტები, არხები და ბმულები, რომლებსაც ავტორი ვიდეოს შუაში სვამს, რამდენიმე წამით ზედა კუთხეში. ასარჩევად დააჭირეთ ზემოთ.</string>
+  <string name="player_most_replayed">ყველაზე ხშირად გადახედილი ნაწილების გრაფიკი</string>
+  <string name="player_most_replayed_desc">გრაფიკი გადახვევის ზოლის ზემოთ ვიდეოს იმ ნაწილებით, რომლებსაც ხალხი ყველაზე ხშირად ხელახლა უყურებს, YouTube-დან. პოპულარულ ვიდეოებს აქვთ.</string>
   <plurals name="seconds">
         <item quantity="one">%s წამი</item>
         <item quantity="other">%s წამი</item>

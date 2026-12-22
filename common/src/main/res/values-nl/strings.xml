@@ -192,6 +192,7 @@
   <string name="wait_data_loading">Bezig met laden van gegevens…</string>
   <string name="msg_next_video_retry">Kan de volgende video niet laden: %s. Opnieuw proberen…</string>
   <string name="msg_next_video_failed">Kan de volgende video niet laden: %s. Druk op Volgende om het opnieuw te proberen</string>
+  <string name="msg_video_data_failed">Kan de gegevens van de video niet laden: %s</string>
   <string name="msg_next_video_unknown_error">geen antwoord</string>
   <string name="auto_frame_rate_pause">Automatische framerate (pauze)</string>
   <string name="auto_frame_rate_applying">Bezig met toepassen van automatische framerate \‘%1$sx%2$s\@%3$s\’</string>
@@ -357,6 +358,7 @@
   <string name="content_block_self_promo">Zelfpromotie/Onbetaalde promotie</string>
   <string name="content_block_music_off_topic">Intro-/Outrofilmpje van muziekvideo\'s</string>
   <string name="confirm_segment_skip">Wil je\‘%s\’ overslaan \?</string>
+  <string name="undo_segment_skip">Overslaan van ‘%s’ ongedaan maken</string>
   <string name="cancel_segment_skip">Niet overslaan</string>
   <string name="msg_skipping_segment">\‘%s\’ wordt overgeslagen…</string>
   <string name="content_block_notification_type">Meldingen</string>
@@ -582,7 +584,9 @@
   <string name="content_block_action_only_skip">Alleen overslaan</string>
   <string name="content_block_action_toast">Overslaan met melding</string>
   <string name="content_block_action_dialog">Bevestigingsdialoogvenster tonen</string>
+  <string name="content_block_action_undo">Overslaan met knop om ongedaan te maken</string>
   <string name="content_block_filler">Off-topic (vuller)</string>
+  <string name="content_block_hook">Haakje/begroetingen</string>
   <string name="keyboard_auto_show">Toetsenbord automatisch weergeven</string>
   <string name="cancel_dialog">Annuleren</string>
   <string name="msg_player_error_source2">Videobron werkt niet of verkeerde tijd</string>
@@ -605,6 +609,18 @@
   <string name="hide_old_videos_on">Video\'s ouder dan %s worden verborgen</string>
   <string name="hide_old_videos_off">Video\'s van elke leeftijd worden getoond</string>
   <string name="hide_old_videos_period">Video\'s ouder dan %s verbergen</string>
+  <string name="hide_videos_by_duration">Video\'s verbergen op duur</string>
+  <string name="hide_videos_shorter_than">Korter dan %s</string>
+  <string name="hide_videos_longer_than">Langer dan %s</string>
+  <string name="hide_videos_by_duration_on">Video\'s worden verborgen op duur</string>
+  <string name="hide_videos_by_duration_off">Video\'s van elke duur worden getoond</string>
+  <string name="hide_videos_by_duration_desc">Live en binnenkort verschijnende video\'s, Shorts, mixen en afspeellijsten worden altijd getoond, net als video\'s zonder duur.</string>
+  <string name="hide_videos_by_views">Video\'s verbergen op aantal weergaven</string>
+  <string name="hide_videos_fewer_views">Minder dan %s weergaven</string>
+  <string name="hide_videos_more_views">Meer dan %s weergaven</string>
+  <string name="hide_videos_by_views_on">Video\'s worden verborgen op aantal weergaven</string>
+  <string name="hide_videos_by_views_off">Video\'s met elk aantal weergaven worden getoond</string>
+  <string name="hide_videos_by_views_desc">Leest het aantal weergaven alleen in het Engels. Live en binnenkort verschijnende video\'s, Shorts, mixen en afspeellijsten worden altijd getoond, net als video\'s zonder aantal weergaven.</string>
   <string name="hide_shorts_on">Shorts worden verborgen</string>
   <string name="hide_shorts_off">Shorts worden getoond</string>
   <string name="enable_hide_shorts_options">Opties voor Shorts verbergen inschakelen</string>
@@ -797,6 +813,7 @@
   <string name="msg_tunneling_off">Getunnelde videoweergave heeft de video gestopt, dus die staat uit tot de app herstart. Zet hem uit in Ontwikkelaarsopties om hem uit te houden.</string>
   <string name="msg_tunneling_suspended">Getunnelde videoweergave heeft de video opnieuw gestopt, dus die staat vanaf nu uit op dit apparaat. Zet hem uit en weer aan in Ontwikkelaarsopties om het opnieuw te proberen.</string>
   <string name="tunneled_video_playback_suspended_desc">Opgeschort: hij heeft de video meer dan eens gestopt op dit apparaat, dus video\'s spelen zonder. Zet hem uit en aan om het opnieuw te proberen.</string>
+  <string name="setting_needs_other_off">Schakel \"%1$s\" uit bij %2$s om \"%3$s\" te ontgrendelen</string>
   <string name="master_volume">Hoofd volume</string>
   <string name="volume_limit">Volume limiet</string>
   <string name="player_volume">Volume</string>
@@ -892,6 +909,19 @@
   <string name="set_stream_reminder">Streamherinnering instellen</string>
   <string name="playback_starts_shortly">Het afspelen start automatisch wanneer de stream klaar is</string>
   <string name="starting_stream">De stream starten…</string>
+  <string name="upcoming_starts_in_time">Begint over %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Begint over %d uur</item>
+    <item quantity="other">Begint over %d uur</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Begint over %d dag</item>
+    <item quantity="other">Begint over %d dagen</item>
+  </plurals>
+  <string name="upcoming_today_at">vandaag om %s</string>
+  <string name="upcoming_tomorrow_at">morgen om %s</string>
+  <string name="upcoming_date_at">%1$s om %2$s</string>
+  <string name="upcoming_starting_soon">Begint binnenkort</string>
   <string name="action_playlist_remove">Verwijderen uit afspeellijst</string>
   <string name="signin_view_title">Gebruikerscode wordt geladen…</string>
   <string name="signin_view_description">Voer deze code in op pagina %s\n om in te loggen. Opmerking: Werkt alleen met Firefox- of Chrome-browsers.</string>
@@ -1078,6 +1108,8 @@
   <string name="hide_watched_from_subscription_groups">Bekeken video\'s in abonnementsgroepen verbergen</string>
   <string name="hide_opened_videos">Video\'s verbergen die je hebt geopend</string>
   <string name="hide_opened_videos_desc">Elke video met voortgang, hoe weinig ook, in de feeds. Niet in zoekresultaten, kanalen, Geschiedenis, Later bekijken, Afspeellijsten of Mijn video\'s.</string>
+  <string name="hide_watched_from_shorts">Verberg bekeken video\'s van Shorts</string>
+  <string name="hide_watched_from_shorts_desc">Alle Shorts die je in deze app hebt afgespeeld, hoe kort ook. YouTube markeert Shorts die je elders hebt bekeken niet.</string>
   <string name="hide_unwanted_content">Ongewenste inhoud verbergen</string>
   <string name="hide_watched_from_home">Verberg bekeken video\'s van Home</string>
   <string name="remote_control_dial">Tonen in YouTube cast-lijst (DIAL)</string>
@@ -1290,6 +1322,10 @@
         <item quantity="one">%s uur</item>
         <item quantity="other">%s uur</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s minuut</item>
+      <item quantity="other">%s minuten</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s seconde</item>
         <item quantity="other">%s seconden</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">De video\'s, afspeellijsten, kanalen en links die een maker over het einde van een video legt. Druk omhoog om er een te kiezen.</string>
     <string name="player_info_cards">Kaarten halverwege de video tonen</string>
     <string name="player_info_cards_desc">De video\'s, afspeellijsten, kanalen en links die een maker halverwege een video plaatst, een paar seconden in de bovenhoek. Druk omhoog om er een te kiezen.</string>
+    <string name="player_most_replayed">Grafiek van meest herbekeken delen</string>
+    <string name="player_most_replayed_desc">Een grafiek boven de zoekbalk met de delen van de video die mensen het vaakst opnieuw bekijken, van YouTube. Populaire video’s hebben er een.</string>
     <string name="add_remove_from_home_rows">Toevoegen aan/verwijderen uit Home</string>
     <string name="add_channel_to_home">Kanaal aan Home toevoegen</string>
     <string name="remove_channel_from_home">Kanaal uit Home verwijderen</string>

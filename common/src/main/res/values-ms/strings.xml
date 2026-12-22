@@ -196,6 +196,7 @@
     <string name="wait_data_loading">Sila tunggu semasa data sedang dimuatkan…</string>
     <string name="msg_next_video_retry">Tidak dapat memuatkan video seterusnya: %s. Mencuba lagi…</string>
     <string name="msg_next_video_failed">Tidak dapat memuatkan video seterusnya: %s. Tekan Seterusnya untuk mencuba lagi</string>
+    <string name="msg_video_data_failed">Tidak dapat memuatkan data video: %s</string>
     <string name="msg_next_video_unknown_error">tiada jawapan</string>
     <string name="auto_frame_rate_pause">Kadar Bingkai Auto (jeda semasa bertukar)</string>
     <string name="auto_frame_rate_applying">Menggunakan kadar bingkai auto %1$sx%2$s\@%3$s</string>
@@ -359,6 +360,7 @@
     <string name="content_block_self_promo">Promosi tidak berbayar/promosi diri</string>
     <string name="content_block_music_off_topic">Bahagian bukan muzik dalam klip</string>
     <string name="confirm_segment_skip">Langkau segmen \"%s\"\?</string>
+    <string name="undo_segment_skip">Buat asal langkau \"%s\"</string>
     <string name="cancel_segment_skip">Batalkan langkauan segmen</string>
     <string name="msg_skipping_segment">Melangkau segmen \"%s\"…</string>
     <string name="content_block_notification_type">Jenis pemberitahuan</string>
@@ -591,7 +593,9 @@
     <string name="content_block_action_only_skip">Langkau sahaja</string>
     <string name="content_block_action_toast">Langkau dengan pemberitahuan</string>
     <string name="content_block_action_dialog">Tunjukkan dialog pengesahan</string>
+    <string name="content_block_action_undo">Langkau dengan butang buat asal</string>
     <string name="content_block_filler">Luar topik (pengisi)</string>
+    <string name="content_block_hook">Cangkuk/ucapan salam</string>
     <string name="keyboard_auto_show">Tunjukkan papan kekunci secara automatik</string>
     <string name="cancel_dialog">Batal</string>
     <string name="msg_player_error_source2">URL tidak berfungsi atau masa peranti tidak tepat.\nBiasanya, ia pepijat dalam aplikasi.</string>
@@ -614,6 +618,18 @@
     <string name="hide_old_videos_on">Menyembunyikan video berusia %s atau lebih</string>
     <string name="hide_old_videos_off">Menunjukkan video pada sebarang usia</string>
     <string name="hide_old_videos_period">Sembunyikan video berusia %s atau lebih</string>
+    <string name="hide_videos_by_duration">Sembunyikan video mengikut tempoh</string>
+    <string name="hide_videos_shorter_than">Lebih pendek daripada %s</string>
+    <string name="hide_videos_longer_than">Lebih panjang daripada %s</string>
+    <string name="hide_videos_by_duration_on">Menyembunyikan video mengikut tempoh</string>
+    <string name="hide_videos_by_duration_off">Menunjukkan video pada sebarang tempoh</string>
+    <string name="hide_videos_by_duration_desc">Video langsung dan akan datang, Shorts, campuran dan senarai main sentiasa ditunjukkan, begitu juga video tanpa tempoh.</string>
+    <string name="hide_videos_by_views">Sembunyikan video mengikut bilangan tontonan</string>
+    <string name="hide_videos_fewer_views">Kurang daripada %s tontonan</string>
+    <string name="hide_videos_more_views">Lebih daripada %s tontonan</string>
+    <string name="hide_videos_by_views_on">Menyembunyikan video mengikut bilangan tontonan</string>
+    <string name="hide_videos_by_views_off">Menunjukkan video dengan sebarang bilangan tontonan</string>
+    <string name="hide_videos_by_views_desc">Hanya membaca bilangan tontonan dalam bahasa Inggeris. Video langsung dan akan datang, Shorts, campuran dan senarai main sentiasa ditunjukkan, begitu juga video tanpa bilangan tontonan.</string>
     <string name="hide_shorts_on">Menyembunyikan Shorts</string>
     <string name="hide_shorts_off">Menunjukkan Shorts</string>
     <string name="enable_hide_shorts_options">Dayakan pilihan sembunyikan Shorts</string>
@@ -814,6 +830,7 @@
     <string name="msg_tunneling_off">Main balik video terowong menghentikan video, jadi ia dimatikan sehingga apl dimulakan semula. Untuk mengekalkannya mati, matikan dalam Pilihan pembangun.</string>
     <string name="msg_tunneling_suspended">Main balik video terowong menghentikan video sekali lagi, jadi mulai sekarang ia dimatikan pada peranti ini. Untuk mencubanya lagi, matikan dan hidupkan dalam Pilihan pembangun.</string>
     <string name="tunneled_video_playback_suspended_desc">Digantung: ia menghentikan video lebih sekali pada peranti ini, jadi video dimainkan tanpanya. Matikan dan hidupkan untuk mencubanya lagi.</string>
+    <string name="setting_needs_other_off">Matikan \"%1$s\" dalam %2$s untuk membuka kunci \"%3$s\"</string>
     <string name="master_volume">Kelantangan utama</string>
     <string name="volume_limit">Had kelantangan</string>
     <string name="player_volume">Kelantangan</string>
@@ -908,6 +925,17 @@
     <string name="set_stream_reminder">Set peringatan strim</string>
     <string name="playback_starts_shortly">Main semula akan bermula secara automatik apabila strim sedia</string>
     <string name="starting_stream">Memulakan strim…</string>
+    <string name="upcoming_starts_in_time">Bermula dalam %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="other">Bermula dalam %d jam</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="other">Bermula dalam %d hari</item>
+    </plurals>
+    <string name="upcoming_today_at">hari ini pada %s</string>
+    <string name="upcoming_tomorrow_at">esok pada %s</string>
+    <string name="upcoming_date_at">%1$s pada %2$s</string>
+    <string name="upcoming_starting_soon">Akan bermula</string>
     <string name="action_playlist_remove">Alih keluar daripada senarai main</string>
     <string name="signin_view_title">Kod Pengguna sedang dimuatkan…</string>
     <string name="signin_view_description">Untuk log masuk masukkan kod ini pada halaman %s\nNOTA. Hanya berfungsi dengan pelayar Firefox atau Chrome.</string>
@@ -1125,6 +1153,8 @@
     <string name="hide_watched_from_subscription_groups">Sembunyikan video yang telah ditonton daripada kumpulan langganan</string>
     <string name="hide_opened_videos">Sembunyikan video yang pernah anda buka</string>
     <string name="hide_opened_videos_desc">Sebarang video yang ada kemajuan, walau sedikit, dalam suapan. Bukan dalam carian, saluran, Sejarah, Tonton kemudian, Senarai main atau Video saya.</string>
+    <string name="hide_watched_from_shorts">Sembunyikan video yang ditonton daripada Shorts</string>
+    <string name="hide_watched_from_shorts_desc">Sebarang Shorts yang anda mainkan dalam apl ini, walau sedikit. YouTube tidak menandakan Shorts yang ditonton di tempat lain.</string>
     <string name="hide_unwanted_content">Sembunyikan kandungan</string>
     <string name="hide_watched_from_home">Sembunyikan video yang ditonton daripada Laman Utama</string>
     <string name="remote_control_dial">Tunjukkan dalam senarai cast YouTube (DIAL)</string>
@@ -1288,6 +1318,9 @@
     <plurals name="hours">
         <item quantity="other">%s jam</item>
     </plurals>
+    <plurals name="minutes">
+        <item quantity="other">%s minit</item>
+    </plurals>
     <string name="header_blocked_ai_channels">Saluran AI Disekat</string>
     <string name="blocked_ai_channels_message">Saluran yang videonya disembunyikan oleh AiSList daripada suapan anda sejak apl dimulakan, bukan keseluruhan senarai</string>
     <string name="blocked_channel_not_found">Tidak ditemui di YouTube</string>
@@ -1349,6 +1382,8 @@
     <string name="player_end_screen_desc">Video, senarai main, saluran dan pautan yang diletakkan oleh pencipta di atas penghujung video. Tekan atas untuk memilih satu.</string>
     <string name="player_info_cards">Tunjukkan kad di tengah video</string>
     <string name="player_info_cards_desc">Video, senarai main, saluran dan pautan yang diletakkan pencipta di tengah video, ditunjukkan beberapa saat di penjuru atas. Tekan atas untuk memilih.</string>
+    <string name="player_most_replayed">Graf paling banyak dimainkan semula</string>
+    <string name="player_most_replayed_desc">Graf di atas bar carian bagi bahagian video yang paling kerap ditonton semula, daripada YouTube. Video popular mempunyainya.</string>
     <plurals name="seconds">
         <item quantity="other">%s saat</item>
     </plurals>

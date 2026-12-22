@@ -3,6 +3,7 @@ package com.liskovsoft.smartyoutubetv2.common.diagnostics;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
+import com.liskovsoft.googlecommon.common.helpers.ConnectionErrors;
 import com.liskovsoft.googlecommon.common.helpers.NextExchanges;
 import com.liskovsoft.smartyoutubetv2.common.utils.ErrorMessages;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
@@ -61,6 +62,13 @@ public final class NextRequests {
     private static final Pattern HTML_SCRIPTS = Pattern.compile("(?is)<(script|style)\\b.*?</\\1\\s*>");
     private static final Pattern HTML_TAGS = Pattern.compile("(?s)<[^>]*>");
     private static final Pattern SPACES = Pattern.compile("\\s+");
+    /**
+     * The last /next that ended, of a play or of none: a browse row's (a pinned playlist's metadata, see the service's
+     * YouTubeMediaItemService#getMetadataObserve) isn't kept with any play, and its browse error said only "empty answer
+     * (www.youtube.com)" (7EKQMRRX #1). See BrowseErrors.
+     */
+    @Nullable
+    private static volatile Request sLast;
 
     /**
      * One /next: each time in ms, -1 for none or not known
@@ -100,6 +108,10 @@ public final class NextRequests {
         long unauthorizedMs = -1;
         long tokenMs = -1;
         boolean tokenMade;
+        /**
+         * It failed on its connection (e.g. timed out, refused): no answer came from the server at all
+         */
+        boolean isConnectionFailure;
         /**
          * Its text, the whole of it up to MAX_WHOLE_BODY_CHARS (see bodyText)
          */
@@ -186,8 +198,41 @@ public final class NextRequests {
         NextExchanges.setListener(exchange -> {
             // Made into text here, on the request's thread: the main thread only keeps it
             Request request = from(exchange);
+            sLast = request;
             Utils.post(() -> Plays.onNextRequest(request));
         });
+    }
+
+    /**
+     * The last /next that ended (see sLast), null for none
+     */
+    @Nullable
+    static Request getLast() {
+        return sLast;
+    }
+
+    /**
+     * The last /next that ended failed on its connection within withinMs before now: why, with its host (e.g. "timed out
+     * (www.youtube.com)"), null for none. With a video server's own connection failures, the whole connection is down, not the server
+     * (see ErrorFixerController#tellServerUnreachable). XDTX0R74 #1-#9: 15 min of googlevideo connect timeouts, every /next to
+     * www.youtube.com timing out with them, told "can't be reached … YouTube itself answers".
+     */
+    @Nullable
+    public static String describeConnectionFailureWithin(long withinMs) {
+        Request last = sLast;
+
+        if (last == null || !last.isConnectionFailure || last.error == null) {
+            return null;
+        }
+
+        long endedAt = last.ts + Math.max(0, last.ms);
+
+        return sWallClock.now() - endedAt <= withinMs ? last.error : null;
+    }
+
+    @VisibleForTesting
+    static void setLastForTesting(@Nullable Request request) {
+        sLast = request;
     }
 
     @VisibleForTesting
@@ -212,6 +257,7 @@ public final class NextRequests {
         // E.g. "timed out (www.youtube.com)": the request's URL is in its message (see RetrofitHelper#getResponse)
         if (RESULT_FAILED.equals(request.result) || (RESULT_CANCELLED.equals(request.result) && exchange.getError() != null)) {
             request.error = Scrubber.scrub(ErrorMessages.describe(exchange.getError()));
+            request.isConnectionFailure = RESULT_FAILED.equals(request.result) && ConnectionErrors.describe(exchange.getError()) != null;
         }
 
         request.body = bodyText(exchange.getErrorBody(), exchange.getContentType());
@@ -392,6 +438,7 @@ public final class NextRequests {
             sWalks.clear();
         }
 
+        sLast = null;
         sWallClock = System::currentTimeMillis;
     }
 }

@@ -174,6 +174,7 @@
   <string name="wait_data_loading">Моля, изчакайте, докато данните се зареждат…</string>
   <string name="msg_next_video_retry">Следващото видео не може да се зареди: %s. Нов опит…</string>
   <string name="msg_next_video_failed">Следващото видео не може да се зареди: %s. Натиснете Напред, за да опитате отново</string>
+  <string name="msg_video_data_failed">Данните на видеото не могат да се заредят: %s</string>
   <string name="msg_next_video_unknown_error">няма отговор</string>
   <string name="auto_frame_rate_pause">Автоматично паузиране при смяна на честота на кадрите</string>
   <string name="auto_frame_rate_applying">Прилагане на авто,атична честота на кадрите %1$sx%2$s\@%3$s</string>
@@ -339,6 +340,7 @@
   <string name="content_block_self_promo">Неплатени / саморекламиране</string>
   <string name="content_block_music_off_topic">Не-музикална секция на видеоклип</string>
   <string name="confirm_segment_skip">Пропусни сегмент \"%s\"\?</string>
+  <string name="undo_segment_skip">Отмени пропускането на \"%s\"</string>
   <string name="msg_skipping_segment">Пропускане на сегмент \"%s\"…</string>
   <string name="content_block_notification_type">Тип известие</string>
   <string name="content_block_notify_none">Без известие</string>
@@ -570,7 +572,9 @@
   <string name="content_block_action_only_skip">Само пропусни</string>
   <string name="content_block_action_toast">Пропусни с известие</string>
   <string name="content_block_action_dialog">Показване на диалогов прозорец за потвърждение</string>
+  <string name="content_block_action_undo">Пропусни с бутон за отмяна</string>
   <string name="content_block_filler">Извън темата (пълнеж)</string>
+  <string name="content_block_hook">Кукичка/поздрави</string>
   <string name="keyboard_auto_show">Покажи автоматично клавиатурата</string>
   <string name="cancel_dialog">Отказ</string>
   <string name="msg_player_error_source2">URL адресът не работи или има неправилно време на устройството.\nОбикновено това е проблем на приложението.</string>
@@ -591,6 +595,18 @@
   <string name="hide_old_videos_on">Скриват се видеоклипове на възраст %s или повече</string>
   <string name="hide_old_videos_off">Показват се видеоклипове на всякаква възраст</string>
   <string name="hide_old_videos_period">Скриване на видеоклипове на възраст %s или повече</string>
+  <string name="hide_videos_by_duration">Скриване на видеоклипове по продължителност</string>
+  <string name="hide_videos_shorter_than">По-кратки от %s</string>
+  <string name="hide_videos_longer_than">По-дълги от %s</string>
+  <string name="hide_videos_by_duration_on">Скриват се видеоклипове по продължителност</string>
+  <string name="hide_videos_by_duration_off">Показват се видеоклипове с всякаква продължителност</string>
+  <string name="hide_videos_by_duration_desc">Видеоклиповете на живо и предстоящите, кратките видеа, миксовете и плейлистите винаги се показват, както и видеоклиповете без продължителност.</string>
+  <string name="hide_videos_by_views">Скриване на видеоклипове по брой преглеждания</string>
+  <string name="hide_videos_fewer_views">По-малко от %s преглеждания</string>
+  <string name="hide_videos_more_views">Повече от %s преглеждания</string>
+  <string name="hide_videos_by_views_on">Скриват се видеоклипове по брой преглеждания</string>
+  <string name="hide_videos_by_views_off">Показват се видеоклипове с всякакъв брой преглеждания</string>
+  <string name="hide_videos_by_views_desc">Броят преглеждания се чете само на английски. Видеоклиповете на живо и предстоящите, кратките видеа, миксовете и плейлистите винаги се показват, както и видеоклиповете без брой преглеждания.</string>
   <string name="hide_shorts_on">Кратките видеа се скриват</string>
   <string name="hide_shorts_off">Кратките видеа се показват</string>
   <string name="enable_hide_shorts_options">Включване на опциите за скриване на кратки видеа</string>
@@ -784,6 +800,7 @@
   <string name="msg_tunneling_off">Тунелното възпроизвеждане на видео спря видеото, затова е изключено до рестартиране на приложението. За да остане изключено, изключете го в Опции за разработчици.</string>
   <string name="msg_tunneling_suspended">Тунелното възпроизвеждане на видео отново спря видеото, затова отсега е изключено на това устройство. За да опитате отново, изключете и включете го в Опции за разработчици.</string>
   <string name="tunneled_video_playback_suspended_desc">Спряно: то спира видеото повече от веднъж на това устройство, затова видеата се пускат без него. Изключете и включете го, за да опитате отново.</string>
+  <string name="setting_needs_other_off">Изключете \"%1$s\" в %2$s, за да отключите \"%3$s\"</string>
   <string name="master_volume">Основна сила на звука</string>
   <string name="volume_limit">Ограничение на звука</string>
   <string name="player_volume">Звук</string>
@@ -876,6 +893,19 @@
   <string name="set_stream_reminder">Задаване на напомняне за поток</string>
   <string name="playback_starts_shortly">Възпроизвеждането ще започне автоматично, когато потокът е готов</string>
   <string name="starting_stream">Стартиране на потока…</string>
+  <string name="upcoming_starts_in_time">Започва след %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Започва след %d час</item>
+    <item quantity="other">Започва след %d часа</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Започва след %d ден</item>
+    <item quantity="other">Започва след %d дни</item>
+  </plurals>
+  <string name="upcoming_today_at">днес в %s</string>
+  <string name="upcoming_tomorrow_at">утре в %s</string>
+  <string name="upcoming_date_at">%1$s в %2$s</string>
+  <string name="upcoming_starting_soon">Започва скоро</string>
   <string name="action_playlist_remove">Премахване от списъка за възпроизвеждане</string>
   <string name="signin_view_title">Потребителският код се зарежда…</string>
   <string name="signin_view_description">За да влезете в системата, въведете този код на страница %s\nЗабележка. Работи само с браузъри Firefox или Chrome.</string>
@@ -1125,6 +1155,8 @@
   <string name="hide_watched_from_subscription_groups">Скриване на гледаните видеоклипове от групите абонаменти</string>
   <string name="hide_opened_videos">Скриване на отваряни видеоклипове</string>
   <string name="hide_opened_videos_desc">Всеки видеоклип с напредък, колкото и малък, в емисиите. Не в търсенето, каналите, История, Гледай по-късно, Плейлисти или Моите видеа.</string>
+  <string name="hide_watched_from_shorts">Скриване на гледаните видеа от Кратки видеа</string>
+  <string name="hide_watched_from_shorts_desc">Всяко кратко видео, пуснато в това приложение, колкото и малко. YouTube не отбелязва кратките видеа, гледани другаде.</string>
   <string name="hide_unwanted_content">Скриване на съдържание</string>
   <string name="hide_watched_from_home">Скриване на гледаните видеа от Начало</string>
   <string name="remote_control_dial">Показване в списъка за предаване на YouTube (DIAL)</string>
@@ -1290,6 +1322,10 @@
         <item quantity="one">%s час</item>
         <item quantity="other">%s часа</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s минута</item>
+      <item quantity="other">%s минути</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s секунда</item>
         <item quantity="other">%s секунди</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">Видеоклиповете, плейлистите, каналите и връзките, които авторът поставя върху края на видеоклипа. Натиснете нагоре, за да изберете.</string>
     <string name="player_info_cards">Показване на карти по време на видео</string>
     <string name="player_info_cards_desc">Видеата, плейлистите, каналите и връзките, които автор слага по време на видео, за няколко секунди в горния ъгъл. Натиснете нагоре, за да изберете.</string>
+    <string name="player_most_replayed">Графика на най-гледаното отново</string>
+    <string name="player_most_replayed_desc">Графика над лентата за превъртане с частите от видеото, които хората гледат отново най-често, от YouTube. Популярните видеоклипове имат такава.</string>
     <string name="add_remove_from_home_rows">Добавяне/премахване от Начало</string>
     <string name="add_channel_to_home">Добавяне на канала в Начало</string>
     <string name="remove_channel_from_home">Премахване на канала от Начало</string>

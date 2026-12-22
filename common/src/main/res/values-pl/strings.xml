@@ -190,6 +190,7 @@
   <string name="wait_data_loading">Proszę czekać, trwa ładowanie danych…</string>
   <string name="msg_next_video_retry">Nie można wczytać następnego filmu: %s. Ponawianie…</string>
   <string name="msg_next_video_failed">Nie można wczytać następnego filmu: %s. Naciśnij Dalej, aby spróbować ponownie</string>
+  <string name="msg_video_data_failed">Nie można wczytać danych filmu: %s</string>
   <string name="msg_next_video_unknown_error">brak odpowiedzi</string>
   <string name="auto_frame_rate_pause">Automatyczna liczba klatek na sekundę (wstrzymaj podczas przełączania)</string>
   <string name="auto_frame_rate_applying">Stosowanie automatycznej liczby klatek na sekundę %1$sx%2$s\@%3$s</string>
@@ -359,6 +360,7 @@
   <string name="content_block_self_promo">Bezpłatna reklama/Promocja własna</string>
   <string name="content_block_music_off_topic">Część klipu nie zawierająca muzyki</string>
   <string name="confirm_segment_skip">Pomiń segment \"%s\"\?</string>
+  <string name="undo_segment_skip">Cofnij pominięcie \"%s\"</string>
   <string name="cancel_segment_skip">Anuluj pomijanie segmentu</string>
   <string name="msg_skipping_segment">Pomijanie segmentu \"%s\"…</string>
   <string name="content_block_notification_type">Typ powiadomienia</string>
@@ -585,7 +587,9 @@
   <string name="content_block_action_only_skip">Tylko pomiń</string>
   <string name="content_block_action_toast">Pomiń z powiadomieniem</string>
   <string name="content_block_action_dialog">Pokaż pole potwierdzenia</string>
+  <string name="content_block_action_undo">Pomiń z przyciskiem cofania</string>
   <string name="content_block_filler">Nie na temat (wypełniacz)</string>
+  <string name="content_block_hook">Haczyk/powitania</string>
   <string name="keyboard_auto_show">Pokaż klawiaturę automatycznie</string>
   <string name="cancel_dialog">Anuluj</string>
   <string name="msg_player_error_source2">Źródło URL nie działa lub nieprawidłowo ustawiony zegar urządzenia.\nZazwyczaj jest to wina aplikacji</string>
@@ -608,6 +612,18 @@
   <string name="hide_old_videos_on">Ukryto filmy w wieku %s i więcej</string>
   <string name="hide_old_videos_off">Pokazywane są filmy w każdym wieku</string>
   <string name="hide_old_videos_period">Ukryj filmy w wieku %s i więcej</string>
+  <string name="hide_videos_by_duration">Ukryj filmy według długości</string>
+  <string name="hide_videos_shorter_than">Krótsze niż %s</string>
+  <string name="hide_videos_longer_than">Dłuższe niż %s</string>
+  <string name="hide_videos_by_duration_on">Ukryto filmy według długości</string>
+  <string name="hide_videos_by_duration_off">Pokazywane są filmy o dowolnej długości</string>
+  <string name="hide_videos_by_duration_desc">Filmy na żywo i nadchodzące, Shorts, składanki i playlisty są zawsze pokazywane, podobnie jak filmy bez długości.</string>
+  <string name="hide_videos_by_views">Ukryj filmy według liczby wyświetleń</string>
+  <string name="hide_videos_fewer_views">Mniej niż %s wyświetleń</string>
+  <string name="hide_videos_more_views">Więcej niż %s wyświetleń</string>
+  <string name="hide_videos_by_views_on">Ukryto filmy według liczby wyświetleń</string>
+  <string name="hide_videos_by_views_off">Pokazywane są filmy o dowolnej liczbie wyświetleń</string>
+  <string name="hide_videos_by_views_desc">Odczytuje liczbę wyświetleń tylko po angielsku. Filmy na żywo i nadchodzące, Shorts, składanki i playlisty są zawsze pokazywane, podobnie jak filmy bez liczby wyświetleń.</string>
   <string name="hide_shorts_on">Ukryto Shorts</string>
   <string name="hide_shorts_off">Pokazywane są Shorts</string>
   <string name="enable_hide_shorts_options">Włącz opcje ukrywania Shorts</string>
@@ -803,6 +819,7 @@
   <string name="msg_tunneling_off">Tunelowane odtwarzanie wideo zatrzymało film, więc jest wyłączone do ponownego uruchomienia aplikacji. Aby pozostało wyłączone, wyłącz je w Opcjach programistycznych.</string>
   <string name="msg_tunneling_suspended">Tunelowane odtwarzanie wideo znów zatrzymało film, więc od teraz jest wyłączone na tym urządzeniu. Aby spróbować ponownie, wyłącz je i włącz w Opcjach programistycznych.</string>
   <string name="tunneled_video_playback_suspended_desc">Wstrzymane: więcej niż raz zatrzymało film na tym urządzeniu, więc filmy grają bez niego. Wyłącz je i włącz, aby spróbować ponownie.</string>
+  <string name="setting_needs_other_off">Wyłącz \"%1$s\" w %2$s, aby odblokować \"%3$s\"</string>
   <string name="master_volume">Głośność główna</string>
   <string name="volume_limit">Limit głośności</string>
   <string name="player_volume">Głośność</string>
@@ -905,6 +922,23 @@
   <string name="set_stream_reminder">Ustaw przypomnienie o transmisji na żywo</string>
   <string name="playback_starts_shortly">Odtwarzanie rozpocznie się automatycznie, gdy strumień będzie gotowy</string>
   <string name="starting_stream">Rozpoczynam transmisję…</string>
+  <string name="upcoming_starts_in_time">Zaczyna się za %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Zaczyna się za %d godzinę</item>
+    <item quantity="few">Zaczyna się za %d godziny</item>
+    <item quantity="many">Zaczyna się za %d godzin</item>
+    <item quantity="other">Zaczyna się za %d godziny</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Zaczyna się za %d dzień</item>
+    <item quantity="few">Zaczyna się za %d dni</item>
+    <item quantity="many">Zaczyna się za %d dni</item>
+    <item quantity="other">Zaczyna się za %d dnia</item>
+  </plurals>
+  <string name="upcoming_today_at">dziś o %s</string>
+  <string name="upcoming_tomorrow_at">jutro o %s</string>
+  <string name="upcoming_date_at">%1$s o %2$s</string>
+  <string name="upcoming_starting_soon">Zaraz się zacznie</string>
   <string name="action_playlist_remove">Usuń z listy odtwarzania</string>
   <string name="signin_view_title">Wczytuję kod użytkownika…</string>
   <string name="signin_view_description">Aby się zalogować, wprowadź podany kod na stronie %s\nUWAGA: działa tylko z przeglądarkami Firefox lub Chrome</string>
@@ -1078,6 +1112,8 @@
   <string name="hide_watched_from_subscription_groups">Ukryj obejrzane filmy w grupach subskrypcji</string>
   <string name="hide_opened_videos">Ukryj otwarte filmy</string>
   <string name="hide_opened_videos_desc">Każdy film z postępem, choćby najmniejszym, w feedach. Nie w wyszukiwaniu, kanałach, Historii, Do obejrzenia, Playlistach ani Moich filmach.</string>
+  <string name="hide_watched_from_shorts">Ukryj obejrzane wideo w sekcji Shorts</string>
+  <string name="hide_watched_from_shorts_desc">Każdy Short odtworzony w tej aplikacji, choćby przez chwilę. YouTube nie oznacza Shorts obejrzanych gdzie indziej.</string>
   <string name="hide_unwanted_content">Ukryj niechciane treści</string>
   <string name="hide_watched_from_home">Ukryj obejrzane wideo w sekcji Główna</string>
   <string name="remote_control_dial">Pokaż na liście przesyłania YouTube (DIAL)</string>
@@ -1308,6 +1344,12 @@
         <item quantity="many">%s godzin</item>
         <item quantity="other">%s godziny</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s minuta</item>
+      <item quantity="few">%s minuty</item>
+      <item quantity="many">%s minut</item>
+      <item quantity="other">%s minuty</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s sekunda</item>
         <item quantity="few">%s sekundy</item>
@@ -1479,6 +1521,8 @@
     <string name="player_end_screen_desc">Filmy, playlisty, kanały i linki, które twórca umieszcza na końcu filmu. Naciśnij w górę, aby wybrać jeden.</string>
     <string name="player_info_cards">Pokazuj karty w trakcie filmu</string>
     <string name="player_info_cards_desc">Filmy, playlisty, kanały i linki, które twórca dodaje w trakcie filmu, przez kilka sekund w górnym rogu. Naciśnij w górę, aby wybrać.</string>
+    <string name="player_most_replayed">Wykres najczęściej oglądanych ponownie</string>
+    <string name="player_most_replayed_desc">Wykres nad paskiem przewijania z fragmentami filmu, które ludzie najczęściej oglądają ponownie, z YouTube. Mają go popularne filmy.</string>
     <string name="add_remove_from_home_rows">Dodaj/Usuń ze strony głównej</string>
     <string name="add_channel_to_home">Dodaj kanał do Strony głównej</string>
     <string name="remove_channel_from_home">Usuń kanał ze Strony głównej</string>

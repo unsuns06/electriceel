@@ -184,6 +184,7 @@
     <string name="wait_data_loading">โปรดรอในขณะที่โหลดข้อมูล…</string>
     <string name="msg_next_video_retry">โหลดวิดีโอถัดไปไม่ได้: %s กำลังลองใหม่…</string>
     <string name="msg_next_video_failed">โหลดวิดีโอถัดไปไม่ได้: %s กดถัดไปเพื่อลองใหม่</string>
+    <string name="msg_video_data_failed">โหลดข้อมูลของวิดีโอไม่ได้: %s</string>
     <string name="msg_next_video_unknown_error">ไม่มีการตอบกลับ</string>
     <string name="auto_frame_rate_pause">อัตราเฟรมอัตโนมัติ (หยุดชั่วคราวเมื่อเปลี่ยน)</string>
     <string name="auto_frame_rate_applying">ใช้อัตราเฟรมอัตโนมัติ %1$sx%2$s@%3$s</string>
@@ -347,6 +348,7 @@
     <string name="content_block_self_promo">โปรโมตตัวเอง/ไม่ได้รับค่าตอบแทน</string>
     <string name="content_block_music_off_topic">ช่วงที่ไม่ใช่เพลงในคลิป</string>
     <string name="confirm_segment_skip">Skip segment \"%s\"?</string>
+    <string name="undo_segment_skip">เลิกทำการข้าม \"%s\"</string>
     <string name="cancel_segment_skip">ยกเลิกการข้ามช่วง</string>
     <string name="msg_skipping_segment">กำลังข้ามช่วง \"%s\"…</string>
     <string name="content_block_notification_type">ประเภทการแจ้งเตือน</string>
@@ -553,7 +555,9 @@
     <string name="content_block_action_only_skip">ข้ามเท่านั้น</string>
     <string name="content_block_action_toast">ข้ามพร้อมแจ้งเตือน</string>
     <string name="content_block_action_dialog">แสดงกล่องยืนยัน</string>
+    <string name="content_block_action_undo">ข้ามพร้อมปุ่มเลิกทำ</string>
     <string name="content_block_filler">นอกเรื่อง (เนื้อหาเสริม)</string>
+    <string name="content_block_hook">ฮุก/คำทักทาย</string>
     <string name="keyboard_auto_show">แสดงแป้นพิมพ์โดยอัตโนมัติ</string>
     <string name="cancel_dialog">ยกเลิก</string>
     <string name="msg_player_error_source2">Video source isn\'t working or incorrect time</string>
@@ -571,6 +575,18 @@
     <string name="hide_old_videos_on">กำลังซ่อนวิดีโอที่มีอายุ %s ขึ้นไป</string>
     <string name="hide_old_videos_off">กำลังแสดงวิดีโอทุกช่วงอายุ</string>
     <string name="hide_old_videos_period">ซ่อนวิดีโอที่มีอายุ %s ขึ้นไป</string>
+    <string name="hide_videos_by_duration">ซ่อนวิดีโอตามความยาว</string>
+    <string name="hide_videos_shorter_than">สั้นกว่า %s</string>
+    <string name="hide_videos_longer_than">ยาวกว่า %s</string>
+    <string name="hide_videos_by_duration_on">กำลังซ่อนวิดีโอตามความยาว</string>
+    <string name="hide_videos_by_duration_off">กำลังแสดงวิดีโอทุกความยาว</string>
+    <string name="hide_videos_by_duration_desc">วิดีโอสดและวิดีโอที่กำลังจะมา Shorts มิกซ์ และเพลย์ลิสต์จะแสดงเสมอ รวมถึงวิดีโอที่ไม่มีความยาว</string>
+    <string name="hide_videos_by_views">ซ่อนวิดีโอตามจำนวนการดู</string>
+    <string name="hide_videos_fewer_views">ยอดดูน้อยกว่า %s ครั้ง</string>
+    <string name="hide_videos_more_views">ยอดดูมากกว่า %s ครั้ง</string>
+    <string name="hide_videos_by_views_on">กำลังซ่อนวิดีโอตามจำนวนการดู</string>
+    <string name="hide_videos_by_views_off">กำลังแสดงวิดีโอทุกจำนวนการดู</string>
+    <string name="hide_videos_by_views_desc">อ่านจำนวนการดูเป็นภาษาอังกฤษเท่านั้น วิดีโอสดและวิดีโอที่กำลังจะมา Shorts มิกซ์ และเพลย์ลิสต์จะแสดงเสมอ รวมถึงวิดีโอที่ไม่มีจำนวนการดู</string>
     <string name="hide_shorts_on">กำลังซ่อน Shorts</string>
     <string name="hide_shorts_off">กำลังแสดง Shorts</string>
     <string name="enable_hide_shorts_options">เปิดใช้ตัวเลือกการซ่อน Shorts</string>
@@ -807,6 +823,7 @@
     <string name="msg_tunneling_off">การเล่นวิดีโอแบบ Tunneled หยุดวิดีโอ จึงปิดไว้จนกว่าแอปจะรีสตาร์ต หากต้องการให้ปิดต่อไป ให้ปิดในตัวเลือกนักพัฒนา</string>
     <string name="msg_tunneling_suspended">การเล่นวิดีโอแบบ Tunneled หยุดวิดีโออีกครั้ง จึงปิดไว้ในอุปกรณ์นี้นับจากนี้ หากต้องการลองใหม่ ให้ปิดแล้วเปิดในตัวเลือกนักพัฒนา</string>
     <string name="tunneled_video_playback_suspended_desc">ระงับแล้ว: หยุดวิดีโอในอุปกรณ์นี้มากกว่าหนึ่งครั้ง วิดีโอจึงเล่นโดยไม่ใช้ ปิดแล้วเปิดเพื่อลองใหม่</string>
+    <string name="setting_needs_other_off">ปิด \"%1$s\" ใน %2$s เพื่อปลดล็อก \"%3$s\"</string>
     <string name="master_volume">ระดับเสียงหลัก</string>
     <string name="volume_limit">ขีดจำกัดระดับเสียง</string>
     <string name="player_volume">ระดับเสียง</string>
@@ -901,6 +918,17 @@
     <string name="set_stream_reminder">ตั้งการเตือนสตรีม</string>
     <string name="playback_starts_shortly">การเล่นจะเริ่มโดยอัตโนมัติเมื่อสตรีมพร้อม</string>
     <string name="starting_stream">กำลังเริ่มสตรีม…</string>
+    <string name="upcoming_starts_in_time">เริ่มในอีก %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="other">เริ่มในอีก %d ชั่วโมง</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="other">เริ่มในอีก %d วัน</item>
+    </plurals>
+    <string name="upcoming_today_at">วันนี้ เวลา %s</string>
+    <string name="upcoming_tomorrow_at">พรุ่งนี้ เวลา %s</string>
+    <string name="upcoming_date_at">%1$s เวลา %2$s</string>
+    <string name="upcoming_starting_soon">กำลังจะเริ่ม</string>
     <string name="action_playlist_remove">ลบออกจากเพลย์ลิสต์</string>
     <string name="signin_view_title">กำลังโหลดรหัสผู้ใช้…</string>
     <string name="signin_view_description">หากต้องการลงชื่อเข้าใช้ ให้ป้อนรหัสนี้ในหน้า %s\nหมายเหตุ ใช้ได้เฉพาะกับเบราว์เซอร์ Firefox หรือ Chrome</string>
@@ -1027,6 +1055,8 @@
     <string name="player_end_screen_desc">วิดีโอ เพลย์ลิสต์ ช่อง และลิงก์ที่ครีเอเตอร์วางไว้บนช่วงท้ายของวิดีโอ กดขึ้นเพื่อเลือก</string>
     <string name="player_info_cards">แสดงการ์ดระหว่างวิดีโอ</string>
     <string name="player_info_cards_desc">วิดีโอ เพลย์ลิสต์ ช่อง และลิงก์ที่ครีเอเตอร์ใส่ระหว่างวิดีโอ แสดงไม่กี่วินาทีที่มุมบน กดขึ้นเพื่อเลือก</string>
+    <string name="player_most_replayed">กราฟส่วนที่เล่นซ้ำมากที่สุด</string>
+    <string name="player_most_replayed_desc">กราฟเหนือแถบค้นหาที่แสดงส่วนของวิดีโอที่ผู้คนดูซ้ำมากที่สุด จาก YouTube วิดีโอยอดนิยมจะมีกราฟนี้</string>
     <string name="add_remove_from_home_rows">เพิ่ม/ลบจากหน้าแรก</string>
     <string name="add_channel_to_home">เพิ่มช่องลงในหน้าแรก</string>
     <string name="remove_channel_from_home">นำช่องออกจากหน้าแรก</string>
@@ -1181,6 +1211,8 @@
     <string name="hide_watched_from_subscription_groups">ซ่อนวิดีโอที่ดูแล้วจากกลุ่มการติดตาม</string>
     <string name="hide_opened_videos">ซ่อนวิดีโอที่คุณเปิดแล้ว</string>
     <string name="hide_opened_videos_desc">วิดีโอใดก็ตามที่มีความคืบหน้า แม้เพียงเล็กน้อย ในฟีด ไม่รวมการค้นหา ช่อง ประวัติการเข้าชม ดูภายหลัง เพลย์ลิสต์ หรือวิดีโอของฉัน</string>
+    <string name="hide_watched_from_shorts">ซ่อนวิดีโอที่ดูแล้วจาก Shorts</string>
+    <string name="hide_watched_from_shorts_desc">Shorts ใดก็ตามที่คุณเล่นในแอปนี้ แม้เพียงเล็กน้อย YouTube ไม่ได้ทำเครื่องหมาย Shorts ที่ดูจากที่อื่น</string>
     <string name="hide_unwanted_content">ซ่อนเนื้อหา</string>
     <string name="hide_watched_from_home">ซ่อนวิดีโอที่ดูแล้วจากหน้าหลัก</string>
     <string name="remote_control_dial">แสดงในรายการแคสต์ของ YouTube (DIAL)</string>
@@ -1343,6 +1375,9 @@
     </plurals>
     <plurals name="hours">
         <item quantity="other">%s ชั่วโมง</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other">%s นาที</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="other">%s วินาที</item>

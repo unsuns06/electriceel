@@ -183,6 +183,7 @@
   <string name="wait_data_loading">الرجاء الانتظار بينما يتم تحميل البيانات …</string>
   <string name="msg_next_video_retry">تعذّر تحميل الفيديو التالي: %s. جارٍ إعادة المحاولة…</string>
   <string name="msg_next_video_failed">تعذّر تحميل الفيديو التالي: %s. اضغط التالي لإعادة المحاولة</string>
+  <string name="msg_video_data_failed">تعذّر تحميل بيانات الفيديو: %s</string>
   <string name="msg_next_video_unknown_error">لا يوجد رد</string>
   <string name="auto_frame_rate_pause">معدل الإطارات التلقائي (إيقاف عند التبديل)</string>
   <string name="auto_frame_rate_applying">تطبيق معدل الإطارات التلقائي%1$sx%2$s\@%3$s</string>
@@ -356,6 +357,7 @@
   <string name="content_block_self_promo">ترويج شخصي/غير مدفوع الأجر</string>
   <string name="content_block_music_off_topic">قسم غير الموسيقى في المقطع</string>
   <string name="confirm_segment_skip">هل تريد تخطي المقطع%s\"\?</string>
+  <string name="undo_segment_skip">تراجع عن تخطي \"%s\"</string>
   <string name="cancel_segment_skip">إلغاء تخطي المقطع</string>
   <string name="msg_skipping_segment">تخطي المقطع\"%s\"…</string>
   <string name="content_block_notification_type">نوع الإشعار</string>
@@ -563,7 +565,9 @@
   <string name="content_block_action_only_skip">تخطي فقط</string>
   <string name="content_block_action_toast">تخطي مع الإشعار</string>
   <string name="content_block_action_dialog">عرض مربع تأكيد التخطي</string>
+  <string name="content_block_action_undo">تخطي مع زر للتراجع</string>
   <string name="content_block_filler">خارج الموضوع (حشو)</string>
+  <string name="content_block_hook">التشويق/التحيات</string>
   <string name="keyboard_auto_show">عرض لوحة المفاتيح تلقائيًا</string>
   <string name="cancel_dialog">إلغاء</string>
   <string name="msg_player_error_source2">عنوان URL لا يعمل أو وقت الجهاز غير صحيح.\nعادةً ما يكون ذلك خطأً في التطبيق.</string>
@@ -581,6 +585,18 @@
   <string name="hide_old_videos_on">جارٍ إخفاء الفيديوهات التي عمرها %s أو أكثر</string>
   <string name="hide_old_videos_off">جارٍ عرض الفيديوهات بأي عمر</string>
   <string name="hide_old_videos_period">إخفاء الفيديوهات التي عمرها %s أو أكثر</string>
+  <string name="hide_videos_by_duration">إخفاء الفيديوهات حسب المدة</string>
+  <string name="hide_videos_shorter_than">أقصر من %s</string>
+  <string name="hide_videos_longer_than">أطول من %s</string>
+  <string name="hide_videos_by_duration_on">جارٍ إخفاء الفيديوهات حسب المدة</string>
+  <string name="hide_videos_by_duration_off">جارٍ عرض الفيديوهات بأي مدة</string>
+  <string name="hide_videos_by_duration_desc">تُعرض دائمًا الفيديوهات المباشرة والقادمة وShorts والمزيج وقوائم التشغيل، وكذلك الفيديوهات التي ليست لها مدة.</string>
+  <string name="hide_videos_by_views">إخفاء الفيديوهات حسب عدد المشاهدات</string>
+  <string name="hide_videos_fewer_views">أقل من %s مشاهدة</string>
+  <string name="hide_videos_more_views">أكثر من %s مشاهدة</string>
+  <string name="hide_videos_by_views_on">جارٍ إخفاء الفيديوهات حسب عدد المشاهدات</string>
+  <string name="hide_videos_by_views_off">جارٍ عرض الفيديوهات بأي عدد من المشاهدات</string>
+  <string name="hide_videos_by_views_desc">يقرأ أعداد المشاهدات بالإنجليزية فقط. تُعرض دائمًا الفيديوهات المباشرة والقادمة وShorts والمزيج وقوائم التشغيل، وكذلك الفيديوهات التي ليس لها عدد مشاهدات.</string>
   <string name="hide_shorts_on">جارٍ إخفاء Shorts</string>
   <string name="hide_shorts_off">جارٍ عرض Shorts</string>
   <string name="enable_hide_shorts_options">تفعيل خيارات إخفاء Shorts</string>
@@ -783,6 +799,7 @@
   <string name="msg_tunneling_off">أوقف Tunneled Video Playback الفيديو، لذا هو متوقف حتى إعادة تشغيل التطبيق. لإبقائه متوقفًا، أوقفه في خيارات المطور.</string>
   <string name="msg_tunneling_suspended">أوقف Tunneled Video Playback الفيديو مرة أخرى، لذا هو متوقف على هذا الجهاز من الآن. لتجربته مرة أخرى، أوقفه وشغّله في خيارات المطور.</string>
   <string name="tunneled_video_playback_suspended_desc">معلّق: أوقف الفيديو أكثر من مرة على هذا الجهاز، لذا تعمل الفيديوهات بدونه. أوقفه وشغّله لتجربته مرة أخرى.</string>
+  <string name="setting_needs_other_off">أوقف تشغيل \"%1$s\" في %2$s لفتح \"%3$s\"</string>
   <string name="master_volume">الصوت الرئيسي</string>
   <string name="volume_limit">حد الصوت</string>
   <string name="play_video">تشغيل</string>
@@ -888,6 +905,27 @@
   <string name="set_stream_reminder">تعيين تذكير البث المباشر</string>
   <string name="playback_starts_shortly">سيبدأ التشغيل تلقائيًا عندما يصبح البث جاهزًا</string>
   <string name="starting_stream">جارٍ بدء البث …</string>
+  <string name="upcoming_starts_in_time">يبدأ خلال %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="zero">يبدأ خلال %d ساعة</item>
+    <item quantity="one">يبدأ خلال %d ساعة</item>
+    <item quantity="two">يبدأ خلال %d ساعتين</item>
+    <item quantity="few">يبدأ خلال %d ساعات</item>
+    <item quantity="many">يبدأ خلال %d ساعة</item>
+    <item quantity="other">يبدأ خلال %d ساعة</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="zero">يبدأ خلال %d يوم</item>
+    <item quantity="one">يبدأ خلال %d يوم</item>
+    <item quantity="two">يبدأ خلال %d يومين</item>
+    <item quantity="few">يبدأ خلال %d أيام</item>
+    <item quantity="many">يبدأ خلال %d يومًا</item>
+    <item quantity="other">يبدأ خلال %d يوم</item>
+  </plurals>
+  <string name="upcoming_today_at">اليوم في %s</string>
+  <string name="upcoming_tomorrow_at">غدًا في %s</string>
+  <string name="upcoming_date_at">%1$s في %2$s</string>
+  <string name="upcoming_starting_soon">يبدأ قريبًا</string>
   <string name="action_playlist_remove">إزالة من قائمة التشغيل</string>
   <string name="signin_view_title">يتم تحميل رمز المستخدم …</string>
   <string name="signin_view_description">لتسجيل الدخول ، أدخل هذا الرمز في الصفحة%s\n ملاحظة: يعمل فقط مع متصفح Firefox أو Chrome.</string>
@@ -1102,6 +1140,8 @@
   <string name="hide_watched_from_subscription_groups">إخفاء الفيديوهات التي تمت مشاهدتها من مجموعات الاشتراكات</string>
   <string name="hide_opened_videos">إخفاء الفيديوهات التي فتحتها</string>
   <string name="hide_opened_videos_desc">أي فيديو فيه تقدّم مشاهدة، مهما كان قليلًا، في الخلاصات. ليس في البحث أو القنوات أو السجلّ أو المشاهدة لاحقًا أو قوائم التشغيل أو فيديوهاتي.</string>
+  <string name="hide_watched_from_shorts">إخفاء الفيديوهات التي تمت مشاهدتها من Shorts</string>
+  <string name="hide_watched_from_shorts_desc">أي فيديو Shorts شغّلته في هذا التطبيق، مهما كان قليلًا. لا يحدّد YouTube مقاطع Shorts التي شوهدت في مكان آخر.</string>
   <string name="hide_unwanted_content">إخفاء المحتوى غير المرغوب فيه</string>
   <string name="hide_watched_from_home">إخفاء الفيديوهات التي تمت مشاهدتها من الصفحة الرئيسية</string>
   <string name="remote_control_dial">عرض في قائمة البث في يوتيوب (DIAL)</string>
@@ -1326,6 +1366,14 @@
     <item quantity="many">%s ساعة</item>
     <item quantity="other">%s ساعة</item>
   </plurals>
+  <plurals name="minutes">
+      <item quantity="zero">%s دقيقة</item>
+      <item quantity="one">%s دقيقة</item>
+      <item quantity="two">%s دقيقتان</item>
+      <item quantity="few">%s دقائق</item>
+      <item quantity="many">%s دقيقة</item>
+      <item quantity="other">%s دقيقة</item>
+  </plurals>
     <string name="modern_who_is_watching">من يشاهد؟</string>
     <string name="modern_add_account">إضافة حساب</string>
     <string name="modern_watch_as_guest">المشاهدة كضيف</string>
@@ -1527,6 +1575,8 @@
     <string name="player_end_screen_desc">الفيديوهات وقوائم التشغيل والقنوات والروابط التي يضعها صانع المحتوى فوق نهاية الفيديو. اضغط لأعلى لاختيار أحدها.</string>
     <string name="player_info_cards">إظهار البطاقات في منتصف الفيديو</string>
     <string name="player_info_cards_desc">الفيديوهات وقوائم التشغيل والقنوات والروابط التي يضعها صانع المحتوى أثناء الفيديو، تظهر لثوانٍ في الزاوية العلوية. اضغط لأعلى لاختيار واحدة.</string>
+    <string name="player_most_replayed">رسم الأجزاء الأكثر إعادة للمشاهدة</string>
+    <string name="player_most_replayed_desc">رسم فوق شريط التقديم يبيّن أجزاء الفيديو التي يعيد الناس مشاهدتها أكثر، من YouTube. للفيديوهات الرائجة رسم كهذا.</string>
     <string name="add_remove_from_home_rows">إضافة/إزالة من الصفحة الرئيسية</string>
     <string name="add_channel_to_home">إضافة القناة إلى الصفحة الرئيسية</string>
     <string name="remove_channel_from_home">إزالة القناة من الصفحة الرئيسية</string>

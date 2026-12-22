@@ -184,6 +184,7 @@
     <string name="wait_data_loading">Duomenys įkeliami, palaukite…</string>
     <string name="msg_next_video_retry">Nepavyksta įkelti kito vaizdo įrašo: %s. Bandoma iš naujo…</string>
     <string name="msg_next_video_failed">Nepavyksta įkelti kito vaizdo įrašo: %s. Paspauskite Kitas, kad bandytumėte dar kartą</string>
+    <string name="msg_video_data_failed">Nepavyksta įkelti vaizdo įrašo duomenų: %s</string>
     <string name="msg_next_video_unknown_error">atsakymo nėra</string>
     <string name="auto_frame_rate_pause">Automatinis kadrų dažnis (perjungiant pristabdyti)</string>
     <string name="auto_frame_rate_applying">Pritaikomas automatinis kadrų dažnis %1$sx%2$s@%3$s</string>
@@ -353,6 +354,7 @@
     <string name="content_block_self_promo">Savireklama/neapmokama reklama</string>
     <string name="content_block_music_off_topic">Nemuzikinė klipo dalis</string>
     <string name="confirm_segment_skip">Praleisti segmentą \„%s\“?</string>
+    <string name="undo_segment_skip">Atšaukti „%s“ praleidimą</string>
     <string name="cancel_segment_skip">Atšaukti segmento praleidimą</string>
     <string name="msg_skipping_segment">Praleidžiamas segmentas \„%s\“…</string>
     <string name="content_block_notification_type">Pranešimo tipas</string>
@@ -563,7 +565,9 @@
     <string name="content_block_action_only_skip">Tik praleisti segmentą</string>
     <string name="content_block_action_toast">Praleisti segmentą parodant pranešimą</string>
     <string name="content_block_action_dialog">Rodyti patvirtinimo dialogą</string>
+    <string name="content_block_action_undo">Praleisti su atšaukimo mygtuku</string>
     <string name="content_block_filler">Ne į temą (laiko užpildymui)</string>
+    <string name="content_block_hook">Kabliukas/pasisveikinimai</string>
     <string name="keyboard_auto_show">Automatiškai rodyti klaviatūrą</string>
     <string name="cancel_dialog">Atšaukti</string>
     <string name="msg_player_error_source2">Vaizdo įrašo šaltinis neveikia arba laikas neteisingas</string>
@@ -581,6 +585,18 @@
     <string name="hide_old_videos_on">Slepiami vaizdo įrašai, kurių amžius %s ar daugiau</string>
     <string name="hide_old_videos_off">Rodomi bet kokio amžiaus vaizdo įrašai</string>
     <string name="hide_old_videos_period">Slėpti vaizdo įrašus, kurių amžius %s ar daugiau</string>
+    <string name="hide_videos_by_duration">Slėpti vaizdo įrašus pagal trukmę</string>
+    <string name="hide_videos_shorter_than">Trumpesni nei %s</string>
+    <string name="hide_videos_longer_than">Ilgesni nei %s</string>
+    <string name="hide_videos_by_duration_on">Vaizdo įrašai slepiami pagal trukmę</string>
+    <string name="hide_videos_by_duration_off">Rodomi bet kokios trukmės vaizdo įrašai</string>
+    <string name="hide_videos_by_duration_desc">Tiesioginiai ir būsimi vaizdo įrašai, Shorts, rinkiniai ir grojaraščiai visada rodomi, kaip ir vaizdo įrašai be trukmės.</string>
+    <string name="hide_videos_by_views">Slėpti vaizdo įrašus pagal peržiūrų skaičių</string>
+    <string name="hide_videos_fewer_views">Mažiau nei %s peržiūrų</string>
+    <string name="hide_videos_more_views">Daugiau nei %s peržiūrų</string>
+    <string name="hide_videos_by_views_on">Vaizdo įrašai slepiami pagal peržiūrų skaičių</string>
+    <string name="hide_videos_by_views_off">Rodomi vaizdo įrašai su bet kokiu peržiūrų skaičiumi</string>
+    <string name="hide_videos_by_views_desc">Peržiūrų skaičius skaitomas tik anglų kalba. Tiesioginiai ir būsimi vaizdo įrašai, Shorts, rinkiniai ir grojaraščiai visada rodomi, kaip ir vaizdo įrašai be peržiūrų skaičiaus.</string>
     <string name="hide_shorts_on">Shorts slepiami</string>
     <string name="hide_shorts_off">Shorts rodomi</string>
     <string name="enable_hide_shorts_options">Įjungti Shorts slėpimo parinktis</string>
@@ -774,6 +790,7 @@
     <string name="msg_tunneling_off">Vaizdo įrašų atkūrimas tuneliu sustabdė vaizdo įrašą, todėl jis išjungtas, kol programa bus paleista iš naujo. Kad liktų išjungtas, išjunkite jį Kūrėjo parinktyse.</string>
     <string name="msg_tunneling_suspended">Vaizdo įrašų atkūrimas tuneliu vėl sustabdė vaizdo įrašą, todėl nuo šiol jis šiame įrenginyje išjungtas. Kad bandytumėte vėl, išjunkite ir įjunkite jį Kūrėjo parinktyse.</string>
     <string name="tunneled_video_playback_suspended_desc">Sustabdyta: šiame įrenginyje jis sustabdė vaizdo įrašą ne kartą, todėl vaizdo įrašai groja be jo. Išjunkite ir įjunkite, kad bandytumėte vėl.</string>
+    <string name="setting_needs_other_off">Išjunkite \"%1$s\" skiltyje %2$s, kad atrakintumėte \"%3$s\"</string>
     <string name="master_volume">Bendras garsumas</string>
     <string name="volume_limit">Garsumo limitas</string>
     <string name="play_video">Leisti</string>
@@ -921,6 +938,23 @@
     <string name="set_stream_reminder">Nustatyti transliacijos priminimą</string>
     <string name="playback_starts_shortly">Atkūrimas prasidės automatiškai, kai transliacija bus paruošta</string>
     <string name="starting_stream">Paleidžiama transliacija…</string>
+    <string name="upcoming_starts_in_time">Prasidės po %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="one">Prasidės po %d valandos</item>
+        <item quantity="few">Prasidės po %d valandų</item>
+        <item quantity="many">Prasidės po %d valandos</item>
+        <item quantity="other">Prasidės po %d valandų</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="one">Prasidės po %d dienos</item>
+        <item quantity="few">Prasidės po %d dienų</item>
+        <item quantity="many">Prasidės po %d dienos</item>
+        <item quantity="other">Prasidės po %d dienų</item>
+    </plurals>
+    <string name="upcoming_today_at">šiandien %s</string>
+    <string name="upcoming_tomorrow_at">rytoj %s</string>
+    <string name="upcoming_date_at">%1$s %2$s</string>
+    <string name="upcoming_starting_soon">Netrukus prasidės</string>
     <string name="action_playlist_remove">Pašalinti iš grojaraščio</string>
     <string name="signin_view_title">Įkeliamas vartotojo kodas…</string>
     <string name="signin_view_description">Norėdami prisijungti, įveskite šį kodą puslapyje %s\nPASTABA. Veikia tik su Firefox arba Chrome naršyklėmis.</string>
@@ -1047,6 +1081,8 @@
     <string name="player_end_screen_desc">Vaizdo įrašai, grojaraščiai, kanalai ir nuorodos, kuriuos kūrėjas uždeda ant vaizdo įrašo pabaigos. Paspauskite aukštyn, kad pasirinktumėte vieną.</string>
     <string name="player_info_cards">Rodyti korteles vaizdo įrašo viduryje</string>
     <string name="player_info_cards_desc">Vaizdo įrašai, grojaraščiai, kanalai ir nuorodos, kuriuos kūrėjas įdeda vaizdo įraše, kelias sekundes rodomi viršutiniame kampe. Paspauskite aukštyn, kad pasirinktumėte.</string>
+    <string name="player_most_replayed">Dažniausiai peržiūrimų dalių grafikas</string>
+    <string name="player_most_replayed_desc">Grafikas virš slinkties juostos su vaizdo įrašo dalimis, kurias žmonės dažniausiai peržiūri iš naujo, iš YouTube. Populiarūs vaizdo įrašai jį turi.</string>
     <string name="add_remove_from_home_rows">Pridėti/pašalinti iš Pagrindinio</string>
     <string name="add_channel_to_home">Pridėti kanalą į Pagrindinį</string>
     <string name="remove_channel_from_home">Pašalinti kanalą iš Pagrindinio</string>
@@ -1201,6 +1237,8 @@
     <string name="hide_watched_from_subscription_groups">Slėpti peržiūrėtus vaizdo įrašus prenumeratų grupėse</string>
     <string name="hide_opened_videos">Slėpti atidarytus vaizdo įrašus</string>
     <string name="hide_opened_videos_desc">Bet kuris vaizdo įrašas su pažanga, kad ir maža, srautuose. Ne paieškoje, kanaluose, Istorijoje, Žiūrėti vėliau, Grojaraščiuose ar Mano vaizdo įrašuose.</string>
+    <string name="hide_watched_from_shorts">Slėpti peržiūrėtus vaizdo įrašus iš Shorts</string>
+    <string name="hide_watched_from_shorts_desc">Bet kuris Shorts įrašas, kurį leidote šioje programoje, kad ir trumpai. „YouTube“ nežymi kitur peržiūrėtų Shorts.</string>
     <string name="hide_unwanted_content">Slėpti turinį</string>
     <string name="hide_watched_from_home">Slėpti peržiūrėtus vaizdo įrašus iš pradžios</string>
     <string name="remote_control_dial">Rodyti „YouTube“ transliavimo sąraše (DIAL)</string>
@@ -1369,6 +1407,12 @@
         <item quantity="few">%s valandos</item>
         <item quantity="many">%s valandos</item>
         <item quantity="other">%s valandų</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%s minutė</item>
+        <item quantity="few">%s minutės</item>
+        <item quantity="many">%s minutės</item>
+        <item quantity="other">%s minučių</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one">%s sekundė</item>

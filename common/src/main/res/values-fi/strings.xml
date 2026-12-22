@@ -174,6 +174,7 @@
   <string name="wait_data_loading">Ladataan</string>
   <string name="msg_next_video_retry">Seuraavaa videota ei voi ladata: %s. Yritetään uudelleen…</string>
   <string name="msg_next_video_failed">Seuraavaa videota ei voi ladata: %s. Yritä uudelleen painamalla Seuraava</string>
+  <string name="msg_video_data_failed">Videon tietoja ei voi ladata: %s</string>
   <string name="msg_next_video_unknown_error">ei vastausta</string>
   <string name="auto_frame_rate_pause">Kuvataajuuden pysäytys</string>
   <string name="auto_frame_rate_applying">Säädetään kuvataajuutta %1$sx%2$s\@%3$s</string>
@@ -339,6 +340,7 @@
   <string name="content_block_self_promo">Kanavan mainostus</string>
   <string name="content_block_music_off_topic">Musiikittomien kohtien skippaus</string>
   <string name="confirm_segment_skip">Skippaa kohta \"%s\"\?</string>
+  <string name="undo_segment_skip">Kumoa kohdan \"%s\" ohitus</string>
   <string name="msg_skipping_segment">Skipataan kohta \"%s\"…</string>
   <string name="content_block_notification_type">Ilmoituksen tyyppi</string>
   <string name="content_block_notify_none">Ei ilmoitusta</string>
@@ -552,7 +554,9 @@
   <string name="content_block_action_only_skip">Ohita</string>
   <string name="content_block_action_toast">Ohita ilmoituksella</string>
   <string name="content_block_action_dialog">Näytä vahvistusikkuna</string>
+  <string name="content_block_action_undo">Ohita kumoamispainikkeella</string>
   <string name="content_block_filler">Aiheen ohi</string>
+  <string name="content_block_hook">Koukku/tervehdykset</string>
   <string name="keyboard_auto_show">Näytä näppäimistö automaattisesti</string>
   <string name="cancel_dialog">Peruuta</string>
   <string name="msg_player_error_source2">Videolähde ei toimi tai kellon aika on väärä</string>
@@ -570,6 +574,18 @@
   <string name="hide_old_videos_on">Piilotetaan videot, joiden ikä on %s tai enemmän</string>
   <string name="hide_old_videos_off">Näytetään kaikenikäiset videot</string>
   <string name="hide_old_videos_period">Piilota videot, joiden ikä on %s tai enemmän</string>
+  <string name="hide_videos_by_duration">Piilota videot keston mukaan</string>
+  <string name="hide_videos_shorter_than">Lyhyemmät kuin %s</string>
+  <string name="hide_videos_longer_than">Pidemmät kuin %s</string>
+  <string name="hide_videos_by_duration_on">Videot piilotetaan keston mukaan</string>
+  <string name="hide_videos_by_duration_off">Näytetään kaikenpituiset videot</string>
+  <string name="hide_videos_by_duration_desc">Suorat ja tulevat videot, Short-videot, miksit ja soittolistat näytetään aina, kuten myös videot, joilla ei ole kestoa.</string>
+  <string name="hide_videos_by_views">Piilota videot katselukertojen mukaan</string>
+  <string name="hide_videos_fewer_views">Alle %s katselukertaa</string>
+  <string name="hide_videos_more_views">Yli %s katselukertaa</string>
+  <string name="hide_videos_by_views_on">Videot piilotetaan katselukertojen mukaan</string>
+  <string name="hide_videos_by_views_off">Näytetään videot katselukerroista riippumatta</string>
+  <string name="hide_videos_by_views_desc">Lukee katselukerrat vain englanniksi. Suorat ja tulevat videot, Short-videot, miksit ja soittolistat näytetään aina, kuten myös videot, joilla ei ole katselukertoja.</string>
   <string name="hide_shorts_on">Short-videot piilotetaan</string>
   <string name="hide_shorts_off">Short-videot näytetään</string>
   <string name="enable_hide_shorts_options">Ota Short-videoiden piilotusasetukset käyttöön</string>
@@ -759,6 +775,7 @@
   <string name="msg_tunneling_off">Tunneloitu videotoisto pysäytti videon, joten se on pois päältä sovelluksen uudelleenkäynnistykseen asti. Pidä se pois päältä kytkemällä se pois Kehittäjäasetuksista.</string>
   <string name="msg_tunneling_suspended">Tunneloitu videotoisto pysäytti videon taas, joten se on tästä lähtien pois päältä tällä laitteella. Kokeile uudelleen kytkemällä se pois ja päälle Kehittäjäasetuksista.</string>
   <string name="tunneled_video_playback_suspended_desc">Keskeytetty: se pysäytti videon useammin kuin kerran tällä laitteella, joten videot toistetaan ilman sitä. Kokeile uudelleen kytkemällä se pois ja päälle.</string>
+  <string name="setting_needs_other_off">Poista \"%1$s\" käytöstä kohdassa %2$s avataksesi \"%3$s\"</string>
   <string name="master_volume">Äänenvoimakkuus</string>
   <string name="volume_limit">Äänenvoimakkuuden raja</string>
   <string name="play_video">Toista</string>
@@ -849,6 +866,19 @@
   <string name="set_stream_reminder">Lisää striimi-muistutus</string>
   <string name="playback_starts_shortly">Toisto alkaa automaattisesti kun striimi alkaa</string>
   <string name="starting_stream">Videostriimiä aloitetaan</string>
+  <string name="upcoming_starts_in_time">Alkaa %s kuluttua</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Alkaa %d tunnin kuluttua</item>
+    <item quantity="other">Alkaa %d tunnin kuluttua</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Alkaa %d päivän kuluttua</item>
+    <item quantity="other">Alkaa %d päivän kuluttua</item>
+  </plurals>
+  <string name="upcoming_today_at">tänään klo %s</string>
+  <string name="upcoming_tomorrow_at">huomenna klo %s</string>
+  <string name="upcoming_date_at">%1$s klo %2$s</string>
+  <string name="upcoming_starting_soon">Alkaa pian</string>
   <string name="action_playlist_remove">Poista soittolistatsta</string>
   <string name="signin_view_title">Käyttäjäkoodi latautuu</string>
   <string name="signin_view_description">Kirjaudu sisään antamalla tämä koodi sivulla %s (Firefox tai Chrome)</string>
@@ -1081,6 +1111,8 @@
   <string name="hide_watched_from_subscription_groups">Piilota katsotut videot tilausryhmistä</string>
   <string name="hide_opened_videos">Piilota avaamasi videot</string>
   <string name="hide_opened_videos_desc">Video, jossa on vähänkin edistymistä, syötteissä. Ei haussa, kanavilla, Historiassa, Katso myöhemmin -listassa, Soittolistoissa eikä Omissa videoissani.</string>
+  <string name="hide_watched_from_shorts">Piilota katsotut videot Short-videoista</string>
+  <string name="hide_watched_from_shorts_desc">Mikä tahansa Short-video, jota olet toistanut tässä sovelluksessa, vähänkin. YouTube ei merkitse muualla katsottuja Short-videoita.</string>
   <string name="player_quick_skip_videos">Ohita tavallisia videoita vasen/oikea-painikkeilla</string>
   <string name="header_sports">Urheilu</string>
   <string name="keep_finished_activities">Säilytä valmiit toiminnot</string>
@@ -1344,6 +1376,8 @@
     <string name="player_end_screen_desc">Videot, soittolistat, kanavat ja linkit, jotka tekijä asettaa videon lopun päälle. Paina ylös valitaksesi yhden.</string>
     <string name="player_info_cards">Näytä kortit videon aikana</string>
     <string name="player_info_cards_desc">Videot, soittolistat, kanavat ja linkit, jotka tekijä lisää kesken videon, näkyvät muutaman sekunnin yläkulmassa. Valitse yksi painamalla ylös.</string>
+    <string name="player_most_replayed">Eniten uudelleen katsottujen kaavio</string>
+    <string name="player_most_replayed_desc">Kaavio hakupalkin yllä videon kohdista, joita katsotaan uudelleen eniten, YouTubelta. Suosituissa videoissa on sellainen.</string>
     <string name="add_remove_from_home_rows">Lisää/poista Kodista</string>
     <string name="add_channel_to_home">Lisää kanava Kotiin</string>
     <string name="remove_channel_from_home">Poista kanava Kodista</string>
@@ -1358,6 +1392,10 @@
         <item quantity="one">%s tunti</item>
         <item quantity="other">%s tuntia</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s minuutti</item>
+      <item quantity="other">%s minuuttia</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s sekunti</item>
         <item quantity="other">%s sekuntia</item>

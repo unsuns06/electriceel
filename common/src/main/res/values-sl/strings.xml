@@ -173,6 +173,7 @@
   <string name="wait_data_loading">Prosim počakaj, da se naložijo podatki…</string>
   <string name="msg_next_video_retry">Naslednjega videoposnetka ni mogoče naložiti: %s. Poskušam znova…</string>
   <string name="msg_next_video_failed">Naslednjega videoposnetka ni mogoče naložiti: %s. Pritisnite Naprej za ponovni poskus</string>
+  <string name="msg_video_data_failed">Podatkov videoposnetka ni mogoče naložiti: %s</string>
   <string name="msg_next_video_unknown_error">ni odgovora</string>
   <string name="auto_frame_rate_pause">Pavziraj ob samodejne hitrosti osveževanje</string>
   <string name="auto_frame_rate_applying">Uveljavi samodejno hitrost osveževanja %1$sx%2$s\@%3$s</string>
@@ -352,6 +353,7 @@
   <string name="content_block_self_promo">Neplačano/samopromocija</string>
   <string name="content_block_music_off_topic">Ne-glasbeni del posnetka</string>
   <string name="confirm_segment_skip">Preskoči odsek \"%s\"\?</string>
+  <string name="undo_segment_skip">Razveljavi preskok \"%s\"</string>
   <string name="cancel_segment_skip">Prekliči preskok odseka</string>
   <string name="msg_skipping_segment">Preskakovanje odseka \"%s\"…</string>
   <string name="content_block_notification_type">Vrsta obvestil</string>
@@ -463,6 +465,7 @@
   <string name="content_block_action_only_skip">Samo preskoči</string>
   <string name="content_block_action_toast">Preskoči z obvestilom</string>
   <string name="content_block_action_dialog">Prikaži okno za potrditev</string>
+  <string name="content_block_action_undo">Preskoči z gumbom za razveljavitev</string>
   <string name="cancel_dialog">Prekliči</string>
   <string name="finish_on_disconnect">Zaprite aplikacijo, ko odklopite telefon/tablico</string>
   <string name="play_video">Predvajaj</string>
@@ -650,6 +653,7 @@
   <string name="action_pip">PIP</string>
   <string name="action_sound_off">Izklopi zvok</string>
   <string name="content_block_filler">Ni v temi (polnilo)</string>
+  <string name="content_block_hook">Vaba/pozdravi</string>
   <string name="msg_player_error_source2">URL ne deluje ali čas naprave ni pravilen.\nNavadno gre za napako v aplikaciji.</string>
   <string name="msg_player_error_video_source">URL VIDEA ne deluje ali čas naprave ni pravilen.\nNavadno gre za napako v aplikaciji.</string>
   <string name="msg_player_error_audio_source">URL ZVOKA ne deluje ali čas naprave ni pravilen.\nNavadno gre za napako v aplikaciji.</string>
@@ -670,6 +674,18 @@
   <string name="hide_old_videos_on">Skriti so videoposnetki, stari %s ali več</string>
   <string name="hide_old_videos_off">Prikazani so videoposnetki vseh starosti</string>
   <string name="hide_old_videos_period">Skrij videoposnetke, stare %s ali več</string>
+    <string name="hide_videos_by_duration">Skrij videoposnetke po trajanju</string>
+    <string name="hide_videos_shorter_than">Krajši od %s</string>
+    <string name="hide_videos_longer_than">Daljši od %s</string>
+    <string name="hide_videos_by_duration_on">Videoposnetki so skriti po trajanju</string>
+    <string name="hide_videos_by_duration_off">Prikazani so videoposnetki poljubnega trajanja</string>
+    <string name="hide_videos_by_duration_desc">Videoposnetki v živo in prihajajoči, Shorts, miksi in seznami predvajanja so vedno prikazani, prav tako videoposnetki brez trajanja.</string>
+    <string name="hide_videos_by_views">Skrij videoposnetke po številu ogledov</string>
+    <string name="hide_videos_fewer_views">Manj kot %s ogledov</string>
+    <string name="hide_videos_more_views">Več kot %s ogledov</string>
+    <string name="hide_videos_by_views_on">Videoposnetki so skriti po številu ogledov</string>
+    <string name="hide_videos_by_views_off">Prikazani so videoposnetki s poljubnim številom ogledov</string>
+    <string name="hide_videos_by_views_desc">Število ogledov bere samo v angleščini. Videoposnetki v živo in prihajajoči, Shorts, miksi in seznami predvajanja so vedno prikazani, prav tako videoposnetki brez števila ogledov.</string>
   <string name="hide_shorts_on">Shorts so skriti</string>
   <string name="hide_shorts_off">Shorts so prikazani</string>
   <string name="enable_hide_shorts_options">Omogoči možnosti skrivanja Shorts</string>
@@ -871,6 +887,7 @@
   <string name="msg_tunneling_off">Tunelsko predvajanje videa je ustavilo video, zato je izklopljeno do ponovnega zagona aplikacije. Da ostane izklopljeno, ga izklopite v Možnostih za razvijalce.</string>
   <string name="msg_tunneling_suspended">Tunelsko predvajanje videa je znova ustavilo video, zato je odslej izklopljeno v tej napravi. Za ponovni poskus ga izklopite in vklopite v Možnostih za razvijalce.</string>
   <string name="tunneled_video_playback_suspended_desc">Začasno ustavljeno: v tej napravi je video ustavilo večkrat, zato se videoposnetki predvajajo brez njega. Izklopite in vklopite ga za ponovni poskus.</string>
+  <string name="setting_needs_other_off">Izklopi \"%1$s\" v %2$s, da odkleneš \"%3$s\"</string>
   <string name="master_volume">Glavna glasnost</string>
   <string name="volume_limit">Omejitev glasnosti</string>
   <string name="player_volume">Glasnost</string>
@@ -927,6 +944,23 @@
   <string name="set_stream_reminder">Nastavi opomnik za pretok</string>
   <string name="playback_starts_shortly">Predvajanje se bo samodejno začelo, ko bo pretok pripravljen</string>
   <string name="starting_stream">Zagon pretoka…</string>
+  <string name="upcoming_starts_in_time">Začne se čez %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Začne se čez %d uro</item>
+    <item quantity="two">Začne se čez %d uri</item>
+    <item quantity="few">Začne se čez %d ure</item>
+    <item quantity="other">Začne se čez %d ur</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Začne se čez %d dan</item>
+    <item quantity="two">Začne se čez %d dni</item>
+    <item quantity="few">Začne se čez %d dni</item>
+    <item quantity="other">Začne se čez %d dni</item>
+  </plurals>
+  <string name="upcoming_today_at">danes ob %s</string>
+  <string name="upcoming_tomorrow_at">jutri ob %s</string>
+  <string name="upcoming_date_at">%1$s ob %2$s</string>
+  <string name="upcoming_starting_soon">Kmalu se začne</string>
   <string name="signin_view_title">Nalaganje uporabniške kode…</string>
   <string name="signin_view_description">Za prijavo vnesite to kodo na strani %s\nOPOMBA. Deluje samo z brskalnikoma Firefox ali Chrome.</string>
   <string name="require_checked">Zahteva »%s«</string>
@@ -1048,6 +1082,8 @@
     <string name="player_end_screen_desc">Videoposnetki, seznami predvajanja, kanali in povezave, ki jih ustvarjalec postavi čez konec videoposnetka. Pritisni gor, da izbereš enega.</string>
     <string name="player_info_cards">Prikaži kartice sredi videa</string>
     <string name="player_info_cards_desc">Videoposnetki, seznami, kanali in povezave, ki jih ustvarjalec doda sredi videa, prikazani nekaj sekund v zgornjem kotu. Pritisnite gor za izbiro.</string>
+    <string name="player_most_replayed">Graf najpogosteje znova ogledanega</string>
+    <string name="player_most_replayed_desc">Graf nad vrstico za iskanje z deli videoposnetka, ki si jih ljudje najpogosteje znova ogledajo, iz YouTuba. Priljubljeni videoposnetki ga imajo.</string>
     <string name="add_remove_from_home_rows">Dodaj/odstrani iz razdelka Domov</string>
     <string name="add_channel_to_home">Dodaj kanal v Domov</string>
     <string name="remove_channel_from_home">Odstrani kanal iz Domov</string>
@@ -1202,6 +1238,8 @@
     <string name="hide_watched_from_subscription_groups">Skrij ogledane videoposnetke iz skupin naročnin</string>
     <string name="hide_opened_videos">Skrij videoposnetke, ki si jih odprl</string>
     <string name="hide_opened_videos_desc">Vsak videoposnetek z napredkom, še tako majhnim, v virih. Ne v iskanju, kanalih, Zgodovini, Za poznejši ogled, Seznamih predvajanja ali Mojih videih.</string>
+    <string name="hide_watched_from_shorts">Skrij ogledane videe iz Shorts</string>
+    <string name="hide_watched_from_shorts_desc">Vsak Short, ki ste ga predvajali v tej aplikaciji, še tako malo. YouTube ne označi Shortov, ogledanih drugje.</string>
     <string name="hide_unwanted_content">Skrij vsebino</string>
     <string name="hide_watched_from_home">Skrij ogledane videe z domače strani</string>
     <string name="remote_control_dial">Pokaži na seznamu za predvajanje YouTube (DIAL)</string>
@@ -1370,6 +1408,12 @@
         <item quantity="two">%s uri</item>
         <item quantity="few">%s ure</item>
         <item quantity="other">%s ur</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%s minuta</item>
+        <item quantity="two">%s minuti</item>
+        <item quantity="few">%s minute</item>
+        <item quantity="other">%s minut</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one">%s sekunda</item>

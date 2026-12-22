@@ -200,6 +200,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="wait_data_loading">נא להמתין בזמן שהנתונים נטענים…</string>
     <string name="msg_next_video_retry">לא ניתן לטעון את הסרטון הבא: %s. מנסה שוב…</string>
     <string name="msg_next_video_failed">לא ניתן לטעון את הסרטון הבא: %s. לחצו על הבא כדי לנסות שוב</string>
+    <string name="msg_video_data_failed">לא ניתן לטעון את נתוני הסרטון: %s</string>
     <string name="msg_next_video_unknown_error">אין תשובה</string>
     <string name="auto_frame_rate_pause">קצב פריימים אוטומטי (הפסקה בעת החלפה)</string>
     <string name="auto_frame_rate_applying">מתבצעת החלת קצב פריימים אוטומטי %1$sx%2$s\@%3$s</string>
@@ -367,6 +368,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="content_block_self_promo">קידום לא משולם/עצמי</string>
     <string name="content_block_music_off_topic">מקטע שאינו מוזיקה של קליפ</string>
     <string name="confirm_segment_skip">לדלג על מקטע \"%s\"?</string>
+    <string name="undo_segment_skip">ביטול הדילוג על \"%s\"</string>
     <string name="cancel_segment_skip">ביטול דילוג על מקטע</string>
     <string name="msg_skipping_segment">מתבצע דילוג על מקטע \"%s\"…</string>
     <string name="content_block_notification_type">סוג התראה</string>
@@ -593,7 +595,9 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="content_block_action_only_skip">רק לדלג</string>
     <string name="content_block_action_toast">לדלג עם התראה</string>
     <string name="content_block_action_dialog">להציג דו-שיח לאישור</string>
+    <string name="content_block_action_undo">לדלג עם כפתור ביטול</string>
     <string name="content_block_filler">מחוץ לנושא (פילר)</string>
+    <string name="content_block_hook">פתיח מושך/ברכות</string>
     <string name="keyboard_auto_show">הצגת מקלדת באופן אוטומטי</string>
     <string name="cancel_dialog">ביטול</string>
     <string name="msg_player_error_source2">כתובת URL לא עובדת או זמן מכשיר שגוי.\nבדרך כלל, זה באג ביישום.</string>
@@ -616,6 +620,18 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="hide_old_videos_on">מוסתרים סרטונים בני %s ומעלה</string>
     <string name="hide_old_videos_off">מוצגים סרטונים בכל גיל</string>
     <string name="hide_old_videos_period">הסתרת סרטונים בני %s ומעלה</string>
+    <string name="hide_videos_by_duration">הסתרת סרטונים לפי משך</string>
+    <string name="hide_videos_shorter_than">קצרים מ-%s</string>
+    <string name="hide_videos_longer_than">ארוכים מ-%s</string>
+    <string name="hide_videos_by_duration_on">מוסתרים סרטונים לפי משך</string>
+    <string name="hide_videos_by_duration_off">מוצגים סרטונים בכל משך</string>
+    <string name="hide_videos_by_duration_desc">סרטונים בשידור חי ושיעלו בקרוב, Shorts, מיקסים ופלייליסטים מוצגים תמיד, וכך גם סרטונים בלי משך.</string>
+    <string name="hide_videos_by_views">הסתרת סרטונים לפי מספר צפיות</string>
+    <string name="hide_videos_fewer_views">פחות מ-%s צפיות</string>
+    <string name="hide_videos_more_views">יותר מ-%s צפיות</string>
+    <string name="hide_videos_by_views_on">מוסתרים סרטונים לפי מספר צפיות</string>
+    <string name="hide_videos_by_views_off">מוצגים סרטונים בכל מספר צפיות</string>
+    <string name="hide_videos_by_views_desc">קורא את מספר הצפיות באנגלית בלבד. סרטונים בשידור חי ושיעלו בקרוב, Shorts, מיקסים ופלייליסטים מוצגים תמיד, וכך גם סרטונים בלי מספר צפיות.</string>
     <string name="hide_shorts_on">ה-Shorts מוסתרים</string>
     <string name="hide_shorts_off">ה-Shorts מוצגים</string>
     <string name="enable_hide_shorts_options">הפעלת אפשרויות הסתרת Shorts</string>
@@ -818,6 +834,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="msg_tunneling_off">הפעלת סרטון במנהרה עצרה את הסרטון, לכן היא כבויה עד שהאפליקציה תופעל מחדש. כדי שתישאר כבויה, כבו אותה באפשרויות מפתח.</string>
     <string name="msg_tunneling_suspended">הפעלת סרטון במנהרה עצרה שוב את הסרטון, לכן מעכשיו היא כבויה במכשיר הזה. כדי לנסות שוב, כבו והפעילו אותה באפשרויות מפתח.</string>
     <string name="tunneled_video_playback_suspended_desc">מושעה: היא עצרה את הסרטון יותר מפעם אחת במכשיר הזה, לכן סרטונים מתנגנים בלעדיה. כבו והפעילו אותה כדי לנסות שוב.</string>
+    <string name="setting_needs_other_off">יש לכבות את \"%1$s\" ב-%2$s כדי לפתוח את \"%3$s\"</string>
     <string name="master_volume">עוצמת קול ראשית</string>
     <string name="volume_limit">מגבלת עוצמת קול</string>
     <string name="player_volume">עוצמת קול</string>
@@ -918,6 +935,21 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="set_stream_reminder">קביעת תזכורת שידור</string>
     <string name="playback_starts_shortly">ההפעלה תתחיל באופן אוטומטי כאשר השידור יהיה מוכן</string>
     <string name="starting_stream">מתחיל את השידור…</string>
+    <string name="upcoming_starts_in_time">מתחיל בעוד %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="one">מתחיל בעוד %d שעה</item>
+        <item quantity="two">מתחיל בעוד %d שעות</item>
+        <item quantity="other">מתחיל בעוד %d שעות</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="one">מתחיל בעוד %d יום</item>
+        <item quantity="two">מתחיל בעוד %d ימים</item>
+        <item quantity="other">מתחיל בעוד %d ימים</item>
+    </plurals>
+    <string name="upcoming_today_at">היום ב-%s</string>
+    <string name="upcoming_tomorrow_at">מחר ב-%s</string>
+    <string name="upcoming_date_at">%1$s ב-%2$s</string>
+    <string name="upcoming_starting_soon">מתחיל בקרוב</string>
     <string name="action_playlist_remove">הסרה מפלייליסט</string>
     <string name="signin_view_title">קוד המשתמש נטען…</string>
     <string name="signin_view_description">כדי להיכנס, יש להזין את הקוד הזה בעמוד %s\nהערה: הכניסה עובדת רק עם דפדפני Firefox או Chrome.</string>
@@ -1101,6 +1133,8 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="hide_watched_from_subscription_groups">הסתרת סרטונים שנצפו מקבוצות המינויים</string>
     <string name="hide_opened_videos">הסתרת סרטונים שנפתחו</string>
     <string name="hide_opened_videos_desc">כל סרטון עם התקדמות צפייה, קטנה ככל שתהיה, בפידים. לא בחיפוש, בערוצים, בהיסטוריה, בלצפייה בהמשך, בפלייליסטים או בסרטונים שלי.</string>
+    <string name="hide_watched_from_shorts">הסתרת סרטונים שנצפו מ-Shorts</string>
+    <string name="hide_watched_from_shorts_desc">כל סרטון Shorts שהופעל באפליקציה הזו, אפילו מעט. YouTube לא מסמן סרטוני Shorts שנצפו במקום אחר.</string>
     <string name="hide_unwanted_content">הסתרת תוכן</string>
     <string name="hide_watched_from_home">הסתרת סרטונים שנצפו מהבית</string>
     <string name="remote_control_dial">הצג ברשימת ההעברה של YouTube (DIAL)</string>
@@ -1303,6 +1337,11 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
         <item quantity="two">שעתיים</item>
         <item quantity="other">%s שעות</item>
     </plurals>
+    <plurals name="minutes">
+        <item quantity="one">דקה אחת</item>
+        <item quantity="two">שתי דקות</item>
+        <item quantity="other">%s דקות</item>
+    </plurals>
     <plurals name="seconds">
         <item quantity="one">שנייה אחת</item>
         <item quantity="two">שתי שניות</item>
@@ -1462,6 +1501,8 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="player_end_screen_desc">הסרטונים, הפלייליסטים, הערוצים והקישורים שיוצר שם מעל סוף הסרטון. יש ללחוץ למעלה כדי לבחור אחד.</string>
     <string name="player_info_cards">הצגת כרטיסים באמצע הסרטון</string>
     <string name="player_info_cards_desc">הסרטונים, הפלייליסטים, הערוצים והקישורים שיוצר מוסיף באמצע סרטון, מוצגים לכמה שניות בפינה העליונה. לחצו למעלה כדי לבחור אחד.</string>
+    <string name="player_most_replayed">גרף הקטעים הנצפים שוב ביותר</string>
+    <string name="player_most_replayed_desc">גרף מעל סרגל ההתקדמות של חלקי הסרטון שאנשים צופים בהם שוב הכי הרבה, מ-YouTube. לסרטונים פופולריים יש גרף כזה.</string>
     <string name="add_remove_from_home_rows">הוספה/הסרה מדף הבית</string>
     <string name="add_channel_to_home">הוספת הערוץ לבית</string>
     <string name="remove_channel_from_home">הסרת הערוץ מהבית</string>

@@ -174,6 +174,7 @@
   <string name="wait_data_loading">Vui lòng đợi trong khi dữ liệu đang tải…</string>
   <string name="msg_next_video_retry">Không tải được video tiếp theo: %s. Đang thử lại…</string>
   <string name="msg_next_video_failed">Không tải được video tiếp theo: %s. Nhấn Tiếp theo để thử lại</string>
+  <string name="msg_video_data_failed">Không tải được dữ liệu của video: %s</string>
   <string name="msg_next_video_unknown_error">không có phản hồi</string>
   <string name="auto_frame_rate_pause">Tốc độ khung hình tự động (tạm dừng khi chuyển đổi)</string>
   <string name="auto_frame_rate_applying">Áp dụng tốc độ khung hình tự động %1$sx%2$s\@%3$s</string>
@@ -337,6 +338,7 @@
   <string name="content_block_self_promo">Quảng cáo bản thân/không được trả tiền</string>
   <string name="content_block_music_off_topic">Phần không phải âm nhạc của clip</string>
   <string name="confirm_segment_skip">Bỏ qua phân đoạn \"%s\"\?</string>
+  <string name="undo_segment_skip">Hoàn tác bỏ qua \"%s\"</string>
   <string name="msg_skipping_segment">Đang bỏ qua phân đoạn \"%s\"…</string>
   <string name="content_block_notification_type">Loại thông báo</string>
   <string name="content_block_notify_none">Không có thông báo</string>
@@ -585,6 +587,18 @@
   <string name="hide_old_videos_on">Đang ẩn video đã đăng từ %s trở lên</string>
   <string name="hide_old_videos_off">Đang hiện video ở mọi độ tuổi</string>
   <string name="hide_old_videos_period">Ẩn video đã đăng từ %s trở lên</string>
+  <string name="hide_videos_by_duration">Ẩn video theo thời lượng</string>
+  <string name="hide_videos_shorter_than">Ngắn hơn %s</string>
+  <string name="hide_videos_longer_than">Dài hơn %s</string>
+  <string name="hide_videos_by_duration_on">Đang ẩn video theo thời lượng</string>
+  <string name="hide_videos_by_duration_off">Đang hiện video ở mọi thời lượng</string>
+  <string name="hide_videos_by_duration_desc">Video trực tiếp và sắp ra mắt, Shorts, danh sách kết hợp và danh sách phát luôn được hiện, cũng như video không có thời lượng.</string>
+  <string name="hide_videos_by_views">Ẩn video theo lượt xem</string>
+  <string name="hide_videos_fewer_views">Dưới %s lượt xem</string>
+  <string name="hide_videos_more_views">Trên %s lượt xem</string>
+  <string name="hide_videos_by_views_on">Đang ẩn video theo lượt xem</string>
+  <string name="hide_videos_by_views_off">Đang hiện video với mọi lượt xem</string>
+  <string name="hide_videos_by_views_desc">Chỉ đọc lượt xem bằng tiếng Anh. Video trực tiếp và sắp ra mắt, Shorts, danh sách kết hợp và danh sách phát luôn được hiện, cũng như video không có lượt xem.</string>
   <string name="hide_shorts_on">Đang ẩn Shorts</string>
   <string name="hide_shorts_off">Đang hiện Shorts</string>
   <string name="enable_hide_shorts_options">Bật tùy chọn ẩn Shorts</string>
@@ -782,6 +796,7 @@
   <string name="content_block_action_only_skip">Chỉ bỏ qua</string>
   <string name="content_block_action_toast">Bỏ qua với thông báo</string>
   <string name="content_block_action_dialog">Hiển thị hộp thoại xác nhận</string>
+  <string name="content_block_action_undo">Bỏ qua với nút hoàn tác</string>
   <string name="subtitle_white_transparent">Chữ trắng trên nền trong suốt</string>
   <string name="various_buttons">Các nút ở phía trên của cửa sổ chính</string>
   <string name="content_block_action_type">Chọn hành động</string>
@@ -830,11 +845,13 @@
   <string name="msg_tunneling_off">Phát video theo kiểu đường hầm đã dừng video, nên tính năng này tắt cho đến khi ứng dụng khởi động lại. Để giữ tắt, hãy tắt trong Tùy chọn nhà phát triển.</string>
   <string name="msg_tunneling_suspended">Phát video theo kiểu đường hầm lại dừng video, nên từ giờ tính năng này tắt trên thiết bị này. Để thử lại, hãy tắt rồi bật trong Tùy chọn nhà phát triển.</string>
   <string name="tunneled_video_playback_suspended_desc">Tạm ngưng: tính năng này đã dừng video hơn một lần trên thiết bị này, nên video phát mà không dùng nó. Tắt rồi bật để thử lại.</string>
+  <string name="setting_needs_other_off">Tắt \"%1$s\" trong %2$s để mở khóa \"%3$s\"</string>
   <string name="tunneled_video_playback_desc">LƯU Ý: Tính năng tạm dừng video có thể không hoạt động đúng cách! Kiểu phát video đường hầm sẽ có một số lợi ích như đồng bộ hoá âm thanh/hình ảnh tốt hơn, và phát video mượt mà hơn. Yêu cầu Android 5+</string>
   <string name="subtitle_system">Kiểu hệ thống (Cài đặt Android &gt; Trợ năng)</string>
   <string name="lb_playback_controls_skip_previous">Chuyển sang phần trước/Tua lại về vị trí bắt đầu</string>
   <string name="proxy_application_aborted">Vui lòng sửa lại cài đặt proxy trước.</string>
   <string name="content_block_filler">Chủ đề ngoài lề</string>
+  <string name="content_block_hook">Móc câu/lời chào</string>
   <string name="disable_vsync">Tắt V-Sync</string>
   <string name="add_to_playback_queue">Thêm vào hàng chờ phát lại</string>
   <string name="remove_from_playback_queue">Xoá khỏi hàng chờ phát lại</string>
@@ -852,6 +869,17 @@
   <string name="unset_stream_reminder">Bỏ đặt lịch phát trực tiếp</string>
   <string name="set_stream_reminder">Đặt lịch phát trực tiếp</string>
   <string name="starting_stream">Đang bắt đầu buổi phát trực tiếp…</string>
+  <string name="upcoming_starts_in_time">Bắt đầu sau %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="other">Bắt đầu sau %d giờ</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="other">Bắt đầu sau %d ngày</item>
+  </plurals>
+  <string name="upcoming_today_at">hôm nay lúc %s</string>
+  <string name="upcoming_tomorrow_at">ngày mai lúc %s</string>
+  <string name="upcoming_date_at">%1$s lúc %2$s</string>
+  <string name="upcoming_starting_soon">Sắp bắt đầu</string>
   <string name="action_playlist_remove">Loại bỏ khỏi danh sách phát</string>
   <string name="signin_view_title">Đang tải mã đăng nhập…</string>
   <string name="signin_view_description">Để đăng nhập, nhập mã được hiển thị trên màn hình vào trang web %s\nLưu ý: Chỉ hoạt động với trình duyệt Chrome và Firefox.</string>
@@ -1052,6 +1080,8 @@
   <string name="hide_watched_from_subscription_groups">Ẩn video đã xem khỏi nhóm kênh đăng ký</string>
   <string name="hide_opened_videos">Ẩn video bạn đã mở</string>
   <string name="hide_opened_videos_desc">Mọi video có tiến trình xem, dù ít đến đâu, trong nguồn cấp. Không áp dụng cho tìm kiếm, kênh, Lịch sử, Xem sau, Danh sách phát hoặc Video của bạn.</string>
+  <string name="hide_watched_from_shorts">Ẩn video đã xem khỏi Shorts</string>
+  <string name="hide_watched_from_shorts_desc">Mọi video Shorts bạn đã phát trong ứng dụng này, dù ít đến đâu. YouTube không đánh dấu các video Shorts đã xem ở nơi khác.</string>
   <string name="hide_unwanted_content">Ẩn nội dung không mong muốn</string>
   <string name="hide_watched_from_home">Ẩn video đã xem khỏi Trang chủ</string>
   <string name="player_loop_shorts">Lặp Shorts</string>
@@ -1281,6 +1311,9 @@
   <plurals name="hours">
         <item quantity="other">%s giờ</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="other">%s phút</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="other">%s giây</item>
     </plurals>
@@ -1416,6 +1449,8 @@
     <string name="player_end_screen_desc">Các video, danh sách phát, kênh và đường liên kết mà nhà sáng tạo đặt lên phần cuối video. Nhấn lên để chọn một mục.</string>
     <string name="player_info_cards">Hiện thẻ giữa video</string>
     <string name="player_info_cards_desc">Video, danh sách phát, kênh và liên kết mà nhà sáng tạo đặt giữa video, hiện vài giây ở góc trên. Nhấn lên để chọn.</string>
+    <string name="player_most_replayed">Biểu đồ phần được xem lại nhiều nhất</string>
+    <string name="player_most_replayed_desc">Biểu đồ phía trên thanh tua cho thấy những phần của video được mọi người xem lại nhiều nhất, từ YouTube. Video phổ biến có biểu đồ này.</string>
     <string name="add_remove_from_home_rows">Thêm/Xóa khỏi Trang chủ</string>
     <string name="add_channel_to_home">Thêm kênh vào Trang chủ</string>
     <string name="remove_channel_from_home">Xóa kênh khỏi Trang chủ</string>

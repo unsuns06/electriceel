@@ -175,6 +175,7 @@
   <string name="wait_data_loading">Várjon, amíg az adatok betöltődnek..</string>
   <string name="msg_next_video_retry">A következő videó nem tölthető be: %s. Újrapróbálás…</string>
   <string name="msg_next_video_failed">A következő videó nem tölthető be: %s. Az újrapróbáláshoz nyomja meg a Következőt</string>
+  <string name="msg_video_data_failed">A videó adatai nem tölthetők be: %s</string>
   <string name="msg_next_video_unknown_error">nincs válasz</string>
   <string name="auto_frame_rate_pause">Automatikus képkockasebesség (szünet kapcsoláskor)</string>
   <string name="auto_frame_rate_applying">Automatikus képkockasebesség alkalmazása %1$sx%2$s\@%3$s</string>
@@ -340,6 +341,7 @@
   <string name="content_block_self_promo">Fizetetlen / önreklám</string>
   <string name="content_block_music_off_topic">A klip nem zenei része</string>
   <string name="confirm_segment_skip">Szegmens kihagyása \"%s\"\?</string>
+  <string name="undo_segment_skip">\"%s\" kihagyásának visszavonása</string>
   <string name="msg_skipping_segment">Szegmens kihagyva \"%s\"…</string>
   <string name="content_block_notification_type">Értesítés típusa</string>
   <string name="content_block_notify_none">Értesítés nélkül</string>
@@ -562,7 +564,9 @@
   <string name="content_block_action_only_skip">Kihagyás</string>
   <string name="content_block_action_toast">Kihagyás értesítéssel</string>
   <string name="content_block_action_dialog">Megerősítő párbeszédpanel megjelenítése</string>
+  <string name="content_block_action_undo">Kihagyás visszavonás gombbal</string>
   <string name="content_block_filler">Téma nélkül/Kitöltés</string>
+  <string name="content_block_hook">Figyelemfelkeltő/köszöntések</string>
   <string name="keyboard_auto_show">A billentyűzet automatikus megjelenítése</string>
   <string name="cancel_dialog">Mégsem</string>
   <string name="msg_player_error_source2">A videoforrás nem működik, vagy helytelen az idő.\nÁltalában az alkalmazással van a probléma.</string>
@@ -580,6 +584,18 @@
   <string name="hide_old_videos_on">Elrejtve a legalább ennyi idős videók: %s</string>
   <string name="hide_old_videos_off">Bármilyen korú videó látható</string>
   <string name="hide_old_videos_period">Legalább ennyi idős videók elrejtése: %s</string>
+  <string name="hide_videos_by_duration">Videók elrejtése hossz szerint</string>
+  <string name="hide_videos_shorter_than">Rövidebb, mint %s</string>
+  <string name="hide_videos_longer_than">Hosszabb, mint %s</string>
+  <string name="hide_videos_by_duration_on">Videók elrejtve hossz szerint</string>
+  <string name="hide_videos_by_duration_off">Bármilyen hosszú videó látható</string>
+  <string name="hide_videos_by_duration_desc">Az élő és közelgő videók, a rövid klipek, a mixek és a videólisták mindig láthatók, ahogy a hossz nélküli videók is.</string>
+  <string name="hide_videos_by_views">Videók elrejtése megtekintések száma szerint</string>
+  <string name="hide_videos_fewer_views">Kevesebb mint %s megtekintés</string>
+  <string name="hide_videos_more_views">Több mint %s megtekintés</string>
+  <string name="hide_videos_by_views_on">Videók elrejtve megtekintések száma szerint</string>
+  <string name="hide_videos_by_views_off">Bármennyi megtekintésű videó látható</string>
+  <string name="hide_videos_by_views_desc">A megtekintések számát csak angolul olvassa. Az élő és közelgő videók, a rövid klipek, a mixek és a videólisták mindig láthatók, ahogy a megtekintésszám nélküli videók is.</string>
   <string name="hide_shorts_on">Rövid klipek elrejtve</string>
   <string name="hide_shorts_off">Rövid klipek láthatók</string>
   <string name="enable_hide_shorts_options">Rövid klipek elrejtési beállításainak engedélyezése</string>
@@ -771,6 +787,7 @@
   <string name="msg_tunneling_off">Az alagútban történő videólejátszás leállította a videót, ezért az alkalmazás újraindulásáig ki van kapcsolva. Ha kikapcsolva szeretné tartani, kapcsolja ki a Fejlesztői beállításokban.</string>
   <string name="msg_tunneling_suspended">Az alagútban történő videólejátszás ismét leállította a videót, ezért mostantól ki van kapcsolva ezen az eszközön. Az újrapróbáláshoz kapcsolja ki és be a Fejlesztői beállításokban.</string>
   <string name="tunneled_video_playback_suspended_desc">Felfüggesztve: többször leállította a videót ezen az eszközön, ezért a videók nélküle futnak. Az újrapróbáláshoz kapcsolja ki és be.</string>
+  <string name="setting_needs_other_off">Kapcsolja ki a(z) \"%1$s\" beállítást a(z) %2$s menüben a(z) \"%3$s\" feloldásához</string>
   <string name="master_volume">Fő hangerő</string>
   <string name="volume_limit">Hangerő korlát</string>
   <string name="play_video">Lejátszás</string>
@@ -861,6 +878,19 @@
   <string name="set_stream_reminder">Stream emlékeztető beállítása</string>
   <string name="playback_starts_shortly">A lejátszás automatikusan elindul, amikor az adatfolyam készen áll</string>
   <string name="starting_stream">A stream indítása…</string>
+  <string name="upcoming_starts_in_time">%s múlva kezdődik</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">%d óra múlva kezdődik</item>
+    <item quantity="other">%d óra múlva kezdődik</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">%d nap múlva kezdődik</item>
+    <item quantity="other">%d nap múlva kezdődik</item>
+  </plurals>
+  <string name="upcoming_today_at">ma %s-kor</string>
+  <string name="upcoming_tomorrow_at">holnap %s-kor</string>
+  <string name="upcoming_date_at">%1$s %2$s-kor</string>
+  <string name="upcoming_starting_soon">Hamarosan kezdődik</string>
   <string name="action_playlist_remove">Eltávolítás a videólistáról</string>
   <string name="signin_view_description">A bejelentkezéshez írja be ezt a kódot a %s oldalon \n MEGJEGYZÉS. Csak Firefox vagy Chrome böngészőkkel működik.</string>
   <string name="signin_view_title">A felhasználói kód betöltődik…</string>
@@ -1073,6 +1103,8 @@
   <string name="hide_watched_from_subscription_groups">Megtekintett videók elrejtése a feliratkozási csoportokból</string>
   <string name="hide_opened_videos">Megnyitott videók elrejtése</string>
   <string name="hide_opened_videos_desc">Minden videó, amelyben van akár kevés haladás is, a hírfolyamokban. Nem a keresésben, csatornákban, Előzményekben, Megnézendőben, Videólistákban, Saját videókban.</string>
+  <string name="hide_watched_from_shorts">Megnézett videók elrejtése a Rövid klipekből</string>
+  <string name="hide_watched_from_shorts_desc">Minden rövid klip, amelyet ebben az alkalmazásban lejátszott, akár csak kicsit is. A YouTube nem jelöli a máshol megnézett rövid klipeket.</string>
   <string name="header_sports">Sport</string>
   <string name="keep_finished_activities">Befejezett tevékenységek megőrzése</string>
   <string name="disable_channels_service">Csatornák szolgáltatás letiltása</string>
@@ -1290,6 +1322,10 @@
         <item quantity="one">%s óra</item>
         <item quantity="other">%s óra</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s perc</item>
+      <item quantity="other">%s perc</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s másodperc</item>
         <item quantity="other">%s másodperc</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">A videók, videólisták, csatornák és linkek, amelyeket egy alkotó a videó végére helyez. Nyomja meg a felfelé gombot az egyik kiválasztásához.</string>
     <string name="player_info_cards">Videó közbeni kártyák mutatása</string>
     <string name="player_info_cards_desc">A videók, listák, csatornák és hivatkozások, amelyeket egy alkotó a videó közepén elhelyez, néhány másodpercig a felső sarokban. Válasszon egyet felfelé nyomva.</string>
+    <string name="player_most_replayed">A legtöbbször újranézett részek grafikonja</string>
+    <string name="player_most_replayed_desc">Grafikon a keresősáv felett a videó azon részeiről, amelyeket a legtöbben néznek meg újra, a YouTube-tól. A népszerű videóknál van ilyen.</string>
     <string name="add_remove_from_home_rows">Hozzáadás/eltávolítás a Főoldalról</string>
     <string name="add_channel_to_home">Csatorna hozzáadása a Főoldalhoz</string>
     <string name="remove_channel_from_home">Csatorna eltávolítása a Főoldalról</string>

@@ -196,6 +196,7 @@
     <string name="wait_data_loading">Bitte warten, während die Daten geladen werden…</string>
     <string name="msg_next_video_retry">Das nächste Video kann nicht geladen werden: %s. Neuer Versuch…</string>
     <string name="msg_next_video_failed">Das nächste Video kann nicht geladen werden: %s. Drücken Sie „Weiter“, um es erneut zu versuchen</string>
+    <string name="msg_video_data_failed">Die Daten des Videos können nicht geladen werden: %s</string>
     <string name="msg_next_video_unknown_error">keine Antwort</string>
     <string name="auto_frame_rate_pause">Automatische Bildrate (Pause beim Umschalten)</string>
     <string name="auto_frame_rate_applying">Automatische Bildrate wird angewendet %1$sx%2$s\@%3$s</string>
@@ -361,6 +362,7 @@
     <string name="content_block_self_promo">Unbezahlt/Eigenwerbung</string>
     <string name="content_block_music_off_topic">Nicht-Musik-Abschnitt</string>
     <string name="confirm_segment_skip">Überspringe Segment \"%s\"\?</string>
+    <string name="undo_segment_skip">Überspringen von \"%s\" rückgängig machen</string>
     <string name="cancel_segment_skip">Segment nicht überspringen</string>
     <string name="msg_skipping_segment">Überspringe Segment \"%s\"…</string>
     <string name="content_block_notification_type">Benachrichtigungstyp</string>
@@ -586,7 +588,9 @@
     <string name="content_block_action_only_skip">Nur Überspringen</string>
     <string name="content_block_action_toast">Überspringen mit Benachrichtigung</string>
     <string name="content_block_action_dialog">Bestätigungsdialog anzeigen</string>
+    <string name="content_block_action_undo">Überspringen mit Rückgängig-Taste</string>
     <string name="content_block_filler">Füller/Witze</string>
+    <string name="content_block_hook">Teaser/Begrüßungen</string>
     <string name="keyboard_auto_show">Tastatur automatisch anzeigen</string>
     <string name="cancel_dialog">Abbrechen</string>
     <string name="msg_player_error_source2">URL funktioniert nicht oder falsche Geräte-Uhrzeit.\nNormalerweise ist es ein Fehler in der App.</string>
@@ -609,6 +613,18 @@
     <string name="hide_old_videos_on">Videos älter als %s werden ausgeblendet</string>
     <string name="hide_old_videos_off">Videos jeden Alters werden angezeigt</string>
     <string name="hide_old_videos_period">Videos älter als %s ausblenden</string>
+    <string name="hide_videos_by_duration">Videos nach Dauer ausblenden</string>
+    <string name="hide_videos_shorter_than">Kürzer als %s</string>
+    <string name="hide_videos_longer_than">Länger als %s</string>
+    <string name="hide_videos_by_duration_on">Videos werden nach Dauer ausgeblendet</string>
+    <string name="hide_videos_by_duration_off">Videos jeder Dauer werden angezeigt</string>
+    <string name="hide_videos_by_duration_desc">Live- und anstehende Videos, Shorts, Mixe und Wiedergabelisten werden immer angezeigt, ebenso Videos ohne Dauer.</string>
+    <string name="hide_videos_by_views">Videos nach Anzahl der Aufrufe ausblenden</string>
+    <string name="hide_videos_fewer_views">Weniger als %s Aufrufe</string>
+    <string name="hide_videos_more_views">Mehr als %s Aufrufe</string>
+    <string name="hide_videos_by_views_on">Videos werden nach Anzahl der Aufrufe ausgeblendet</string>
+    <string name="hide_videos_by_views_off">Videos mit beliebig vielen Aufrufen werden angezeigt</string>
+    <string name="hide_videos_by_views_desc">Liest die Aufrufe nur auf Englisch. Live- und anstehende Videos, Shorts, Mixe und Wiedergabelisten werden immer angezeigt, ebenso Videos ohne Aufrufzahl.</string>
     <string name="hide_shorts_on">Shorts werden ausgeblendet</string>
     <string name="hide_shorts_off">Shorts werden angezeigt</string>
     <string name="enable_hide_shorts_options">Optionen zum Ausblenden von Shorts aktivieren</string>
@@ -810,6 +826,7 @@
     <string name="msg_tunneling_off">Die getunnelte Video-Wiedergabe hat das Video angehalten, daher ist sie bis zum Neustart der App aus. Um sie dauerhaft auszuschalten, schalten Sie sie in den Entwickleroptionen aus.</string>
     <string name="msg_tunneling_suspended">Die getunnelte Video-Wiedergabe hat das Video erneut angehalten, daher ist sie auf diesem Gerät ab jetzt aus. Um sie erneut zu testen, schalten Sie sie in den Entwickleroptionen aus und wieder ein.</string>
     <string name="tunneled_video_playback_suspended_desc">Ausgesetzt: Sie hat das Video auf diesem Gerät mehrmals angehalten, daher laufen Videos ohne sie. Aus- und wieder einschalten, um sie erneut zu testen.</string>
+    <string name="setting_needs_other_off">Schalten Sie \"%1$s\" unter %2$s aus, um \"%3$s\" freizuschalten</string>
     <string name="master_volume">Gesamtlautstärke</string>
     <string name="volume_limit">Lautstärkebegrenzung</string>
     <string name="player_volume">Lautstärke</string>
@@ -907,6 +924,19 @@
     <string name="set_stream_reminder">Stream-Erinnerung aktivieren</string>
     <string name="playback_starts_shortly">Die Wiedergabe wird automatisch gestartet, sobald der Stream bereit ist</string>
     <string name="starting_stream">Starten des Streams…</string>
+    <string name="upcoming_starts_in_time">Beginnt in %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="one">Beginnt in %d Stunde</item>
+        <item quantity="other">Beginnt in %d Stunden</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="one">Beginnt in %d Tag</item>
+        <item quantity="other">Beginnt in %d Tagen</item>
+    </plurals>
+    <string name="upcoming_today_at">heute um %s</string>
+    <string name="upcoming_tomorrow_at">morgen um %s</string>
+    <string name="upcoming_date_at">%1$s um %2$s</string>
+    <string name="upcoming_starting_soon">Beginnt in Kürze</string>
     <string name="action_playlist_remove">Aus Wiedergabeliste entfernen</string>
     <string name="signin_view_title">Benutzercode wird geladen…</string>
     <string name="signin_view_description">Um sich anzumelden, geben Sie diesen Code auf Seite %s ein.\nHINWEIS: Funktioniert nur mit Firefox- oder Chrome-Browsern.</string>
@@ -1089,6 +1119,8 @@
     <string name="hide_watched_from_subscription_groups">Angesehene Videos in Abo-Gruppen ausblenden</string>
     <string name="hide_opened_videos">Geöffnete Videos ausblenden</string>
     <string name="hide_opened_videos_desc">Jedes Video mit Fortschritt, sei er noch so klein, in den Feeds. Nicht in Suche, Kanälen, Verlauf, Später ansehen, Wiedergabelisten oder Meine Videos.</string>
+    <string name="hide_watched_from_shorts">Gesehene Videos in Shorts ausblenden</string>
+    <string name="hide_watched_from_shorts_desc">Alle Shorts, die Sie in dieser App abgespielt haben, sei es noch so kurz. YouTube markiert anderswo gesehene Shorts nicht.</string>
     <string name="hide_unwanted_content">Inhalte ausblenden</string>
     <string name="hide_watched_from_home">Gesehene Videos in Start ausblenden</string>
     <string name="remote_control_dial">In der YouTube-Cast-Liste anzeigen (DIAL)</string>
@@ -1253,6 +1285,10 @@
     <plurals name="hours">
         <item quantity="one">%s Stunde</item>
         <item quantity="other">%s Stunden</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%s Minute</item>
+        <item quantity="other">%s Minuten</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one">%s Sekunde</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">Die Videos, Playlists, Kanäle und Links, die ein Creator über das Ende eines Videos legt. Drücken Sie nach oben, um eines auszuwählen.</string>
     <string name="player_info_cards">Infokarten im Video anzeigen</string>
     <string name="player_info_cards_desc">Videos, Playlists, Kanäle und Links, die ein Creator mitten im Video einblendet, einige Sekunden oben in der Ecke. Nach oben drücken, um eines zu wählen.</string>
+    <string name="player_most_replayed">Grafik der meistwiederholten Stellen</string>
+    <string name="player_most_replayed_desc">Eine Grafik über der Suchleiste mit den Stellen des Videos, die am häufigsten erneut angesehen werden, von YouTube. Beliebte Videos haben eine.</string>
     <string name="add_remove_from_home_rows">Hinzufügen/Entfernen aus Start</string>
     <string name="add_channel_to_home">Kanal zu Start hinzufügen</string>
     <string name="remove_channel_from_home">Kanal aus Start entfernen</string>

@@ -186,6 +186,7 @@
   <string name="wait_data_loading">Espereu mentre es carreguen les dades…</string>
   <string name="msg_next_video_retry">No es pot carregar el vídeo següent: %s. Tornant-ho a provar…</string>
   <string name="msg_next_video_failed">No es pot carregar el vídeo següent: %s. Prem Següent per tornar-ho a provar</string>
+  <string name="msg_video_data_failed">No es poden carregar les dades del vídeo: %s</string>
   <string name="msg_next_video_unknown_error">sense resposta</string>
   <string name="auto_frame_rate_pause">Velocitat de fotogrames automàtica (pausa en canviar)</string>
   <string name="auto_frame_rate_applying">S\'està aplicant la velocitat de fotogrames automàtica %1$s x %2$s \@ %3$s</string>
@@ -351,6 +352,7 @@
   <string name="content_block_self_promo">Promoció no remunerada/autopromoció</string>
   <string name="content_block_music_off_topic">Secció no musical del clip</string>
   <string name="confirm_segment_skip">Ometeu el segment \" %s \"\?</string>
+  <string name="undo_segment_skip">Desfés l\'omissió de \"%s\"</string>
   <string name="cancel_segment_skip">Cancel·la l\'omissió de segment</string>
   <string name="msg_skipping_segment">S\'està saltant el segment \" %s \"…</string>
   <string name="content_block_notification_type">Tipus de notificació</string>
@@ -561,7 +563,9 @@
   <string name="content_block_action_only_skip">Només saltar</string>
   <string name="content_block_action_toast">Omet amb notificació</string>
   <string name="content_block_action_dialog">Mostra el diàleg de confirmació</string>
+  <string name="content_block_action_undo">Omet amb botó per desfer</string>
   <string name="content_block_filler">Fora de tema (emplenament)</string>
+  <string name="content_block_hook">Ganxo/salutacions</string>
   <string name="keyboard_auto_show">Mostra el teclat automàticament</string>
   <string name="cancel_dialog">Cancel · lar</string>
   <string name="msg_player_error_source2">	La font del vídeo no funciona o l\'hora és incorrecta</string>
@@ -579,6 +583,18 @@
   <string name="hide_old_videos_on">S\'amaguen els vídeos de %s o més</string>
   <string name="hide_old_videos_off">Es mostren vídeos de qualsevol antiguitat</string>
   <string name="hide_old_videos_period">Amaga els vídeos de %s o més</string>
+  <string name="hide_videos_by_duration">Amaga els vídeos per durada</string>
+  <string name="hide_videos_shorter_than">Més curts que %s</string>
+  <string name="hide_videos_longer_than">Més llargs que %s</string>
+  <string name="hide_videos_by_duration_on">S\'amaguen els vídeos per durada</string>
+  <string name="hide_videos_by_duration_off">Es mostren vídeos de qualsevol durada</string>
+  <string name="hide_videos_by_duration_desc">Els vídeos en directe i propers, els Shorts, els mixos i les llistes de reproducció sempre es mostren, igual que els vídeos sense durada.</string>
+  <string name="hide_videos_by_views">Amaga els vídeos per nombre de visualitzacions</string>
+  <string name="hide_videos_fewer_views">Menys de %s visualitzacions</string>
+  <string name="hide_videos_more_views">Més de %s visualitzacions</string>
+  <string name="hide_videos_by_views_on">S\'amaguen els vídeos per nombre de visualitzacions</string>
+  <string name="hide_videos_by_views_off">Es mostren vídeos amb qualsevol nombre de visualitzacions</string>
+  <string name="hide_videos_by_views_desc">Només llegeix el nombre de visualitzacions en anglès. Els vídeos en directe i propers, els Shorts, els mixos i les llistes de reproducció sempre es mostren, igual que els vídeos sense nombre de visualitzacions.</string>
   <string name="hide_shorts_on">S\'amaguen els curts</string>
   <string name="hide_shorts_off">Es mostren els curts</string>
   <string name="enable_hide_shorts_options">Activa les opcions per amagar els curts</string>
@@ -770,6 +786,7 @@
   <string name="msg_tunneling_off">La reproducció de vídeo tunelitzada ha aturat el vídeo, així que està desactivada fins que l\'aplicació es reiniciï. Per mantenir-la desactivada, desactiva-la a Opcions de desenvolupament.</string>
   <string name="msg_tunneling_suspended">La reproducció de vídeo tunelitzada ha tornat a aturar el vídeo, així que d\'ara endavant està desactivada en aquest dispositiu. Per tornar-la a provar, desactiva-la i activa-la a Opcions de desenvolupament.</string>
   <string name="tunneled_video_playback_suspended_desc">Suspesa: ha aturat el vídeo més d\'una vegada en aquest dispositiu, així que els vídeos es reprodueixen sense ella. Desactiva-la i activa-la per tornar-la a provar.</string>
+  <string name="setting_needs_other_off">Desactiveu \"%1$s\" a %2$s per desbloquejar \"%3$s\"</string>
   <string name="master_volume">Volum mestre</string>
   <string name="volume_limit">	Límit de volum</string>
   <string name="play_video">Reproduir</string>
@@ -860,6 +877,19 @@
   <string name="set_stream_reminder">Estableix un recordatori de reproducció</string>
   <string name="playback_starts_shortly">La reproducció s\'iniciarà automàticament quan la reproducció estigui a punt</string>
   <string name="starting_stream">S\'està iniciant la reproducció…</string>
+  <string name="upcoming_starts_in_time">Comença d\'aquí a %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Comença d\'aquí a %d hora</item>
+    <item quantity="other">Comença d\'aquí a %d hores</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Comença d\'aquí a %d dia</item>
+    <item quantity="other">Comença d\'aquí a %d dies</item>
+  </plurals>
+  <string name="upcoming_today_at">avui a les %s</string>
+  <string name="upcoming_tomorrow_at">demà a les %s</string>
+  <string name="upcoming_date_at">%1$s a les %2$s</string>
+  <string name="upcoming_starting_soon">Començarà aviat</string>
   <string name="action_playlist_remove">Elimina de la llista de reproducció</string>
   <string name="signin_view_title">S\'està carregant el codi d\'usuari…</string>
   <string name="signin_view_description">Per iniciar la sessió, introduïu aquest codi a la pàgina %s \n NOTA. Només funciona amb els navegadors Firefox o Chrome.</string>
@@ -1124,6 +1154,8 @@
   <string name="hide_watched_from_subscription_groups">Amaga els vídeos vistos dels grups de subscripcions</string>
   <string name="hide_opened_videos">Amaga els vídeos que heu obert</string>
   <string name="hide_opened_videos_desc">Qualsevol vídeo amb progrés, per poc que sigui, als feeds. No a la cerca, els canals, Història, Mira-ho més tard, Llistes de reproducció ni Els meus vídeos.</string>
+  <string name="hide_watched_from_shorts">Amaga els vídeos vistos de Shorts</string>
+  <string name="hide_watched_from_shorts_desc">Qualsevol Short que hagis reproduït en aquesta aplicació, per poc que sigui. YouTube no marca els Shorts vistos en altres llocs.</string>
   <string name="hide_unwanted_content">Amaga contingut</string>
   <string name="hide_watched_from_home">Amaga els vídeos vistos de l\'inici</string>
   <string name="remote_control_dial">Mostra a la llista d\'emissió de YouTube (DIAL)</string>
@@ -1289,6 +1321,10 @@
         <item quantity="one">%s hora</item>
         <item quantity="other">%s hores</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s minut</item>
+      <item quantity="other">%s minuts</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s segon</item>
         <item quantity="other">%s segons</item>
@@ -1436,6 +1472,8 @@
     <string name="player_end_screen_desc">Els vídeos, llistes, canals i enllaços que un creador posa sobre el final d\'un vídeo. Premeu amunt per triar-ne un.</string>
     <string name="player_info_cards">Mostra les targetes durant el vídeo</string>
     <string name="player_info_cards_desc">Els vídeos, llistes, canals i enllaços que un creador posa a mig vídeo, mostrats uns segons a la cantonada superior. Prem amunt per triar-ne un.</string>
+    <string name="player_most_replayed">Gràfic dels moments més tornats a veure</string>
+    <string name="player_most_replayed_desc">Un gràfic sobre la barra de cerca amb les parts del vídeo que la gent torna a veure més, de YouTube. Els vídeos populars en tenen.</string>
     <string name="add_remove_from_home_rows">Afegeix/Treu d\'Inici</string>
     <string name="add_channel_to_home">Afegeix el canal a Inici</string>
     <string name="remove_channel_from_home">Elimina el canal d\'Inici</string>

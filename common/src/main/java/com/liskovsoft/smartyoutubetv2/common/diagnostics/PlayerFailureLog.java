@@ -56,6 +56,11 @@ public final class PlayerFailureLog {
      */
     static final long OUTAGE_REPEAT_WINDOW_MS = 10 * 60_000;
     /**
+     * The window of a subtitle file refused with HTTP 429 (see PlayerFailure#isSubtitleRateLimit): YouTube's limit of the network's
+     * captions lasts, and each video and each time the user turns them on again is refused again
+     */
+    static final long SUBTITLE_RATE_LIMIT_REPEAT_WINDOW_MS = 30 * 60_000;
+    /**
      * Not a failure: the formats tried for a video after its last failure (see FormatAttempts), merged into its failures when read
      */
     static final String KIND_FORMATS = "formats";
@@ -283,7 +288,7 @@ public final class PlayerFailureLog {
      * A format tried played (see #countPlayback), counted by the client its formats came from: how much each client is played, over SABR
      * or not, and with the account or not (e.g. a VR client with its own sign-in, see MediaItemFormatInfo#isSignedIn)
      *
-     * @param client e.g. ANDROID_VR_PICO, null when not known: not counted
+     * @param client e.g. ANDROID_XR, null when not known: not counted
      * @param protocol e.g. sabr (see PlayerFailure#PROTOCOL_SABR)
      * @param plays 1 the first time it's counted, 0 after (see #countPlayback)
      */
@@ -472,6 +477,10 @@ public final class PlayerFailureLog {
         String first = actions.isEmpty() ? null : actions.get(0);
         boolean isOutage = "network_wait".equals(first) || "fix_pending".equals(first)
                 || BrowseErrors.KIND_BROWSE_ERROR.equals(failure.getKind());
+
+        if (failure.isSubtitleRateLimit()) {
+            return SUBTITLE_RATE_LIMIT_REPEAT_WINDOW_MS;
+        }
 
         return isOutage ? OUTAGE_REPEAT_WINDOW_MS : REPEAT_WINDOW_MS;
     }

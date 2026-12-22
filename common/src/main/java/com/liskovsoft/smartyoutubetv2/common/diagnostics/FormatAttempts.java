@@ -20,6 +20,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -268,6 +269,31 @@ public final class FormatAttempts {
      */
     private static final ArrayDeque<CrawlCut> sCrawlCuts = new ArrayDeque<>();
     /**
+     * How long the line's proven speed is kept (see #getProvenLineKbps): the crawl cuts' own line speed is of the last 10 minutes (see
+     * CrawlCutDataSource#LINE_RECENT_MS), and a start after a pause had none (WJTBS6E6 #2: the last play 3 h before; #4: 17 min)
+     */
+    @VisibleForTesting
+    static final long PROVEN_LINE_MEMORY_MS = 6 * 60 * 60_000;
+    /**
+     * The proven responses kept, the newest (see #onLineResponse)
+     */
+    @VisibleForTesting
+    static final int PROVEN_LINE_RESPONSES = 32;
+    /**
+     * Fewer than this many responses prove nothing of the line (see #getProvenLineKbps)
+     */
+    @VisibleForTesting
+    static final int MIN_PROVEN_LINE_RESPONSES = 3;
+    /**
+     * A load this many times slower than the line has proven, or more, crawls on its server (see #isReadCrawlOnProvenLine)
+     */
+    @VisibleForTesting
+    static final int CRAWL_LINE_RATIO = 4;
+    /**
+     * Of the proven responses (see #onLineResponse): {when it was told, in the clock's time; its kbps}
+     */
+    private static final ArrayDeque<long[]> sProvenResponses = new ArrayDeque<>();
+    /**
      * A stall tells the crawling responses ended this long before it (see #addStallDetails)
      */
     private static final long CRAWL_CUTS_TOLD_MS = 2 * 60_000;
@@ -391,6 +417,17 @@ public final class FormatAttempts {
          * The video's segments of them whose place in the video is known: {when, bytes, ms of the video}
          */
         final ArrayDeque<long[]> recentVideoLoads = new ArrayDeque<>();
+        /**
+         * The most its recent video segments came at, as the bitrate of the video they held (see #getRecentVideoKbps): -1 till that's
+         * known (see #getShownKbps)
+         */
+        long shownVideoKbps = -1;
+        /**
+         * Its video track's type, when its last video decoder made doesn't take it (see DecoderTypes, #onDecoder): null for one that
+         * does, or not known. MJVAAQGF #2, #4: AVC on OMX.MS.VP9.Decoder.
+         */
+        @Nullable
+        String videoDecoderWrongType;
         /**
          * Of each track's last load that brought media (see #onLoad): when it finished and where it ends in the video
          */
@@ -888,7 +925,19 @@ public final class FormatAttempts {
      * The decoder that took the stream of the one tried last (or failed to)
      */
     public static void onDecoder(boolean isVideo, @Nullable String name) {
+        onDecoder(isVideo, name, null);
+    }
+
+    /**
+     * @param wrongType the track's type, when the decoder doesn't take it (see DecoderTypes): a video attempt says so
+     *                  (videoDecoderWrongType)
+     */
+    public static void onDecoder(boolean isVideo, @Nullable String name, @Nullable String wrongType) {
         Attempt last = getLast();
+
+        if (isVideo && last != null && name != null) {
+            last.videoDecoderWrongType = wrongType;
+        }
 
         if (name == null) {
             return;
@@ -1086,6 +1135,8 @@ public final class FormatAttempts {
                 while (now - last.recentVideoLoads.peekFirst()[0] > RECENT_LOADS_MS) {
                     last.recentVideoLoads.removeFirst();
                 }
+
+                last.shownVideoKbps = Math.max(last.shownVideoKbps, getRecentVideoKbps(last, now));
             }
         } else if (isAudio) {
             last.audioLoadedAt = sClock.now();
@@ -1351,6 +1402,118 @@ public final class FormatAttempts {
     }
 
     /**
+     * The crawl cuts of the last CRAWL_CUTS_TOLD_MS, one or more, were all of responses on a line that had proven at least as fast as
+     * the format tried plays (their provenKbps): a crawl far too slow for it then is its servers' or a moment's, not the line's, and a
+     * lower size waits on the same servers (see ErrorFixerController#runLongBufferingAction: the server is left instead). C07Y4AGE #1:
+     * the video crawled at 380 kbps and the audio at 69 kbps on two servers, both cut on a line proven at 4364 kbps for a 4341 kbps
+     * format; lowered to 720p, every start kept the cap for 41 min. False with no cut.
+     */
+    public static boolean isCrawlBeatenByLine() {
+        int neededKbps = getNeededKbps(getLast());
+
+        if (neededKbps <= 0) {
+            return false;
+        }
+
+        long now = sClock.now();
+        boolean hasCut = false;
+
+        for (CrawlCut cut : sCrawlCuts) {
+            if (now - cut.atMs > CRAWL_CUTS_TOLD_MS) {
+                continue;
+            }
+
+            if (cut.provenKbps < neededKbps) {
+                return false;
+            }
+
+            hasCut = true;
+        }
+
+        return hasCut;
+    }
+
+    /**
+     * A response of the player's that proved the line's speed ended (see CrawlCutDataSource#close): kept PROVEN_LINE_MEMORY_MS
+     *
+     * @param ms from its headers to its last byte
+     */
+    public static void onLineResponse(long bytes, long ms) {
+        if (bytes <= 0 || ms <= 0) {
+            return;
+        }
+
+        synchronized (sProvenResponses) {
+            sProvenResponses.addLast(new long[] {sClock.now(), bytes * 8 / ms});
+
+            while (sProvenResponses.size() > PROVEN_LINE_RESPONSES) {
+                sProvenResponses.removeFirst();
+            }
+        }
+    }
+
+    /**
+     * The line's speed as the player's responses of the last PROVEN_LINE_MEMORY_MS proved it: the median of the ones kept, -1 with
+     * fewer than MIN_PROVEN_LINE_RESPONSES. A median: one burst from a cache, or one crawl, doesn't make it.
+     */
+    public static long getProvenLineKbps() {
+        long now = sClock.now();
+        List<Long> speeds = new ArrayList<>();
+
+        synchronized (sProvenResponses) {
+            while (!sProvenResponses.isEmpty() && now - sProvenResponses.peekFirst()[0] > PROVEN_LINE_MEMORY_MS) {
+                sProvenResponses.removeFirst();
+            }
+
+            for (long[] response : sProvenResponses) {
+                speeds.add(response[1]);
+            }
+        }
+
+        if (speeds.size() < MIN_PROVEN_LINE_RESPONSES) {
+            return -1;
+        }
+
+        Collections.sort(speeds);
+
+        return speeds.get(speeds.size() / 2);
+    }
+
+    /**
+     * A load reading at readKbps reads slower than the format tried plays, and CRAWL_LINE_RATIO times slower than the line has proven
+     * (see #getProvenLineKbps) or more: its server crawls, the line doesn't (see ErrorFixerController#isStuckLoadCrawling). WJTBS6E6 #2:
+     * a 4K30 start's first video chunk read at 5.6 Mbps for 10 s, where the next server then loaded at 35.9 Mbps; #4: 3.75 Mbps, the
+     * next format measured 46 Mbps. Not DC36KVQY #1: 9.2 Mbps against a 6.2 Mbps format keeps up. False when unknown.
+     */
+    public static boolean isReadCrawlOnProvenLine(long readKbps) {
+        int neededKbps = getNeededKbps(getLast());
+        long lineKbps = getProvenLineKbps();
+
+        return readKbps >= 0 && neededKbps > 0 && readKbps < neededKbps && lineKbps > 0 && readKbps * CRAWL_LINE_RATIO <= lineKbps;
+    }
+
+    /**
+     * The format tried's segments came CRAWL_LINE_RATIO times slower than the line has proven or more, as far as the last 30 s tell,
+     * where the line proved at least as fast as the format plays (see #getProvenLineKbps): a crawl far too slow for the format then is
+     * its server's, not the line's, as #isCrawlBeatenByLine tells with crawl cuts. WJTBS6E6 #4: a start's crawl at 3.75 Mbps of a
+     * 26.9 Mbps 4K60 was taken for the line's and lowered to 720p60, which then loaded at 46.4 Mbps; no cut could tell, the line's
+     * recent speed being of the last 10 minutes and the last play 17 min before. False when unknown.
+     */
+    public static boolean isCrawlBeatenByProvenLine() {
+        Attempt last = getLast();
+        int neededKbps = getNeededKbps(last);
+        long lineKbps = getProvenLineKbps();
+
+        if (neededKbps <= 0 || lineKbps < neededKbps) {
+            return false;
+        }
+
+        long throughputKbps = getRecentThroughputKbps(last, sClock.now());
+
+        return throughputKbps >= 0 && throughputKbps * CRAWL_LINE_RATIO <= lineKbps;
+    }
+
+    /**
      * The player buffers to play now (see #onBuffering): a start, a seek or a stall, with nothing to play till its loads come. A
      * request that hangs then is waited for by the user (see HedgedDataSource). Read on any thread.
      */
@@ -1484,6 +1647,30 @@ public final class FormatAttempts {
         float speed = PlaybackSpeed.get();
 
         return throughputKbps > 0 ? Math.round(throughputKbps / (speed > 0 ? speed : 1)) : -1;
+    }
+
+    /**
+     * The most the video segments of the format came at in this video's plays of it, as the bitrate of the video they held (see
+     * #getRecentVideoKbps): what it takes, where its declared bitrate may say much less. PEXQ65WF #12: a live stream's 1080p60 declared
+     * at 2056 kbps ran 11.2 Mbps, and was raised to on a line that kept up with 7.5 Mbps (see ErrorFixerController#checkRaise). -1 when
+     * it wasn't played, or not long enough to tell. On the main thread (the player's loads are counted on it, see #onLoad).
+     */
+    public static int getShownKbps(@Nullable FormatItem format) {
+        String described = PlayerFailure.describeVideo(format);
+
+        if (described == null) {
+            return -1;
+        }
+
+        long result = -1;
+
+        for (Attempt attempt : sAttempts) {
+            if (described.equals(attempt.trackVideo) && attempt.shownVideoKbps > result) {
+                result = attempt.shownVideoKbps;
+            }
+        }
+
+        return (int) result;
     }
 
     /**
@@ -2107,6 +2294,11 @@ public final class FormatAttempts {
     static void resetForTesting() {
         sContext = null; // nothing counted
         reset();
+
+        synchronized (sProvenResponses) {
+            sProvenResponses.clear();
+        }
+
         sLeftHosts.clear();
         onDecodersReleased();
         sPreparedMs = -1;
@@ -2387,6 +2579,10 @@ public final class FormatAttempts {
         result.put("video", nullable(attempt.video));
         result.put("videoStatus", attempt.video != null ? attempt.videoStatus : JSONObject.NULL);
         result.put("videoDecoder", nullable(attempt.videoDecoder));
+
+        if (attempt.videoDecoderWrongType != null) {
+            result.put("videoDecoderWrongType", attempt.videoDecoderWrongType);
+        }
         result.put("audio", nullable(attempt.audio));
         result.put("audioStatus", attempt.audio != null ? attempt.audioStatus : JSONObject.NULL);
         result.put("audioDecoder", nullable(attempt.audioDecoder));

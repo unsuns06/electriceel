@@ -18,6 +18,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.BlockedChannelManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.ChannelGroupFilter;
 import com.liskovsoft.smartyoutubetv2.common.misc.ChildModeManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.DuplicateFilter;
+import com.liskovsoft.smartyoutubetv2.common.misc.DurationFilter;
 import com.liskovsoft.smartyoutubetv2.common.misc.HiddenVideoResolver;
 import com.liskovsoft.smartyoutubetv2.common.misc.KeywordFilter;
 import com.liskovsoft.smartyoutubetv2.common.misc.CollaborationManager;
@@ -25,6 +26,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.NotInterestedManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.OldVideoFilter;
 import com.liskovsoft.smartyoutubetv2.common.misc.ShortsDateManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoCategoryManager;
+import com.liskovsoft.smartyoutubetv2.common.misc.ViewsFilter;
 import com.liskovsoft.smartyoutubetv2.common.misc.MembersVideos;
 import com.liskovsoft.smartyoutubetv2.common.misc.StreamedManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.WatchLaterManager;
@@ -910,11 +912,12 @@ public class VideoGroup {
      */
     private boolean isFiltered(Video video) {
         return isServiceHidden(video) || isChannelBlocked(video) || isNotInterested(video) || isHiddenWithMenu(video) || isAiListed(video)
-                || isHiddenCategory(video) || isOld(video) || isHiddenCollaboration(video)
+                || isHiddenCategory(video) || isOld(video) || isHiddenDuration(video) || isHiddenViews(video) || isHiddenCollaboration(video)
                 || isHiddenWatchLater(video) || isHiddenShow(video) || isHiddenMembers(video) || isHiddenStreamed(video) || isHiddenTopChannel(video)
                 || isHiddenExploreTopic(video)
                 || hasHiddenKeyword(video) || isWatchedSuggestion(video) || isUnsubscribedChannel(video) || isHiddenChannelGroupChannel(video)
-                || isWatchedInChannelGroup(video) || isWatchedInAppHidden(video) || isHiddenOpened(video) || isOtherKind(video);
+                || isWatchedInChannelGroup(video) || isWatchedInAppHidden(video) || isWatchedShort(video) || isHiddenOpened(video)
+                || isOtherKind(video);
     }
 
     /**
@@ -1286,6 +1289,27 @@ public class VideoGroup {
             return false;
         }
 
+        return hasProgress(video);
+    }
+
+    /**
+     * Has progress on it, however little, in the Shorts section while Hide watched videos from Shorts is on (and the watched quick
+     * toggle isn't off, see MediaServiceData.isContentHidden). Not past 80% as in Home and Subscriptions: YouTube's tiles of shorts
+     * have no progress, and a looped short is saved wherever its loop was when it was left (see VideoStateController.savePosition).
+     */
+    private boolean isWatchedShort(Video video) {
+        if (video.isChapter || video.videoId == null || video.isLive || getType() != MediaGroup.TYPE_SHORTS
+                || !MediaServiceData.instance().isContentHidden(MediaServiceData.CONTENT_WATCHED_SHORTS)) {
+            return false;
+        }
+
+        return hasProgress(video);
+    }
+
+    /**
+     * Progress, however little, as YouTube's card has it or as the app played it (see VideoStateService)
+     */
+    private static boolean hasProgress(Video video) {
         State state = getStateInApp(video);
 
         return video.percentWatched > 0 || (state != null && state.positionMs > 0);
@@ -1353,6 +1377,43 @@ public class VideoGroup {
         }
 
         return OldVideoFilter.isHidden(GlobalPreferences.context(), getFilterSectionId(), video.getSecondTitle());
+    }
+
+    /**
+     * Shorter or longer than the durations of the Hide content setting, only in the sections picked there, as isOld. Only a regular
+     * video (see isRangeFiltered). Shown when its channel is excluded from the hiding: it's not marked, its duration is on the card.
+     */
+    private boolean isHiddenDuration(Video video) {
+        if (!isRangeFiltered(video)) {
+            return false;
+        }
+
+        return DurationFilter.isHidden(GlobalPreferences.context(), getFilterSectionId(), video.getDurationMs())
+                && !isExcludedChannel(FilterExclusionData.FILTER_DURATION, video);
+    }
+
+    /**
+     * Fewer or more views than the counts of the Hide content setting, only in the sections picked there, as isOld. Only a regular
+     * video (see isRangeFiltered). Shown when its channel is excluded from the hiding: it's not marked, its views are on the card.
+     */
+    private boolean isHiddenViews(Video video) {
+        if (!isRangeFiltered(video)) {
+            return false;
+        }
+
+        return ViewsFilter.isHidden(GlobalPreferences.context(), getFilterSectionId(), video.getSecondTitle())
+                && !isExcludedChannel(FilterExclusionData.FILTER_VIEWS, video);
+    }
+
+    /**
+     * A regular video of a browse section, for the duration and views filters. Not one live (its count is of viewers) or to come,
+     * a short (the shelves of shorts have neither), a mix, or a card of something else (see isHideableCard). Search, channel pages
+     * and the player's suggestions aren't filtered, as by isOld.
+     */
+    private boolean isRangeFiltered(Video video) {
+        // No context before the app is initialized (GlobalPreferences)
+        return isHideableCard(video) && !video.isLive && !video.isUpcoming && !video.isShorts && !video.isMix()
+                && getSection() != null && GlobalPreferences.context() != null;
     }
 
     /**

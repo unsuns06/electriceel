@@ -62,8 +62,10 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerUI;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.ChatReceiver;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarHeatmap;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.AutoFrameRateController;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.PlayerUIController;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.PlaybackView;
@@ -116,6 +118,7 @@ import com.liskovsoft.smartyoutubetv2.tv.util.RowContinuation;
 import com.liskovsoft.googlecommon.common.helpers.YouTubeHelper;
 
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -132,6 +135,13 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
      */
     @Nullable
     private String mHeldTitle;
+    /**
+     * Before the video's second line while it's yet to start (see #setWaitingText), null for none. Of that video only.
+     */
+    @Nullable
+    private CharSequence mWaitingText;
+    @Nullable
+    private String mWaitingVideoId;
     private static final String TAG = PlaybackFragment.class.getSimpleName();
     private static final String SELECTED_VIDEO_ID = "SelectedVideoId";
     private static final int UPDATE_DELAY_MS = 100;
@@ -178,6 +188,10 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     private boolean mIsEngineBlocked;
     private MediaSessionCompat mMediaSession;
     private MediaSessionConnector mMediaSessionConnector;
+    /**
+     * What the media session was last given of its video (see #getSessionText), null for none
+     */
+    private String[] mSessionText;
     /**
      * A command of the media session this soon after a media key it was given came from that key (see #getMediaSessionSender)
      */
@@ -310,6 +324,18 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
         if (Util.SDK_INT > 23) {
             maybeReleasePlayer(Plays.REMADE_SCREEN_STOPPED);
+        }
+
+        // Kept, it plays on out of sight (e.g. background playback, see PlaybackActivity#onUserLeaveHint): with Only audio, audio only
+        // (see PlayerUIController#onBackgroundPlayback). Not in PIP: its video is seen. Not when kept for a dialog over the player (see
+        // PlaybackActivity#onPause): the player comes back with the dialog closed.
+        if (isEngineBlocked() && isEngineInitialized() && !isInPIPMode() && mPlaybackPresenter.getPlayer() == this
+                && !AppDialogPresenter.instance(getContext()).isDialogShown()) {
+            PlayerUIController uiController = mPlaybackPresenter.getController(PlayerUIController.class);
+
+            if (uiController != null) {
+                uiController.onBackgroundPlayback();
+            }
         }
     }
 
@@ -732,7 +758,9 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
      * (see #resetPlayerState)
      */
     protected void onRenderedFirstFrame() {
-        if (mBackgroundManager != null) {
+        // Not with Audio only turned on meanwhile (a frame on its way as the video went off): it stays covered (see
+        // SurfacePlaybackFragment#setSurfaceVisible)
+        if (mBackgroundManager != null && !getPlayerData().isVideoOff()) {
             mBackgroundManager.uncoverSurface();
         }
     }
@@ -776,6 +804,8 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
                 // E.g. a play of an ended video goes to its start (C.TIME_UNSET: the default position)
                 PlayerCommands.onSeek(PlayerCommands.SOURCE_APP, positionMs != C.TIME_UNSET ? positionMs : 0);
+                // The controls' seek is the user's: a start's wait begins again from it (see ErrorFixerController#onSeekEnd)
+                PlayerCommands.onUserSeek();
                 // And for a start: the user's skips while it loads (e.g. 4 of 10 s to 0:40) told nothing, its only seek row said 0:00
                 // (0HCC641V qydG9Ntm-zM, kaPymkALErM)
                 VideoStarts.onSeek(positionMs != C.TIME_UNSET ? positionMs : 0);
@@ -985,9 +1015,11 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         // NOTE: Don't set to null. This won't disable a notifications but makes them empty.
         mMediaSessionConnector.setMediaMetadataProvider(player -> {
             if (getVideo() == null) {
+                mSessionText = null;
                 return null;
             }
 
+            mSessionText = getSessionText(getVideo());
             MediaMetadataCompat.Builder metadataBuilder = new MediaMetadataCompat.Builder();
 
             metadataBuilder.putString(MediaMetadataCompat.METADATA_KEY_MEDIA_ID, getVideo().videoId);
@@ -1049,6 +1081,7 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
                 // E.g. a play of an ended video goes to its start (C.TIME_UNSET: the default position)
                 PlayerCommands.onSeek(PlayerCommands.SOURCE_MEDIA_SESSION, positionMs != C.TIME_UNSET ? positionMs : 0);
+                PlayerCommands.onUserSeek();
                 VideoStarts.onSeek(positionMs != C.TIME_UNSET ? positionMs : 0);
 
                 return super.dispatchSeekTo(player, windowIndex, positionMs);
@@ -1366,8 +1399,46 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
         if (mPlayerGlue != null && video != null) {
             // Preserve player formatting. A title held (see #holdTitle) stays.
             mPlayerGlue.setTitle(mHeldTitle != null ? mHeldTitle : getVideoTitle(video));
-            mPlayerGlue.setSubtitle(video.getSecondTitleFull() != null ? createSubtitle(video) : "...");
+            mPlayerGlue.setSubtitle(createFullSubtitle(video));
             mPlayerGlue.setVideo(video);
+        }
+
+        // The session takes its title only when the media's timeline changes: else it keeps the one from before the video's
+        // metadata came (SmartTube #6675). Only when it changed: this comes on each key press too (see VideoStateController#onKeyDown).
+        if (mMediaSessionConnector != null && video != null && !Arrays.equals(getSessionText(video), mSessionText)) {
+            mMediaSessionConnector.invalidateMediaSessionMetadata();
+        }
+    }
+
+    /**
+     * Of the media session's metadata (see #createMediaSession), the video's text and picture
+     */
+    private static String[] getSessionText(Video video) {
+        return new String[] {video.videoId, video.getTitleFull(), video.getAuthor(), Helpers.toString(video.getSecondTitleFull()),
+                video.getCardImageUrl()};
+    }
+
+    /**
+     * The second line, after the waiting text of a video yet to start (see #setWaitingText)
+     */
+    private CharSequence createFullSubtitle(Video video) {
+        CharSequence subtitle = video.getSecondTitleFull() != null ? createSubtitle(video) : null;
+
+        if (mWaitingText == null || !Helpers.equals(mWaitingVideoId, video.videoId)) {
+            return subtitle != null ? subtitle : "...";
+        }
+
+        return subtitle != null ? TextUtils.concat(mWaitingText, " ", Video.TERTIARY_TEXT_DELIM, " ", subtitle) : mWaitingText;
+    }
+
+    @Override
+    public void setWaitingText(@Nullable CharSequence text) {
+        Video video = getVideo();
+        mWaitingText = text;
+        mWaitingVideoId = video != null ? video.videoId : null;
+
+        if (mPlayerGlue != null && video != null) {
+            mPlayerGlue.setSubtitle(createFullSubtitle(video));
         }
     }
 
@@ -1482,6 +1553,13 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     public void setSeekBarSegments(List<SeekBarSegment> segments) {
         if (mPlayerGlue != null) {
             mPlayerGlue.setSeekBarSegments(segments);
+        }
+    }
+
+    @Override
+    public void setSeekBarHeatmap(@Nullable SeekBarHeatmap heatmap) {
+        if (mPlayerGlue != null) {
+            mPlayerGlue.setSeekBarHeatmap(heatmap);
         }
     }
 

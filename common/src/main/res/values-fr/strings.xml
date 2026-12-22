@@ -188,6 +188,7 @@
   <string name="wait_data_loading">Veuillez patienter pendant le chargement des données…</string>
   <string name="msg_next_video_retry">Impossible de charger la vidéo suivante : %s. Nouvelle tentative…</string>
   <string name="msg_next_video_failed">Impossible de charger la vidéo suivante : %s. Appuyez sur Suivant pour réessayer</string>
+  <string name="msg_video_data_failed">Impossible de charger les données de la vidéo : %s</string>
   <string name="msg_next_video_unknown_error">pas de réponse</string>
   <string name="auto_frame_rate_pause">Pause automatique lors d\'un changement de fréquence d\'images</string>
   <string name="auto_frame_rate_applying">Application de la fréquence d\'images automatique %1$sx%2$s\@%3$s</string>
@@ -353,6 +354,7 @@
   <string name="content_block_self_promo">Non rémunéré/autopromotion</string>
   <string name="content_block_music_off_topic">Segment non musical du clip</string>
   <string name="confirm_segment_skip">Sauter le segment \"%s\" \?</string>
+  <string name="undo_segment_skip">Annuler le saut de \"%s\"</string>
   <string name="cancel_segment_skip">Annuler le saut du segment</string>
   <string name="msg_skipping_segment">Saut du segment \"%s\"…</string>
   <string name="content_block_notification_type">Type de notification</string>
@@ -567,7 +569,9 @@
   <string name="content_block_action_only_skip">Sauter le segment</string>
   <string name="content_block_action_toast">Sauter le segment avec notification</string>
   <string name="content_block_action_dialog">Demander confirmation avant de sauter le segment</string>
+  <string name="content_block_action_undo">Sauter avec un bouton d\'annulation</string>
   <string name="content_block_filler">Hors sujet (remplissage)</string>
+  <string name="content_block_hook">Accroche/salutations</string>
   <string name="keyboard_auto_show">Afficher le clavier automatiquement</string>
   <string name="cancel_dialog">Annuler</string>
   <string name="msg_player_error_source2">La source (URL) ne fonctionne pas ou la date et l\'heure de votre appareil sont incorrectes. Il s\'agit généralement d\'un problème lié à l\'application.</string>
@@ -588,6 +592,18 @@
   <string name="hide_old_videos_on">Vidéos de plus de %s masquées</string>
   <string name="hide_old_videos_off">Vidéos de tout âge affichées</string>
   <string name="hide_old_videos_period">Masquer les vidéos de plus de %s</string>
+  <string name="hide_videos_by_duration">Masquer les vidéos selon leur durée</string>
+  <string name="hide_videos_shorter_than">Plus courtes que %s</string>
+  <string name="hide_videos_longer_than">Plus longues que %s</string>
+  <string name="hide_videos_by_duration_on">Vidéos masquées selon leur durée</string>
+  <string name="hide_videos_by_duration_off">Vidéos de toute durée affichées</string>
+  <string name="hide_videos_by_duration_desc">Les vidéos en direct et à venir, les Shorts, les mix et les playlists sont toujours affichés, tout comme les vidéos sans durée.</string>
+  <string name="hide_videos_by_views">Masquer les vidéos selon leur nombre de vues</string>
+  <string name="hide_videos_fewer_views">Moins de %s vues</string>
+  <string name="hide_videos_more_views">Plus de %s vues</string>
+  <string name="hide_videos_by_views_on">Vidéos masquées selon leur nombre de vues</string>
+  <string name="hide_videos_by_views_off">Vidéos affichées quel que soit leur nombre de vues</string>
+  <string name="hide_videos_by_views_desc">Ne lit le nombre de vues qu\'en anglais. Les vidéos en direct et à venir, les Shorts, les mix et les playlists sont toujours affichés, tout comme les vidéos sans nombre de vues.</string>
   <string name="hide_shorts_on">Shorts masqués</string>
   <string name="hide_shorts_off">Shorts affichés</string>
   <string name="enable_hide_shorts_options">Activer les options de masquage des shorts</string>
@@ -781,6 +797,7 @@
   <string name="msg_tunneling_off">La lecture vidéo en tunnel a arrêté la vidéo : elle est désactivée jusqu\'au redémarrage de l\'application. Pour la garder désactivée, désactivez-la dans les Options développeur.</string>
   <string name="msg_tunneling_suspended">La lecture vidéo en tunnel a de nouveau arrêté la vidéo : elle est désormais désactivée sur cet appareil. Pour la réessayer, désactivez-la puis réactivez-la dans les Options développeur.</string>
   <string name="tunneled_video_playback_suspended_desc">Suspendue : elle a arrêté la vidéo plusieurs fois sur cet appareil, les vidéos sont donc lues sans elle. Désactivez-la puis réactivez-la pour la réessayer.</string>
+  <string name="setting_needs_other_off">Désactivez \"%1$s\" dans %2$s pour débloquer \"%3$s\"</string>
   <string name="master_volume">Volume principal</string>
   <string name="volume_limit">Limitation du volume</string>
   <string name="player_volume">Volume</string>
@@ -873,6 +890,19 @@
   <string name="set_stream_reminder">Désactiver le rappel pour cette diffusion</string>
   <string name="playback_starts_shortly">La lecture démarrera automatiquement lorsque la diffusion commencera</string>
   <string name="starting_stream">Démarrage de la diffusion…</string>
+  <string name="upcoming_starts_in_time">Commence dans %s</string>
+  <plurals name="upcoming_starts_in_hours">
+    <item quantity="one">Commence dans %d heure</item>
+    <item quantity="other">Commence dans %d heures</item>
+  </plurals>
+  <plurals name="upcoming_starts_in_days">
+    <item quantity="one">Commence dans %d jour</item>
+    <item quantity="other">Commence dans %d jours</item>
+  </plurals>
+  <string name="upcoming_today_at">aujourd\'hui à %s</string>
+  <string name="upcoming_tomorrow_at">demain à %s</string>
+  <string name="upcoming_date_at">%1$s à %2$s</string>
+  <string name="upcoming_starting_soon">Commence bientôt</string>
   <string name="action_playlist_remove">Supprimer de la playlist</string>
   <string name="signin_view_title">Le code est en cours de chargement…</string>
   <string name="signin_view_description">Pour vous connecter, entrez ce code sur la page %s. Fonctionne uniquement sur les navigateurs Firefox ou Chrome.</string>
@@ -1062,6 +1092,8 @@
   <string name="hide_watched_from_subscription_groups">Masquer les vidéos regardées des groupes d\'abonnements</string>
   <string name="hide_opened_videos">Masquer les vidéos que vous avez ouvertes</string>
   <string name="hide_opened_videos_desc">Toute vidéo avec une progression, même minime, dans les flux. Pas dans la recherche, les chaînes, Historique, À regarder plus tard, Playlists ou Mes vidéos.</string>
+  <string name="hide_watched_from_shorts">Masquer les vidéos regardées des Shorts</string>
+  <string name="hide_watched_from_shorts_desc">Tout Short lu dans cette application, même brièvement. YouTube ne marque pas les Shorts regardés ailleurs.</string>
   <string name="remember_position_of_live_videos">Mémoriser la position de la diffusion en direct</string>
   <string name="pin_channel">Ajouter une chaîne à la barre latérale</string>
   <string name="pin_playlist">Ajouter une playlist à la barre latérale</string>
@@ -1290,6 +1322,10 @@
         <item quantity="one">%s heure</item>
         <item quantity="other">%s heures</item>
     </plurals>
+  <plurals name="minutes">
+      <item quantity="one">%s minute</item>
+      <item quantity="other">%s minutes</item>
+  </plurals>
   <plurals name="seconds">
         <item quantity="one">%s seconde</item>
         <item quantity="other">%s secondes</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">Les vidéos, playlists, chaînes et liens qu\'un créateur place sur la fin d\'une vidéo. Appuyez sur haut pour en choisir un.</string>
     <string name="player_info_cards">Afficher les fiches en cours de vidéo</string>
     <string name="player_info_cards_desc">Les vidéos, playlists, chaînes et liens qu\'un créateur place en cours de vidéo, affichés quelques secondes dans le coin supérieur. Appuyez sur haut pour en choisir un.</string>
+    <string name="player_most_replayed">Graphique des passages les plus revus</string>
+    <string name="player_most_replayed_desc">Un graphique au-dessus de la barre de progression des passages de la vidéo les plus revus, fourni par YouTube. Les vidéos populaires en ont un.</string>
     <string name="add_remove_from_home_rows">Ajouter/Retirer de l\'Accueil</string>
     <string name="add_channel_to_home">Ajouter la chaîne à l\'Accueil</string>
     <string name="remove_channel_from_home">Retirer la chaîne de l\'Accueil</string>

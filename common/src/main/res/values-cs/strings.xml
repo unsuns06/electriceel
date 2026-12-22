@@ -196,6 +196,7 @@
     <string name="wait_data_loading">Prosím počkejte, než se načtou data…</string>
     <string name="msg_next_video_retry">Další video nelze načíst: %s. Zkouším znovu…</string>
     <string name="msg_next_video_failed">Další video nelze načíst: %s. Stiskněte Další a zkuste to znovu</string>
+    <string name="msg_video_data_failed">Data videa nelze načíst: %s</string>
     <string name="msg_next_video_unknown_error">žádná odpověď</string>
     <string name="auto_frame_rate_pause">Automatická snímková frekvence (pozastav při přepnutí)</string>
     <string name="auto_frame_rate_applying">Aplikování automatické snímkové frekvence %1$sx%2$s\@%3$s</string>
@@ -365,6 +366,7 @@
     <string name="content_block_self_promo">Neplacená/vlastní propagace</string>
     <string name="content_block_music_off_topic">Hudba - nehudební sekce klipu</string>
     <string name="confirm_segment_skip">Přeskočit segment \"%s\"\?</string>
+    <string name="undo_segment_skip">Vrátit přeskočení \"%s\"</string>
     <string name="cancel_segment_skip">Zrušit přeskočení segmentu</string>
     <string name="msg_skipping_segment">Přeskakuji segment \"%s\"…</string>
     <string name="content_block_notification_type">Typ oznámení</string>
@@ -593,7 +595,9 @@
     <string name="content_block_action_only_skip">Přeskakovat</string>
     <string name="content_block_action_toast">Přeskakovat s upozorněním</string>
     <string name="content_block_action_dialog">Ukaž dialog k potvrzení</string>
+    <string name="content_block_action_undo">Přeskakovat s tlačítkem Zpět</string>
     <string name="content_block_filler">Mimo téma (výplň)</string>
+    <string name="content_block_hook">Háček/pozdravy</string>
     <string name="keyboard_auto_show">Zobraz klávesnici automaticky</string>
     <string name="cancel_dialog">Zrušit</string>
     <string name="msg_player_error_source2">URL nefunguje nebo je na zařízení nesprávný čas.\nNejspíše je to bug aplikace.</string>
@@ -616,6 +620,18 @@
     <string name="hide_old_videos_on">Skrývají se videa stará %s a více</string>
     <string name="hide_old_videos_off">Zobrazena videa jakéhokoli stáří</string>
     <string name="hide_old_videos_period">Skrýt videa stará %s a více</string>
+    <string name="hide_videos_by_duration">Skrýt videa podle délky</string>
+    <string name="hide_videos_shorter_than">Kratší než %s</string>
+    <string name="hide_videos_longer_than">Delší než %s</string>
+    <string name="hide_videos_by_duration_on">Skrývají se videa podle délky</string>
+    <string name="hide_videos_by_duration_off">Zobrazena videa jakékoli délky</string>
+    <string name="hide_videos_by_duration_desc">Živá a nadcházející videa, Shorts, mixy a playlisty se zobrazují vždy, stejně jako videa bez délky.</string>
+    <string name="hide_videos_by_views">Skrýt videa podle počtu zhlédnutí</string>
+    <string name="hide_videos_fewer_views">Méně než %s zhlédnutí</string>
+    <string name="hide_videos_more_views">Více než %s zhlédnutí</string>
+    <string name="hide_videos_by_views_on">Skrývají se videa podle počtu zhlédnutí</string>
+    <string name="hide_videos_by_views_off">Zobrazena videa s jakýmkoli počtem zhlédnutí</string>
+    <string name="hide_videos_by_views_desc">Počty zhlédnutí čte jen v angličtině. Živá a nadcházející videa, Shorts, mixy a playlisty se zobrazují vždy, stejně jako videa bez počtu zhlédnutí.</string>
     <string name="hide_shorts_on">Shorts skryty</string>
     <string name="hide_shorts_off">Shorts zobrazeny</string>
     <string name="enable_hide_shorts_options">Povolit možnosti skrytí Shorts</string>
@@ -819,6 +835,7 @@
     <string name="msg_tunneling_off">Tunelované přehrávání videa zastavilo video, proto je do restartu aplikace vypnuté. Chcete-li ho mít vypnuté natrvalo, vypněte ho ve Vývojářských možnostech.</string>
     <string name="msg_tunneling_suspended">Tunelované přehrávání videa znovu zastavilo video, proto je na tomto zařízení od teď vypnuté. Chcete-li ho zkusit znovu, vypněte a zapněte ho ve Vývojářských možnostech.</string>
     <string name="tunneled_video_playback_suspended_desc">Pozastaveno: na tomto zařízení zastavilo video víckrát, proto videa hrají bez něj. Vypněte a zapněte ho, chcete-li ho zkusit znovu.</string>
+    <string name="setting_needs_other_off">Vypněte \"%1$s\" v %2$s, abyste odemkli \"%3$s\"</string>
     <string name="master_volume">Hlavní hlasitost</string>
     <string name="volume_limit">Omezení hlasitosti</string>
     <string name="player_volume">Hlasitost</string>
@@ -922,6 +939,23 @@
     <string name="set_stream_reminder">Nastavit připomenutí živého vysílání</string>
     <string name="playback_starts_shortly">Přehrávání se spustí automaticky, jakmile bude živé vysílání připraveno</string>
     <string name="starting_stream">Živé vysílání začíná…</string>
+    <string name="upcoming_starts_in_time">Začne za %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="one">Začne za %d hodinu</item>
+        <item quantity="few">Začne za %d hodiny</item>
+        <item quantity="many">Začne za %d hodiny</item>
+        <item quantity="other">Začne za %d hodin</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="one">Začne za %d den</item>
+        <item quantity="few">Začne za %d dny</item>
+        <item quantity="many">Začne za %d dne</item>
+        <item quantity="other">Začne za %d dní</item>
+    </plurals>
+    <string name="upcoming_today_at">dnes v %s</string>
+    <string name="upcoming_tomorrow_at">zítra v %s</string>
+    <string name="upcoming_date_at">%1$s v %2$s</string>
+    <string name="upcoming_starting_soon">Brzy začne</string>
     <string name="action_playlist_remove">Odstranit z playlistu</string>
     <string name="signin_view_title">Uživatelský kód se načítá…</string>
     <string name="signin_view_description">Pro přihlášení zadejte tento kód na stránce %s\nPOZNÁMKA. Funguje pouze s Chrome nebo Firefox prohlížečem.</string>
@@ -1139,6 +1173,8 @@
     <string name="hide_watched_from_subscription_groups">Skrýt zhlédnutá videa ze skupin odběrů</string>
     <string name="hide_opened_videos">Skrýt videa, která jste otevřeli</string>
     <string name="hide_opened_videos_desc">Jakékoli video s postupem, i sebemenším, ve feedech. Ne ve vyhledávání, na kanálech, v Historii, Přehrát později, Playlistech ani Mých videích.</string>
+    <string name="hide_watched_from_shorts">Skrýt zhlédnutá videa ze sekce Shorts</string>
+    <string name="hide_watched_from_shorts_desc">Jakékoli video Shorts přehrané v této aplikaci, i sebeméně. YouTube neoznačuje Shorts zhlédnutá jinde.</string>
     <string name="hide_unwanted_content">Skrýt obsah</string>
     <string name="hide_watched_from_home">Skrýt zhlédnutá videa ze sekce Domů</string>
     <string name="remote_control_dial">Zobrazit v seznamu zařízení pro přenos YouTube (DIAL)</string>
@@ -1307,6 +1343,12 @@
         <item quantity="few">%s hodiny</item>
         <item quantity="many">%s hodiny</item>
         <item quantity="other">%s hodin</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%s minuta</item>
+        <item quantity="few">%s minuty</item>
+        <item quantity="many">%s minuty</item>
+        <item quantity="other">%s minut</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one">%s sekunda</item>
@@ -1479,6 +1521,8 @@
     <string name="player_end_screen_desc">Videa, playlisty, kanály a odkazy, které autor umístí přes konec videa. Stisknutím nahoru jeden vyberete.</string>
     <string name="player_info_cards">Zobrazovat karty uprostřed videa</string>
     <string name="player_info_cards_desc">Videa, playlisty, kanály a odkazy, které autor vloží do videa, na pár sekund v horním rohu. Stiskněte nahoru a jeden vyberte.</string>
+    <string name="player_most_replayed">Graf nejčastěji přehrávaných částí</string>
+    <string name="player_most_replayed_desc">Graf nad posuvníkem s částmi videa, které si lidé nejčastěji pouštějí znovu, z YouTube. Mají ho oblíbená videa.</string>
     <string name="add_remove_from_home_rows">Přidat/Odebrat ze sekce Domů</string>
     <string name="add_channel_to_home">Přidat kanál na Domů</string>
     <string name="remove_channel_from_home">Odebrat kanál z Domů</string>

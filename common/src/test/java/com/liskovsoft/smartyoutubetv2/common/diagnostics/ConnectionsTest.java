@@ -731,7 +731,7 @@ public class ConnectionsTest {
 
     /**
      * CVA62TES, Z16EV9TS: Cronet's "chunk, timed out" rows didn't say on which server. An opening says its server's number, as a
-     * connect's row does.
+     * connect's row does, and one that failed its host too (C07Y4AGE: 12 s hangs on "server 1", the host not told).
      */
     @Test
     public void anOpeningSaysItsServer() throws IOException {
@@ -751,7 +751,7 @@ public class ConnectionsTest {
                 // Timed out
             }
 
-            assertEquals("server 2, timed out", Connections.take(500, 10_000).get(0).detail);
+            assertEquals("server 2 " + HOST + ", timed out", Connections.take(500, 10_000).get(0).detail);
         } finally {
             FormatAttempts.resetForTesting();
             PlayerFailureLog.useForTesting(null);
@@ -1031,6 +1031,73 @@ public class ConnectionsTest {
         mNow.set(7_000);
 
         assertEquals("connect 6000 ms", Connections.getStuckConnection(5_000));
+    }
+
+    /**
+     * 07GRPCHC 7h-qPDLZfNk, KPPJA1QV 17:25:31: a process's second start, fewer than MIN_USUAL_CONNECTS counted, both inits' connects
+     * stuck and sent again only at 2.5 s. With the usual connect not known, a connect is late after UNKNOWN_USUAL_LATE_MS.
+     */
+    @Test
+    public void aConnectIsLateAfterASecondWhileTheUsualIsntKnown() {
+        TestChunk init = new TestChunk(C.DATA_TYPE_MEDIA_INITIALIZATION, VIDEO, null);
+        mNow.set(1_000);
+        Connections.onPrepare();
+        Loader.setCurrentLoad(init, Thread.currentThread());
+
+        try {
+            EventListener listener = Connections.LISTENER.create(mCall);
+            listener.dnsStart(mCall, HOST);
+            listener.dnsEnd(mCall, HOST, Collections.singletonList(IPV4));
+            listener.connectStart(mCall, new InetSocketAddress(IPV4, 443), Proxy.NO_PROXY);
+            listener.secureConnectStart(mCall);
+
+            mNow.set(1_000 + Connections.UNKNOWN_USUAL_LATE_MS - 1);
+            assertEquals(-1, Connections.getLateConnectMs(init, 300));
+            assertEquals("its connect 999 ms, under the late 1000 ms (usual not known yet: 0 of 5 connects)",
+                    Connections.describeOwnConnect(init, 1_000));
+
+            mNow.set(1_000 + Connections.UNKNOWN_USUAL_LATE_MS);
+            assertEquals(Connections.UNKNOWN_USUAL_LATE_MS, Connections.getLateConnectMs(init, 300));
+            // A try made after it has its own connections: none of them late
+            assertEquals(-1, Connections.getLateConnectMs(init, 300, 1_500));
+        } finally {
+            Loader.setCurrentLoad(null, null);
+        }
+    }
+
+    /**
+     * Known, the usual connect sets the limit as before: three times it, 300 ms at least
+     */
+    @Test
+    public void aConnectIsLateAtThreeTimesTheUsualOnceItsKnown() {
+        for (int i = 0; i < Connections.MIN_USUAL_CONNECTS; i++) {
+            Connections.onMediaConnect(HOST, 150, mNow.get());
+        }
+
+        TestChunk init = new TestChunk(C.DATA_TYPE_MEDIA_INITIALIZATION, VIDEO, null);
+        mNow.set(1_000);
+        Connections.onPrepare();
+        Loader.setCurrentLoad(init, Thread.currentThread());
+
+        try {
+            EventListener listener = Connections.LISTENER.create(mCall);
+            listener.dnsStart(mCall, HOST);
+            listener.dnsEnd(mCall, HOST, Collections.singletonList(IPV4));
+            listener.connectStart(mCall, new InetSocketAddress(IPV4, 443), Proxy.NO_PROXY);
+
+            mNow.set(1_449);
+            assertEquals(-1, Connections.getLateConnectMs(init, 300));
+
+            mNow.set(1_450);
+            assertEquals(450, Connections.getLateConnectMs(init, 300));
+
+            listener.connectEnd(mCall, new InetSocketAddress(IPV4, 443), Proxy.NO_PROXY, Protocol.HTTP_1_1);
+            assertEquals(-1, Connections.getLateConnectMs(init, 300));
+            assertEquals("its connection made in 450 ms, no answer", Connections.describeOwnConnect(init, 1_000));
+            assertEquals("no new connection of its own (reused, or the engine's own)", Connections.describeOwnConnect(init, 2_000));
+        } finally {
+            Loader.setCurrentLoad(null, null);
+        }
     }
 
     /**

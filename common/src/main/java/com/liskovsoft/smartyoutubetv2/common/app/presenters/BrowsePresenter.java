@@ -1,12 +1,16 @@
 package com.liskovsoft.smartyoutubetv2.common.app.presenters;
 
 import android.annotation.SuppressLint;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.text.TextUtils;
 import android.util.Pair;
 
 import androidx.annotation.Nullable;
 
+import com.liskovsoft.googlecommon.common.helpers.ConnectionErrors;
 import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItem;
@@ -115,6 +119,21 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     // The rows of channels of the last load of Home, with the channel: their cards don't name it (see findAddedHomeRowChannelId)
     private final Map<VideoGroup, String> mAddedHomeRowChannelIds = Collections.synchronizedMap(new IdentityHashMap<>());
     private final Runnable mRefreshSection = this::refresh;
+    /**
+     * Waits for the device's clock to be set after a section failed on its date (see #waitForClock), null when none waits
+     */
+    @Nullable
+    private BroadcastReceiver mClockReceiver;
+    /**
+     * The context mClockReceiver is registered with: the view's may be gone when it's let go (see #stopWaitingForClock)
+     */
+    @Nullable
+    private Context mClockContext;
+    /**
+     * A clock not set in this long isn't waited for any more: the 30 s retries go on (see #handleLoadError)
+     */
+    private static final long CLOCK_WAIT_MS = 10 * 60_000;
+    private final Runnable mStopWaitingForClock = this::stopWaitingForClock;
     private final Runnable mUpdateSections = this::updateSections;
     /**
      * The section shows the videos of one of its channels: a load error doesn't reload the whole section, in a skin that keeps
@@ -334,8 +353,11 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         mSectionsMapping.put(MediaGroup.TYPE_BLOCKED_AI_CHANNELS, blockedAiChannels);
         mSectionsMapping.put(MediaGroup.TYPE_HIDDEN_VIDEOS,
                 new BrowseSection(MediaGroup.TYPE_HIDDEN_VIDEOS, getContext().getString(R.string.unhide), BrowseSection.TYPE_ROW, R.drawable.icon_unhide, false));
-        mSectionsMapping.put(MediaGroup.TYPE_USER_PLAYLISTS, new BrowseSection(MediaGroup.TYPE_USER_PLAYLISTS, getContext().getString(R.string.header_playlists), BrowseSection.TYPE_ROW, R.drawable.icon_playlist, false));
-        mSectionsMapping.put(MediaGroup.TYPE_NOTIFICATIONS, new BrowseSection(MediaGroup.TYPE_NOTIFICATIONS, getContext().getString(R.string.header_notifications), BrowseSection.TYPE_GRID, R.drawable.icon_notification, false));
+        // The account's only (its playlists, its inbox and bell channels): signed out, the sign-in message without a request (see
+        // authCheck). Asked, they were refused (Playlists HTTP 401, Notifications HTTP 400) and recorded as browse errors, 24 of them
+        // in 8 submissions (835A3C7V, 5SNM7Z2D ×8), while the user saw "Sign in".
+        mSectionsMapping.put(MediaGroup.TYPE_USER_PLAYLISTS, new BrowseSection(MediaGroup.TYPE_USER_PLAYLISTS, getContext().getString(R.string.header_playlists), BrowseSection.TYPE_ROW, R.drawable.icon_playlist, true));
+        mSectionsMapping.put(MediaGroup.TYPE_NOTIFICATIONS, new BrowseSection(MediaGroup.TYPE_NOTIFICATIONS, getContext().getString(R.string.header_notifications), BrowseSection.TYPE_GRID, R.drawable.icon_notification, true));
         mSectionsMapping.put(MediaGroup.TYPE_PLAYBACK_QUEUE, new BrowseSection(MediaGroup.TYPE_PLAYBACK_QUEUE, getContext().getString(R.string.playback_queue_category_title), BrowseSection.TYPE_GRID, R.drawable.icon_queue, false));
 
         if (getSidebarService().isSettingsSectionEnabled()) {
@@ -836,6 +858,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
     @Override
     public void onViewDestroyed() {
+        stopWaitingForClock();
         super.onViewDestroyed();
         disposeActions();
         RxHelper.disposeActions(mSearchAction);
@@ -2402,6 +2425,56 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         return getMainUIData().isPinnedChannelRowsEnabled() && item.hasChannel() && !item.isPlaylistAsChannel();
     }
 
+    /**
+     * A section failed for the device's date (a certificate not valid yet, see ConnectionErrors#isDeviceDateWrong): loaded again once
+     * the clock is set (ACTION_TIME_CHANGED), once. 24HGQG0D #1: a Mi Box 3's Home failed 54 s after a boot, its date 2017-01-01, and
+     * waited for its 30 s retry after the clock was set.
+     */
+    private void waitForClock() {
+        Context context = getContext();
+
+        if (context == null || mClockReceiver != null) {
+            return;
+        }
+
+        mClockReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context receiverContext, Intent intent) {
+                stopWaitingForClock();
+                Utils.removeCallbacks(mRefreshSection);
+                refresh(false);
+            }
+        };
+        mClockContext = context.getApplicationContext();
+
+        try {
+            mClockContext.registerReceiver(mClockReceiver, new IntentFilter(Intent.ACTION_TIME_CHANGED));
+            Utils.postDelayed(mStopWaitingForClock, CLOCK_WAIT_MS);
+        } catch (RuntimeException e) {
+            // The 30 s retry, as before
+            mClockReceiver = null;
+            mClockContext = null;
+        }
+    }
+
+    private void stopWaitingForClock() {
+        BroadcastReceiver receiver = mClockReceiver;
+        Context context = mClockContext;
+        mClockReceiver = null;
+        mClockContext = null;
+        Utils.removeCallbacks(mStopWaitingForClock);
+
+        if (receiver == null || context == null) {
+            return;
+        }
+
+        try {
+            context.unregisterReceiver(receiver);
+        } catch (RuntimeException e) {
+            // Not registered: nothing to undo
+        }
+    }
+
     private void handleLoadError(Throwable error) {
         if (getView() == null) {
             return;
@@ -2409,17 +2482,20 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
         getView().showProgressBar(false);
 
+        // A source that gave nothing (see RxHelper#NULL_RESULT): empty, or its request failed, which says why and the server's host
+        // (e.g. "HTTP 429 (www.youtube.com)"), shown with the content's message
+        boolean isNullResult = ErrorMessages.isNullResult(error);
+        // Signed out, that shows the sign-in message below, not the error
+        boolean isSignInShown = isNullResult && !getSignInService().isSigned();
+
         // In the submission too (see BrowseErrors): one sent before any video played said nothing of what failed. Not a section that's
-        // just empty.
-        if (error != null && !ErrorMessages.isEmptyResult(error)) {
+        // just empty, nor one that showed the sign-in message: its told would be an error the user never saw (835A3C7V #1-#3).
+        if (error != null && !ErrorMessages.isEmptyResult(error) && !isSignInShown) {
             BrowseErrors.record(getContext(), error, mCurrentSection);
         }
 
         if (getView().isEmpty() || error != null) {
             ErrorFragmentData errorFragmentData;
-            // A source that gave nothing (see RxHelper#NULL_RESULT): empty, or its request failed, which says why and the server's host
-            // (e.g. "HTTP 429 (www.youtube.com)"), shown with the content's message
-            boolean isNullResult = ErrorMessages.isNullResult(error);
 
             if (error != null && !isNullResult) {
                 errorFragmentData = new CategoryEmptyError(getContext(), error);
@@ -2433,6 +2509,11 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
             if (mIsChannelContent) {
                 return;
+            }
+
+            // Its date wrong (see ConnectionErrors#isDeviceDateWrong): loaded again as soon as the clock is set, not 30 s on
+            if (ConnectionErrors.isDeviceDateWrong(error)) {
+                waitForClock();
             }
 
             Utils.postDelayed(mRefreshSection, 30_000);

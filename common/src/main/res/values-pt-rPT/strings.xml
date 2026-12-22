@@ -196,6 +196,7 @@
     <string name="wait_data_loading">Os dados estão a ser carregados…</string>
     <string name="msg_next_video_retry">Não é possível carregar o vídeo seguinte: %s. A tentar novamente…</string>
     <string name="msg_next_video_failed">Não é possível carregar o vídeo seguinte: %s. Prima Seguinte para tentar novamente</string>
+    <string name="msg_video_data_failed">Não é possível carregar os dados do vídeo: %s</string>
     <string name="msg_next_video_unknown_error">sem resposta</string>
     <string name="auto_frame_rate_pause">Taxa de fotogramas automática (pausa ao trocar)</string>
     <string name="auto_frame_rate_applying">A aplicar FPS automáticos %1$sx%2$s\@%3$s</string>
@@ -361,6 +362,7 @@
     <string name="content_block_self_promo">Autopromoção</string>
     <string name="content_block_music_off_topic">Secção não musical do vídeo</string>
     <string name="confirm_segment_skip">Ignorar segmento \"%s\"\?</string>
+    <string name="undo_segment_skip">Anular a omissão de \"%s\"</string>
     <string name="cancel_segment_skip">Cancelar Ignorar segmento</string>
     <string name="msg_skipping_segment">A ignorar segmento \"%s\"…</string>
     <string name="content_block_notification_type">Tipo de notificação</string>
@@ -586,7 +588,9 @@
     <string name="content_block_action_only_skip">Ignorar</string>
     <string name="content_block_action_toast">Ignorar com notificação</string>
     <string name="content_block_action_dialog">Mostrar diálogo</string>
+    <string name="content_block_action_undo">Ignorar com botão para anular</string>
     <string name="content_block_filler">Off-topic (preenchimento)</string>
+    <string name="content_block_hook">Gancho/saudações</string>
     <string name="keyboard_auto_show">Mostrar teclado automaticamente</string>
     <string name="cancel_dialog">Cancelar</string>
     <string name="msg_player_error_source2">O URL não está a funcionar ou a data do dispositivo está errada.\nNormalmente, é um erro da aplicação.</string>
@@ -609,6 +613,18 @@
     <string name="hide_old_videos_on">A ocultar vídeos com mais de %s</string>
     <string name="hide_old_videos_off">A mostrar vídeos de qualquer idade</string>
     <string name="hide_old_videos_period">Ocultar vídeos com mais de %s</string>
+    <string name="hide_videos_by_duration">Ocultar vídeos por duração</string>
+    <string name="hide_videos_shorter_than">Mais curtos do que %s</string>
+    <string name="hide_videos_longer_than">Mais longos do que %s</string>
+    <string name="hide_videos_by_duration_on">A ocultar vídeos por duração</string>
+    <string name="hide_videos_by_duration_off">A mostrar vídeos de qualquer duração</string>
+    <string name="hide_videos_by_duration_desc">Os vídeos em direto e brevemente, os Shorts, as misturas e as listas de reprodução são sempre mostrados, tal como os vídeos sem duração.</string>
+    <string name="hide_videos_by_views">Ocultar vídeos por número de visualizações</string>
+    <string name="hide_videos_fewer_views">Menos de %s visualizações</string>
+    <string name="hide_videos_more_views">Mais de %s visualizações</string>
+    <string name="hide_videos_by_views_on">A ocultar vídeos por número de visualizações</string>
+    <string name="hide_videos_by_views_off">A mostrar vídeos com qualquer número de visualizações</string>
+    <string name="hide_videos_by_views_desc">Só lê o número de visualizações em inglês. Os vídeos em direto e brevemente, os Shorts, as misturas e as listas de reprodução são sempre mostrados, tal como os vídeos sem número de visualizações.</string>
     <string name="hide_shorts_on">A ocultar Shorts</string>
     <string name="hide_shorts_off">A mostrar Shorts</string>
     <string name="enable_hide_shorts_options">Ativar opções para ocultar Shorts</string>
@@ -810,6 +826,7 @@
     <string name="msg_tunneling_off">A reprodução de vídeos em túnel parou o vídeo, por isso está desligada até a aplicação reiniciar. Para a manter desligada, desligue-a em Opções de programador.</string>
     <string name="msg_tunneling_suspended">A reprodução de vídeos em túnel voltou a parar o vídeo, por isso fica desligada neste dispositivo a partir de agora. Para a experimentar novamente, desligue-a e ligue-a em Opções de programador.</string>
     <string name="tunneled_video_playback_suspended_desc">Suspensa: parou o vídeo mais de uma vez neste dispositivo, por isso os vídeos são reproduzidos sem ela. Desligue-a e ligue-a para a experimentar novamente.</string>
+    <string name="setting_needs_other_off">Desative \"%1$s\" em %2$s para desbloquear \"%3$s\"</string>
     <string name="master_volume">Volume principal</string>
     <string name="volume_limit">Limitar volume</string>
     <string name="player_volume">Volume</string>
@@ -907,6 +924,19 @@
     <string name="set_stream_reminder">Ativar lembrete de vídeos</string>
     <string name="playback_starts_shortly">A reprodução será iniciada assim que o vídeo estiver pronto</string>
     <string name="starting_stream">A iniciar vídeo…</string>
+    <string name="upcoming_starts_in_time">Começa daqui a %s</string>
+    <plurals name="upcoming_starts_in_hours">
+        <item quantity="one">Começa daqui a %d hora</item>
+        <item quantity="other">Começa daqui a %d horas</item>
+    </plurals>
+    <plurals name="upcoming_starts_in_days">
+        <item quantity="one">Começa daqui a %d dia</item>
+        <item quantity="other">Começa daqui a %d dias</item>
+    </plurals>
+    <string name="upcoming_today_at">hoje às %s</string>
+    <string name="upcoming_tomorrow_at">amanhã às %s</string>
+    <string name="upcoming_date_at">%1$s às %2$s</string>
+    <string name="upcoming_starting_soon">Começa em breve</string>
     <string name="action_playlist_remove">Remover da lista de reprodução</string>
     <string name="signin_view_title">A carregar código do utilizador…</string>
     <string name="signin_view_description">Para iniciar sessão, introduza este código na página %s\nNOTA: apenas funciona nos navegadores Firefox e Chrome</string>
@@ -1089,6 +1119,8 @@
     <string name="hide_watched_from_subscription_groups">Ocultar vídeos vistos dos grupos de subscrições</string>
     <string name="hide_opened_videos">Ocultar vídeos que abriu</string>
     <string name="hide_opened_videos_desc">Qualquer vídeo com progresso, por pouco que seja, nos feeds. Não na pesquisa, nos canais, no Histórico, Ver mais tarde, Listas de reprodução ou Os meus vídeos.</string>
+    <string name="hide_watched_from_shorts">Ocultar, dos Shorts, os vídeos visualizados</string>
+    <string name="hide_watched_from_shorts_desc">Qualquer Short reproduzido nesta aplicação, por pouco que seja. O YouTube não marca os Shorts vistos noutros locais.</string>
     <string name="hide_unwanted_content">Ocultar conteúdo indesejado</string>
     <string name="hide_watched_from_home">Ocultar, de Início, os vídeos visualizados</string>
     <string name="remote_control_dial">Mostrar na lista de transmissão do YouTube (DIAL)</string>
@@ -1290,6 +1322,10 @@
         <item quantity="one">%s hora</item>
         <item quantity="other">%s horas</item>
     </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%s minuto</item>
+        <item quantity="other">%s minutos</item>
+    </plurals>
     <plurals name="seconds">
         <item quantity="one">%s segundo</item>
         <item quantity="other">%s segundos</item>
@@ -1437,6 +1473,8 @@
     <string name="player_end_screen_desc">Os vídeos, listas, canais e ligações que um criador coloca sobre o fim de um vídeo. Prima para cima para escolher um.</string>
     <string name="player_info_cards">Mostrar cartões a meio do vídeo</string>
     <string name="player_info_cards_desc">Os vídeos, listas, canais e ligações que um criador coloca a meio do vídeo, mostrados durante alguns segundos no canto superior. Prima para cima para escolher um.</string>
+    <string name="player_most_replayed">Gráfico dos momentos mais revistos</string>
+    <string name="player_most_replayed_desc">Um gráfico sobre a barra de progresso com as partes do vídeo que as pessoas mais voltam a ver, do YouTube. Os vídeos populares têm um.</string>
     <string name="add_remove_from_home_rows">Adicionar/remover do Início</string>
     <string name="add_channel_to_home">Adicionar canal ao Início</string>
     <string name="remove_channel_from_home">Remover canal do Início</string>

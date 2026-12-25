@@ -222,8 +222,10 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="msg_live_head_switch">השרת של השידור החי לא ענה: %s. מתבצע ניסיון עם לקוח אחר…</string>
     <string name="msg_live_head_wait">השידור החי לא שולח וידאו כרגע. ממתין…</string>
     <string name="msg_live_no_rewind">לא ניתן להריץ אחורה את השידור החי הזה</string>
-    <string name="msg_subtitles_original_for_video">הכתוביות המתורגמות לא נטענו, לכן מוצגות הכתוביות המקוריות בסרטון הזה.</string>
+    <string name="msg_subtitles_original_for_video">הכתוביות המתורגמות לא נטענו: %s. מוצגות הכתוביות המקוריות בסרטון הזה.</string>
     <string name="msg_subtitles_off_for_video">הכתוביות לא נטענו, לכן הן כבויות בסרטון הזה.</string>
+    <string name="msg_subtitles_off_for_video_reason">הכתוביות לא נטענו: %s. הן כבויות בסרטון הזה.</string>
+    <string name="msg_subtitle_translations_refused_network">כתוביות מתורגמות נדחות ברשת הזו: %s. במקומן מוצגות הכתוביות של הסרטון עצמו.</string>
     <string name="msg_client_fallback">%1$s לא יכול להפעיל את הסרטון הזה. מופעל באמצעות %2$s</string>
     <string name="msg_potoken_network_failure">לא ניתן ליצור את ה-poToken של YouTube: %s. לא יהיה ניסיון חוזר לזמן מה</string>
     <string name="msg_no_media_retry">אין עדיין מה להפעיל. ניסיון חוזר בעוד 30 שנ׳</string>
@@ -384,6 +386,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="msg_player_error">אירעה שגיאת נגן %s. מתבצעת התחלה מחדש של ההפעלה…</string>
     <string name="msg_device_refuses_audio">המכשיר מסרב להשמיע צליל. הפעילו מחדש את המכשיר כדי לתקן זאת.</string>
     <string name="msg_attestation_sign_in">YouTube עצר את הסרטון הזה בכל הלקוחות כדי לוודא שאינכם בוט. היכנסו לחשבון כדי להפעיל אותו.</string>
+    <string name="msg_bot_check_vpn">YouTube עצר את הסרטון הזה בכל הלקוחות כדי לוודא שאינכם בוט. כדי להפעיל אותו, היכנסו לחשבון או כבו את ה-VPN.</string>
     <string name="msg_protected_media">הסרטון הזה מוגן ב-DRM ולא ניתן להפעיל אותו באפליקציה הזו.</string>
     <string name="msg_refused_on_every_client">YouTube דחה את הסרטון הזה בכל הלקוחות שנוסו: %s. נסו שוב מאוחר יותר.</string>
     <string name="msg_servers_unreachable">השרתים של הסרטון הזה לא נגישים מהרשת הזו כרגע. מנסה שוב…</string>
@@ -1071,6 +1074,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="sony_frame_drop_fix_desc">תיקון תקיעות בטלוויזיית Sony ובכמה מכשירים אחרים. הערה: ייתכנו בעיות עם סנכרון שמע.</string>
     <string name="audio_language">שפת שמע</string>
     <string name="audio_voice_boost">הגברת דיבור</string>
+    <string name="video_ai_upscaled">שודרג ב-AI</string>
     <string name="old_home_look">מראה ישן של מדור הבית</string>
     <string name="old_channel_look">מראה ישן של דף הערוץ</string>
     <string name="hide_shorts_everywhere">הסתרת Shorts בכל מקום</string>
@@ -1503,6 +1507,8 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="player_info_cards_desc">הסרטונים, הפלייליסטים, הערוצים והקישורים שיוצר מוסיף באמצע סרטון, מוצגים לכמה שניות בפינה העליונה. לחצו למעלה כדי לבחור אחד.</string>
     <string name="player_most_replayed">גרף הקטעים הנצפים שוב ביותר</string>
     <string name="player_most_replayed_desc">גרף מעל סרגל ההתקדמות של חלקי הסרטון שאנשים צופים בהם שוב הכי הרבה, מ-YouTube. לסרטונים פופולריים יש גרף כזה.</string>
+    <string name="player_auto_chapters">פרקים אוטומטיים</string>
+    <string name="player_auto_chapters_desc">הפרקים ש-YouTube יוצר בעצמו לסרטונים שהיוצר לא הוסיף להם פרקים. הפרקים של היוצר מוצגים תמיד.</string>
     <string name="add_remove_from_home_rows">הוספה/הסרה מדף הבית</string>
     <string name="add_channel_to_home">הוספת הערוץ לבית</string>
     <string name="remove_channel_from_home">הסרת הערוץ מהבית</string>

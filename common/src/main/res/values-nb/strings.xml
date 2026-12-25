@@ -424,8 +424,10 @@
     <string name="msg_live_head_switch">Direktesendingens server svarte ikke: %s. Prøver en annen klient…</string>
     <string name="msg_live_head_wait">Direktesendingen sender ikke video akkurat nå. Venter…</string>
     <string name="msg_live_no_rewind">Denne direktesendingen kan ikke spoles tilbake</string>
-    <string name="msg_subtitles_original_for_video">De oversatte undertekstene ble ikke lastet inn, så de originale vises for denne videoen.</string>
+    <string name="msg_subtitles_original_for_video">De oversatte undertekstene ble ikke lastet inn: %s. De originale vises for denne videoen.</string>
     <string name="msg_subtitles_off_for_video">Undertekstene ble ikke lastet inn, så de er slått av for denne videoen.</string>
+    <string name="msg_subtitles_off_for_video_reason">Undertekstene ble ikke lastet inn: %s. De er slått av for denne videoen.</string>
+    <string name="msg_subtitle_translations_refused_network">Oversatte undertekster avvises på dette nettverket: %s. Videoens egne undertekster vises i stedet.</string>
     <string name="msg_client_fallback">%1$s kan ikke spille av denne videoen. Spiller den av med %2$s</string>
     <string name="msg_potoken_network_failure">Kan ikke lage YouTubes poToken: %s. Det prøves ikke igjen på en stund</string>
     <string name="msg_no_media_retry">Ingenting å spille av ennå. Prøver igjen om 30 s</string>
@@ -455,6 +457,7 @@
     <string name="msg_player_error">Avspillerfeil %s. Starter avspilling på nytt …</string>
     <string name="msg_device_refuses_audio">Enheten nekter å spille av lyd. Start enheten på nytt for å fikse det.</string>
     <string name="msg_attestation_sign_in">YouTube stoppet denne videoen på alle klienter for å sjekke at du ikke er en bot. Logg på for å spille den av.</string>
+    <string name="msg_bot_check_vpn">YouTube stoppet denne videoen på alle klienter for å sjekke at du ikke er en bot. Logg på eller slå av VPN for å spille den av.</string>
     <string name="msg_protected_media">Denne videoen er DRM-beskyttet og kan ikke spilles av i denne appen.</string>
     <string name="msg_refused_on_every_client">YouTube avviste denne videoen på alle klientene som ble prøvd: %s. Prøv igjen senere.</string>
     <string name="msg_servers_unreachable">Serverne til denne videoen kan ikke nås fra dette nettverket akkurat nå. Prøver igjen…</string>
@@ -1056,6 +1059,7 @@
     <string name="sony_frame_drop_fix_desc">Fikser hakking på Sony TV og noen andre enheter. Merk: mulige problemer med lydsynkronisering.</string>
     <string name="audio_language">Lydspråk</string>
     <string name="audio_voice_boost">Stemmeforsterkning</string>
+    <string name="video_ai_upscaled">KI-oppskalert</string>
     <string name="old_home_look">Gammelt utseende for Hjem-seksjonen</string>
     <string name="old_channel_look">Gammelt utseende for Kanalsiden</string>
     <string name="hide_shorts_everywhere">Skjul Shorts overalt</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">Videoene, spillelistene, kanalene og lenkene en skaper legger inn midt i en video, vist noen sekunder i det øvre hjørnet. Trykk opp for å velge ett.</string>
     <string name="player_most_replayed">Graf over mest gjensette deler</string>
     <string name="player_most_replayed_desc">En graf over søkefeltet med delene av videoen folk ser på nytt mest, fra YouTube. Populære videoer har en.</string>
+    <string name="player_auto_chapters">Automatiske kapitler</string>
+    <string name="player_auto_chapters_desc">Kapitlene YouTube selv lager for videoer der skaperen ikke har lagt til noen. Skaperens egne kapitler vises alltid.</string>
     <string name="add_remove_from_home_rows">Legg til/Fjern fra Startside</string>
     <string name="add_channel_to_home">Legg til kanalen på Startside</string>
     <string name="remove_channel_from_home">Fjern kanalen fra Startside</string>

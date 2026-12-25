@@ -201,8 +201,10 @@
   <string name="msg_live_head_switch">लाइव स्ट्रीम के सर्वर ने जवाब नहीं दिया: %s। दूसरा क्लाइंट आज़माया जा रहा है…</string>
   <string name="msg_live_head_wait">लाइव स्ट्रीम अभी वीडियो नहीं भेज रही। इंतज़ार किया जा रहा है…</string>
   <string name="msg_live_no_rewind">इस लाइव स्ट्रीम को पीछे नहीं किया जा सकता</string>
-  <string name="msg_subtitles_original_for_video">अनुवादित उपशीर्षक लोड नहीं हुए, इसलिए इस वीडियो के लिए मूल उपशीर्षक दिखाए जा रहे हैं।</string>
+  <string name="msg_subtitles_original_for_video">अनुवादित उपशीर्षक लोड नहीं हुए: %s। इस वीडियो के लिए मूल उपशीर्षक दिखाए जा रहे हैं।</string>
   <string name="msg_subtitles_off_for_video">उपशीर्षक लोड नहीं हुए, इसलिए इस वीडियो के लिए वे बंद हैं।</string>
+  <string name="msg_subtitles_off_for_video_reason">उपशीर्षक लोड नहीं हुए: %s। इस वीडियो के लिए वे बंद हैं।</string>
+  <string name="msg_subtitle_translations_refused_network">इस नेटवर्क पर अनुवादित उपशीर्षक अस्वीकार किए जा रहे हैं: %s। उनकी जगह वीडियो के अपने उपशीर्षक दिखाए जा रहे हैं।</string>
   <string name="msg_client_fallback">%1$s यह वीडियो नहीं चला सकता। इसे %2$s से चलाया जा रहा है</string>
   <string name="msg_potoken_network_failure">YouTube का poToken नहीं बन सका: %s. कुछ समय तक फिर कोशिश नहीं की जाएगी</string>
   <string name="msg_no_media_retry">अभी चलाने के लिए कुछ नहीं है। 30 सेकंड में फिर कोशिश होगी</string>
@@ -360,6 +362,7 @@
   <string name="msg_player_error">प्लेयर त्रुटि %s हुई,पुनः आरम्भ हो रहा है… </string>
   <string name="msg_device_refuses_audio">डिवाइस ध्वनि चलाने से इनकार कर रहा है। इसे ठीक करने के लिए डिवाइस को पुनः आरंभ करें।</string>
   <string name="msg_attestation_sign_in">YouTube ने यह जाँचने के लिए कि आप बॉट नहीं हैं, यह वीडियो हर क्लाइंट पर रोक दिया। इसे चलाने के लिए साइन इन करें।</string>
+  <string name="msg_bot_check_vpn">YouTube ने यह जाँचने के लिए कि आप बॉट नहीं हैं, यह वीडियो हर क्लाइंट पर रोक दिया। इसे चलाने के लिए साइन इन करें या VPN बंद करें।</string>
   <string name="msg_protected_media">यह वीडियो DRM से सुरक्षित है और इस ऐप में नहीं चलाया जा सकता।</string>
   <string name="msg_refused_on_every_client">YouTube ने यह वीडियो आज़माए गए हर क्लाइंट पर अस्वीकार किया: %s. बाद में फिर कोशिश करें।</string>
   <string name="msg_servers_unreachable">इस वीडियो के सर्वर अभी इस नेटवर्क से नहीं मिल रहे। फिर से कोशिश की जा रही है…</string>
@@ -829,7 +832,7 @@
   <string name="master_volume">मुख्य ध्वनि</string>
   <string name="volume_limit">ध्वनि सीमा</string>
   <string name="play_video">प्ले</string>
-  <string name="remember_position_of_short_videos">लघु वीडियो की स्थिति याद रखें (10 मिनट से कम)</string>
+  <string name="remember_position_of_short_videos">लघु वीडियो की स्थिति याद रखें (5 मिनट से कम)</string>
   <string name="player_show_tooltips">बटन टूलटिप्स दिखाएं</string>
   <string name="action_like_unset">लाइक बंद है</string>
   <string name="action_dislike_unset">डिस्लाइक बंद है</string>
@@ -1030,6 +1033,7 @@
   <string name="old_home_look">होम अनुभाग का पुराना स्वरुप</string>
   <string name="audio_language">ऑडियो भाषा</string>
     <string name="audio_voice_boost">आवाज़ बूस्ट</string>
+    <string name="video_ai_upscaled">AI से अपस्केल</string>
   <string name="content_block_exclude_channel">इस चैनल को SponsorBlock से बाहर करें</string>
   <string name="content_block_stop_excluding_channel">इस चैनल को SponsorBlock में जोड़े</string>
   <string name="header_shorts">शॉर्ट्स</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">वीडियो, प्लेलिस्ट, चैनल और लिंक जो क्रिएटर वीडियो के बीच डालता है, ऊपर के कोने में कुछ सेकंड दिखते हैं। एक चुनने के लिए ऊपर दबाएँ।</string>
     <string name="player_most_replayed">सबसे ज़्यादा दोबारा देखे गए हिस्सों का ग्राफ़</string>
     <string name="player_most_replayed_desc">सीक बार के ऊपर एक ग्राफ़, जो दिखाता है कि लोग वीडियो के कौन से हिस्से सबसे ज़्यादा दोबारा देखते हैं, YouTube से। लोकप्रिय वीडियो में यह होता है।</string>
+    <string name="player_auto_chapters">अपने आप बने अध्याय</string>
+    <string name="player_auto_chapters_desc">वे अध्याय जिन्हें YouTube खुद उन वीडियो के लिए बनाता है जिनमें क्रिएटर ने अध्याय नहीं जोड़े। क्रिएटर के अपने अध्याय हमेशा दिखते हैं।</string>
     <string name="add_remove_from_home_rows">होम में जोड़ें/होम से हटाएँ</string>
     <string name="add_channel_to_home">चैनल को होम में जोड़ें</string>
     <string name="remove_channel_from_home">चैनल को होम से हटाएँ</string>

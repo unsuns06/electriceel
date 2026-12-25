@@ -196,8 +196,10 @@
   <string name="msg_live_head_switch">Máy chủ của buổi phát trực tiếp không phản hồi: %s. Đang thử ứng dụng khách khác…</string>
   <string name="msg_live_head_wait">Buổi phát trực tiếp hiện không gửi video. Đang chờ…</string>
   <string name="msg_live_no_rewind">Không thể tua lại buổi phát trực tiếp này</string>
-  <string name="msg_subtitles_original_for_video">Phụ đề đã dịch không tải được, nên phụ đề gốc được hiển thị cho video này.</string>
+  <string name="msg_subtitles_original_for_video">Phụ đề đã dịch không tải được: %s. Phụ đề gốc được hiển thị cho video này.</string>
   <string name="msg_subtitles_off_for_video">Phụ đề không tải được, nên đã tắt cho video này.</string>
+  <string name="msg_subtitles_off_for_video_reason">Phụ đề không tải được: %s. Đã tắt phụ đề cho video này.</string>
+  <string name="msg_subtitle_translations_refused_network">Phụ đề đã dịch bị từ chối trên mạng này: %s. Phụ đề gốc của video được hiển thị thay thế.</string>
   <string name="msg_client_fallback">%1$s không phát được video này. Đang phát bằng %2$s</string>
   <string name="msg_potoken_network_failure">Không tạo được poToken của YouTube: %s. Sẽ không thử lại trong một lúc</string>
   <string name="msg_no_media_retry">Chưa có gì để phát. Thử lại sau 30 giây</string>
@@ -353,6 +355,7 @@
   <string name="msg_player_error">Đã xảy ra lỗi trình phát %s. Bắt đầu phát lại…</string>
   <string name="msg_device_refuses_audio">Thiết bị từ chối phát âm thanh. Khởi động lại thiết bị để khắc phục.</string>
   <string name="msg_attestation_sign_in">YouTube đã dừng video này trên mọi ứng dụng khách để kiểm tra bạn không phải là bot. Hãy đăng nhập để phát.</string>
+  <string name="msg_bot_check_vpn">YouTube đã dừng video này trên mọi ứng dụng khách để kiểm tra bạn không phải là bot. Để phát, hãy đăng nhập hoặc tắt VPN.</string>
   <string name="msg_protected_media">Video này được bảo vệ bằng DRM và không thể phát trong ứng dụng này.</string>
   <string name="msg_refused_on_every_client">YouTube đã từ chối video này trên mọi ứng dụng khách đã thử: %s. Hãy thử lại sau.</string>
   <string name="msg_servers_unreachable">Hiện không thể kết nối tới máy chủ của video này từ mạng này. Đang thử lại…</string>
@@ -997,6 +1000,7 @@
   <string name="dialog_notification">Thông báo về bản cập nhật với hộp thoại</string>
   <string name="audio_language">Ngôn ngữ âm thanh</string>
     <string name="audio_voice_boost">Tăng cường giọng nói</string>
+    <string name="video_ai_upscaled">Nâng cấp bằng AI</string>
   <string name="player_ui_animations">Bật hoạt ảnh của bảng điều khiển</string>
   <string name="trending_searches">Tìm kiếm nổi bật</string>
   <string name="video_feature_any">Bất kì</string>
@@ -1451,6 +1455,8 @@
     <string name="player_info_cards_desc">Video, danh sách phát, kênh và liên kết mà nhà sáng tạo đặt giữa video, hiện vài giây ở góc trên. Nhấn lên để chọn.</string>
     <string name="player_most_replayed">Biểu đồ phần được xem lại nhiều nhất</string>
     <string name="player_most_replayed_desc">Biểu đồ phía trên thanh tua cho thấy những phần của video được mọi người xem lại nhiều nhất, từ YouTube. Video phổ biến có biểu đồ này.</string>
+    <string name="player_auto_chapters">Chương tự động</string>
+    <string name="player_auto_chapters_desc">Các chương do YouTube tự tạo cho những video mà nhà sáng tạo không thêm chương. Chương của nhà sáng tạo luôn hiển thị.</string>
     <string name="add_remove_from_home_rows">Thêm/Xóa khỏi Trang chủ</string>
     <string name="add_channel_to_home">Thêm kênh vào Trang chủ</string>
     <string name="remove_channel_from_home">Xóa kênh khỏi Trang chủ</string>

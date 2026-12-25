@@ -194,8 +194,10 @@
     <string name="msg_live_head_switch">లైవ్ స్ట్రీమ్ సర్వర్ స్పందించలేదు: %s. మరో క్లయింట్‌ను ప్రయత్నిస్తోంది…</string>
     <string name="msg_live_head_wait">లైవ్ స్ట్రీమ్ ఇప్పుడు వీడియో పంపడం లేదు. వేచి ఉంది…</string>
     <string name="msg_live_no_rewind">ఈ లైవ్ స్ట్రీమ్‌ను వెనక్కి తిప్పలేరు</string>
-    <string name="msg_subtitles_original_for_video">అనువదించిన ఉపశీర్షికలు లోడ్ కాలేదు, కాబట్టి ఈ వీడియోకు అసలు ఉపశీర్షికలు చూపబడుతున్నాయి.</string>
+    <string name="msg_subtitles_original_for_video">అనువదించిన ఉపశీర్షికలు లోడ్ కాలేదు: %s. ఈ వీడియోకు అసలు ఉపశీర్షికలు చూపబడుతున్నాయి.</string>
     <string name="msg_subtitles_off_for_video">ఉపశీర్షికలు లోడ్ కాలేదు, కాబట్టి ఈ వీడియోకు అవి ఆఫ్‌లో ఉన్నాయి.</string>
+    <string name="msg_subtitles_off_for_video_reason">ఉపశీర్షికలు లోడ్ కాలేదు: %s. ఈ వీడియోకు అవి ఆఫ్‌లో ఉన్నాయి.</string>
+    <string name="msg_subtitle_translations_refused_network">ఈ నెట్‌వర్క్‌లో అనువదించిన ఉపశీర్షికలు నిరాకరించబడుతున్నాయి: %s. వాటికి బదులుగా వీడియో స్వంత ఉపశీర్షికలు చూపబడుతున్నాయి.</string>
     <string name="msg_client_fallback">%1$s ఈ వీడియోను ప్లే చేయలేదు. %2$s తో ప్లే చేస్తోంది</string>
     <string name="msg_potoken_network_failure">YouTube poToken తయారు చేయలేకపోయింది: %s. కొంతసేపు మళ్లీ ప్రయత్నించదు</string>
     <string name="msg_no_media_retry">ఇంకా ప్లే చేయడానికి ఏమీ లేదు. 30 సెకన్లలో మళ్లీ ప్రయత్నిస్తుంది</string>
@@ -422,6 +424,7 @@
     <string name="msg_player_error">ప్లేయర్ లోపం సంభవించింది %s. ప్లేబ్యాక్ మళ్లీ ప్రారంభమవుతోంది…</string>
     <string name="msg_device_refuses_audio">పరికరం ధ్వనిని ప్లే చేయడానికి నిరాకరిస్తోంది. దీన్ని సరిచేయడానికి పరికరాన్ని పునఃప్రారంభించండి.</string>
     <string name="msg_attestation_sign_in">మీరు బాట్ కాదని తనిఖీ చేయడానికి YouTube ఈ వీడియోను అన్ని క్లయింట్‌లలో ఆపింది. ప్లే చేయడానికి సైన్ ఇన్ చేయండి.</string>
+    <string name="msg_bot_check_vpn">మీరు బాట్ కాదని తనిఖీ చేయడానికి YouTube ఈ వీడియోను అన్ని క్లయింట్‌లలో ఆపింది. ప్లే చేయడానికి సైన్ ఇన్ చేయండి లేదా VPN ను ఆఫ్ చేయండి.</string>
     <string name="msg_protected_media">ఈ వీడియో DRM ద్వారా రక్షించబడింది, ఈ యాప్‌లో దీన్ని ప్లే చేయడం సాధ్యం కాదు.</string>
     <string name="msg_refused_on_every_client">ప్రయత్నించిన అన్ని క్లయింట్‌లలో YouTube ఈ వీడియోను తిరస్కరించింది: %s. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
     <string name="msg_servers_unreachable">ఈ వీడియో సర్వర్‌లు ఇప్పుడు ఈ నెట్‌వర్క్ నుండి అందుబాటులో లేవు. మళ్లీ ప్రయత్నిస్తోంది…</string>
@@ -1069,6 +1072,8 @@
     <string name="player_info_cards_desc">సృష్టికర్త వీడియో మధ్యలో ఉంచే వీడియోలు, ప్లేలిస్ట్‌లు, ఛానెల్‌లు, లింక్‌లు పై మూలలో కొన్ని సెకన్లు కనిపిస్తాయి. ఒకటి ఎంచుకోవడానికి పైకి నొక్కండి.</string>
     <string name="player_most_replayed">ఎక్కువగా మళ్లీ చూసిన భాగాల గ్రాఫ్</string>
     <string name="player_most_replayed_desc">సీక్ బార్ పైన, వీడియోలో ప్రజలు ఎక్కువగా మళ్లీ చూసే భాగాల గ్రాఫ్, YouTube నుండి. ప్రజాదరణ పొందిన వీడియోలకు ఇది ఉంటుంది.</string>
+    <string name="player_auto_chapters">ఆటోమేటిక్ అధ్యాయాలు</string>
+    <string name="player_auto_chapters_desc">సృష్టికర్త అధ్యాయాలు జోడించని వీడియోలకు YouTube స్వయంగా రూపొందించే అధ్యాయాలు. సృష్టికర్త అధ్యాయాలు ఎల్లప్పుడూ కనిపిస్తాయి.</string>
     <string name="add_remove_from_home_rows">హోమ్‌కు జోడించు/తీసివేయి</string>
     <string name="add_channel_to_home">ఛానెల్‌ను హోమ్‌కు జోడించండి</string>
     <string name="remove_channel_from_home">ఛానెల్‌ను హోమ్ నుండి తీసివేయండి</string>
@@ -1077,6 +1082,7 @@
     <string name="added_to_home_rows">హోమ్‌కు జోడించబడింది</string>
     <string name="removed_from_home_rows">హోమ్ నుండి తీసివేయబడింది</string>
     <string name="audio_voice_boost">వాయిస్ బూస్ట్</string>
+    <string name="video_ai_upscaled">AI అప్‌స్కేల్</string>
     <string name="disable_history">చరిత్రను నిలిపివేయండి</string>
     <string name="enable_history">చరిత్రను ప్రారంభించండి</string>
     <string name="clear_history">చరిత్రను క్లియర్ చేయండి</string>

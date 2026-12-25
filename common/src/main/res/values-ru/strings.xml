@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">Сервер трансляции не ответил: %s. Пробуем другой клиент…</string>
     <string name="msg_live_head_wait">Трансляция сейчас не передаёт видео. Ожидание…</string>
     <string name="msg_live_no_rewind">Эту трансляцию нельзя перемотать назад</string>
-    <string name="msg_subtitles_original_for_video">Переведённые субтитры не загрузились, поэтому для этого видео показаны оригинальные.</string>
+    <string name="msg_subtitles_original_for_video">Переведённые субтитры не загрузились: %s. Для этого видео показаны оригинальные.</string>
     <string name="msg_subtitles_off_for_video">Субтитры не загрузились, поэтому для этого видео они выключены.</string>
+    <string name="msg_subtitles_off_for_video_reason">Субтитры не загрузились: %s. Для этого видео они выключены.</string>
+    <string name="msg_subtitle_translations_refused_network">Переведённые субтитры в этой сети отклоняются: %s. Вместо них показываются собственные субтитры видео.</string>
     <string name="msg_client_fallback">%1$s не может воспроизвести это видео. Воспроизведение через %2$s</string>
     <string name="msg_potoken_network_failure">Не удаётся создать poToken YouTube: %s. Повторной попытки какое-то время не будет</string>
     <string name="msg_no_media_retry">Пока нечего воспроизводить. Повтор через 30 с</string>
@@ -382,6 +384,7 @@
     <string name="msg_player_error">В плеере возникла ошибка %s. Перезапускаю воспроизведение…</string>
     <string name="msg_device_refuses_audio">Устройство отказывается воспроизводить звук. Перезагрузите устройство, чтобы это исправить.</string>
     <string name="msg_attestation_sign_in">YouTube остановил это видео на всех клиентах, чтобы проверить, что вы не бот. Войдите в аккаунт, чтобы его воспроизвести.</string>
+    <string name="msg_bot_check_vpn">YouTube остановил это видео на всех клиентах, чтобы проверить, что вы не бот. Чтобы его воспроизвести, войдите в аккаунт или выключите VPN.</string>
     <string name="msg_protected_media">Это видео защищено DRM и не может быть воспроизведено в этом приложении.</string>
     <string name="msg_refused_on_every_client">YouTube отклонил это видео на всех опробованных клиентах: %s. Попробуйте позже.</string>
     <string name="msg_servers_unreachable">Серверы этого видео сейчас недоступны из этой сети. Повторная попытка…</string>
@@ -1077,6 +1080,7 @@
     </string>
     <string name="audio_language">Язык аудио</string>
     <string name="audio_voice_boost">Усиление голоса</string>
+    <string name="video_ai_upscaled">Увеличено ИИ</string>
     <string name="old_home_look">Старый вид Главного раздела</string>
     <string name="old_channel_look">Старый вид страницы Канала</string>
     <string name="hide_shorts_everywhere">Скрывать shorts повсюду</string>
@@ -1526,6 +1530,8 @@
     <string name="player_info_cards_desc">Видео, плейлисты, каналы и ссылки, которые автор добавляет по ходу видео, на несколько секунд в верхнем углу. Нажмите вверх, чтобы выбрать.</string>
     <string name="player_most_replayed">График самых пересматриваемых моментов</string>
     <string name="player_most_replayed_desc">График над полосой перемотки: какие части видео пересматривают чаще всего, по данным YouTube. Есть у популярных видео.</string>
+    <string name="player_auto_chapters">Автоматические эпизоды</string>
+    <string name="player_auto_chapters_desc">Эпизоды, которые YouTube сам создаёт для видео, если автор их не добавил. Эпизоды автора показываются всегда.</string>
     <string name="add_remove_from_home_rows">Добавить/Удалить с Главной</string>
     <string name="add_channel_to_home">Добавить канал на Главную</string>
     <string name="remove_channel_from_home">Удалить канал с Главной</string>

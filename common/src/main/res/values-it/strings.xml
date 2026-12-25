@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">Il server della diretta non ha risposto: %s. Provo un altro client…</string>
     <string name="msg_live_head_wait">La diretta non sta inviando video in questo momento. In attesa…</string>
     <string name="msg_live_no_rewind">Questa diretta non può essere riavvolta</string>
-    <string name="msg_subtitles_original_for_video">I sottotitoli tradotti non sono stati caricati, quindi per questo video sono mostrati quelli originali.</string>
+    <string name="msg_subtitles_original_for_video">I sottotitoli tradotti non sono stati caricati: %s. Per questo video sono mostrati quelli originali.</string>
     <string name="msg_subtitles_off_for_video">I sottotitoli non sono stati caricati, quindi sono disattivati per questo video.</string>
+    <string name="msg_subtitles_off_for_video_reason">I sottotitoli non sono stati caricati: %s. Sono disattivati per questo video.</string>
+    <string name="msg_subtitle_translations_refused_network">I sottotitoli tradotti vengono rifiutati su questa rete: %s. Al loro posto sono mostrati i sottotitoli del video stesso.</string>
     <string name="msg_client_fallback">%1$s non può riprodurre questo video. Riproduzione con %2$s</string>
     <string name="msg_potoken_network_failure">Impossibile creare il poToken di YouTube: %s. Non verrà riprovato per un po\'</string>
     <string name="msg_no_media_retry">Ancora niente da riprodurre. Nuovo tentativo tra 30 s</string>
@@ -378,6 +380,7 @@
     <string name="msg_player_error">Si è verificato un errore del lettore %s. Riavvio della riproduzione…</string>
     <string name="msg_device_refuses_audio">Il dispositivo si rifiuta di riprodurre l\'audio. Riavvia il dispositivo per risolvere.</string>
     <string name="msg_attestation_sign_in">YouTube ha fermato questo video su tutti i client per verificare che tu non sia un bot. Accedi per riprodurlo.</string>
+    <string name="msg_bot_check_vpn">YouTube ha fermato questo video su tutti i client per verificare che tu non sia un bot. Per riprodurlo, accedi o disattiva la VPN.</string>
     <string name="msg_protected_media">Questo video è protetto da DRM e non può essere riprodotto in questa app.</string>
     <string name="msg_refused_on_every_client">YouTube ha rifiutato questo video su tutti i client provati: %s. Riprova più tardi.</string>
     <string name="msg_servers_unreachable">I server di questo video non sono raggiungibili da questa rete in questo momento. Nuovo tentativo…</string>
@@ -1064,6 +1067,7 @@
     <string name="sony_frame_drop_fix_desc">Correggi ritardi sulle TV Sony e su alcuni altri dispositivi. Nota: possibili problemi con la sincronizzazione audio.</string>
     <string name="audio_language">Lingua audio</string>
     <string name="audio_voice_boost">Potenziamento voce</string>
+    <string name="video_ai_upscaled">Upscaling IA</string>
     <string name="old_home_look">Il vecchio aspetto della sezione Home</string>
     <string name="old_channel_look">Il vecchio aspetto della pagina del canale</string>
     <string name="hide_shorts_everywhere">Nascondi i video brevi ovunque</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">I video, le playlist, i canali e i link che un creator inserisce a metà video, mostrati per pochi secondi nell\'angolo in alto. Premi su per sceglierne uno.</string>
     <string name="player_most_replayed">Grafico dei momenti più rivisti</string>
     <string name="player_most_replayed_desc">Un grafico sopra la barra di avanzamento con le parti del video che le persone riguardano di più, da YouTube. I video popolari ne hanno uno.</string>
+    <string name="player_auto_chapters">Capitoli automatici</string>
+    <string name="player_auto_chapters_desc">I capitoli che YouTube crea da solo per i video a cui il creator non ne ha aggiunti. Quelli del creator vengono sempre mostrati.</string>
     <string name="add_remove_from_home_rows">Aggiungi/Rimuovi dalla Home</string>
     <string name="add_channel_to_home">Aggiungi canale alla Home</string>
     <string name="remove_channel_from_home">Rimuovi canale dalla Home</string>

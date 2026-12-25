@@ -205,8 +205,10 @@
   <string name="msg_live_head_switch">لم يستجب خادم البث المباشر: %s. جارٍ تجربة عميل آخر…</string>
   <string name="msg_live_head_wait">البث المباشر لا يرسل فيديو الآن. جارٍ الانتظار…</string>
   <string name="msg_live_no_rewind">لا يمكن إرجاع هذا البث المباشر للخلف</string>
-  <string name="msg_subtitles_original_for_video">لم يتم تحميل الترجمة المترجمة، لذا تُعرض الترجمة الأصلية لهذا الفيديو.</string>
+  <string name="msg_subtitles_original_for_video">لم يتم تحميل الترجمة المترجمة: %s. تُعرض الترجمة الأصلية لهذا الفيديو.</string>
   <string name="msg_subtitles_off_for_video">لم يتم تحميل الترجمة، لذا هي متوقفة لهذا الفيديو.</string>
+  <string name="msg_subtitles_off_for_video_reason">لم يتم تحميل الترجمة: %s. هي متوقفة لهذا الفيديو.</string>
+  <string name="msg_subtitle_translations_refused_network">الترجمة المترجمة مرفوضة على هذه الشبكة: %s. تُعرض ترجمة الفيديو الأصلية بدلًا منها.</string>
   <string name="msg_client_fallback">لا يستطيع %1$s تشغيل هذا الفيديو. جارٍ التشغيل باستخدام %2$s</string>
   <string name="msg_potoken_network_failure">تعذّر إنشاء poToken الخاص بـ YouTube: %s. لن تتم إعادة المحاولة لبعض الوقت</string>
   <string name="msg_no_media_retry">لا شيء للتشغيل بعد. ستُعاد المحاولة بعد 30 ث</string>
@@ -371,6 +373,7 @@
   <string name="msg_player_error">حدث خطأ في المشغل %s. جارٍ إعادة التشغيل…</string>
   <string name="msg_device_refuses_audio">الجهاز يرفض تشغيل الصوت. أعد تشغيل الجهاز لإصلاح ذلك.</string>
   <string name="msg_attestation_sign_in">أوقف YouTube هذا الفيديو على كل العملاء للتحقق من أنك لست روبوتًا. سجّل الدخول لتشغيله.</string>
+  <string name="msg_bot_check_vpn">أوقف YouTube هذا الفيديو على كل العملاء للتحقق من أنك لست روبوتًا. سجّل الدخول أو أوقف الـ VPN لتشغيله.</string>
   <string name="msg_protected_media">هذا الفيديو محمي بتقنية DRM ولا يمكن تشغيله في هذا التطبيق.</string>
   <string name="msg_refused_on_every_client">رفض YouTube هذا الفيديو على كل العملاء الذين تمت تجربتهم: %s. حاول مرة أخرى لاحقًا.</string>
   <string name="msg_servers_unreachable">لا يمكن الوصول إلى خوادم هذا الفيديو من هذه الشبكة الآن. جارٍ إعادة المحاولة…</string>
@@ -1038,6 +1041,7 @@
   <string name="sony_frame_drop_fix_desc">إصلاح التأخير في أجهزة تلفاز Sony وبعض الأجهزة الأخرى. ملاحظة: قد تحدث مشكلات في مزامنة الصوت.</string>
   <string name="audio_language">لغة الصوت</string>
     <string name="audio_voice_boost">تعزيز الكلام</string>
+    <string name="video_ai_upscaled">ترقية بالذكاء الاصطناعي</string>
   <string name="old_home_look">المظهر القديم لقسم الصفحة الرئيسية</string>
   <string name="hide_shorts_everywhere">إخفاء فيديوهات Shorts في كل مكان</string>
   <string name="update_found">تحديث</string>
@@ -1577,6 +1581,8 @@
     <string name="player_info_cards_desc">الفيديوهات وقوائم التشغيل والقنوات والروابط التي يضعها صانع المحتوى أثناء الفيديو، تظهر لثوانٍ في الزاوية العلوية. اضغط لأعلى لاختيار واحدة.</string>
     <string name="player_most_replayed">رسم الأجزاء الأكثر إعادة للمشاهدة</string>
     <string name="player_most_replayed_desc">رسم فوق شريط التقديم يبيّن أجزاء الفيديو التي يعيد الناس مشاهدتها أكثر، من YouTube. للفيديوهات الرائجة رسم كهذا.</string>
+    <string name="player_auto_chapters">الفصول التلقائية</string>
+    <string name="player_auto_chapters_desc">الفصول التي ينشئها YouTube تلقائيًا للفيديوهات التي لم يضف صانعها فصولًا. تظهر فصول صانع المحتوى دائمًا.</string>
     <string name="add_remove_from_home_rows">إضافة/إزالة من الصفحة الرئيسية</string>
     <string name="add_channel_to_home">إضافة القناة إلى الصفحة الرئيسية</string>
     <string name="remove_channel_from_home">إزالة القناة من الصفحة الرئيسية</string>

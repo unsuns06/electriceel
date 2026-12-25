@@ -60,6 +60,10 @@ public final class VideoStart {
      */
     public static final String REASON_PICK_CLIENT = "pick_client";
     /**
+     * Of a reload: the user picked a stream type for the video, SABR or DASH (see VideoLoaderController#pickStreamType)
+     */
+    public static final String REASON_PICK_STREAM_TYPE = "pick_stream_type";
+    /**
      * Of a reload: the streams expired and were fetched again before it played on
      */
     public static final String REASON_STREAMS_EXPIRED = "streams_expired";
@@ -669,6 +673,7 @@ public final class VideoStart {
             case VideoStarts.STAGE_VIDEO_NOT_READY:
             case VideoStarts.STAGE_AUDIO_NOT_READY:
             case VideoStarts.STAGE_START_CHECK:
+            case VideoStarts.STAGE_SUBTITLES_LOADING:
             case "lock wait":
                 return Category.WAIT;
             case VideoStarts.STAGE_FORMATS:
@@ -698,6 +703,7 @@ public final class VideoStart {
                 return Category.BUFFER;
             case VideoStarts.STAGE_VIDEO_DECODER:
             case VideoStarts.STAGE_TO_POSITION:
+            case VideoStarts.STAGE_FIRST_OUTPUT:
                 return Category.DECODER;
             case VideoStarts.STAGE_MODE_SWITCH:
             case VideoStarts.STAGE_AFR_PAUSE:

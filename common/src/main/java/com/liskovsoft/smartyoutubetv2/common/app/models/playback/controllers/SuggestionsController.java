@@ -41,12 +41,14 @@ import com.liskovsoft.smartyoutubetv2.common.misc.HiddenVideoResolver;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MembersVideos;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AiSListFilterData;
+import com.liskovsoft.smartyoutubetv2.common.prefs.AutoChaptersData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MostReplayedData;
 import com.liskovsoft.smartyoutubetv2.common.utils.ErrorMessages;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 import io.reactivex.Observable;
+import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.disposables.Disposable;
 
 import java.io.IOException;
@@ -56,6 +58,9 @@ import java.util.List;
 public class SuggestionsController extends BasePlayerController {
     private static final String TAG = SuggestionsController.class.getSimpleName();
     private final List<Disposable> mActions = new ArrayList<>();
+    // What AiSList still looks up for the suggestions shown (see HiddenVideoResolver.resolveGroups). Not disposed with the actions: the
+    // suggestions of the video before stay till the next ones come. Not of a row's next pages: the row may be another screen's too.
+    private final CompositeDisposable mLateLookups = new CompositeDisposable();
     private MediaItemService mMediaItemService;
     private ContentService mContentService;
     private BrowseProcessorManager mBrowseProcessor;
@@ -67,6 +72,10 @@ public class SuggestionsController extends BasePlayerController {
     private int mFocusCount;
     private int mNextRetryCount;
     private List<ChapterItem> mChapters;
+    /**
+     * The video has only the chapters YouTube made by itself, and they're hidden (see AutoChaptersData): mChapters has none
+     */
+    private boolean mIsAutoChaptersHidden;
     private final Runnable mChapterHandler = this::startChapterNotificationServiceIfNeededInt;
     /**
      * The load of the next page of a Shorts group (see continueShortsGroup): one at a time, of the group in mShortsContinueGroup. A new
@@ -185,6 +194,7 @@ public class SuggestionsController extends BasePlayerController {
     @Override
     public void onFinish() {
         disposeActions();
+        mLateLookups.clear();
         disposeShortsActions();
     }
 
@@ -245,10 +255,11 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * To the next chapter's start, or to the end of the video after the last one (or when it has none)
+     * To the next chapter's start, or to the end of the video after the last one (or when it has none). Nowhere while the video's
+     * chapters are hidden: nothing tells that it has some, its end would come by surprise.
      */
     public void onNextChapter() {
-        if (getPlayer() == null) {
+        if (getPlayer() == null || mIsAutoChaptersHidden) {
             return;
         }
 
@@ -956,6 +967,7 @@ public class SuggestionsController extends BasePlayerController {
         }
 
         getPlayer().clearSuggestions(); // clear previous videos
+        mLateLookups.clear();
 
         appendChaptersIfNeeded(mediaItemMetadata);
 
@@ -982,7 +994,7 @@ public class SuggestionsController extends BasePlayerController {
 
         // Held until the channels AiSList hides are known, so their videos never appear (see HiddenVideoResolver).
         // A new video disposes it with the rest.
-        mActions.add(HiddenVideoResolver.resolveGroups(getContext(), Observable.just(shown), null)
+        mActions.add(HiddenVideoResolver.resolveGroups(getContext(), Observable.just(shown), null, mLateLookups)
                 .subscribe(
                         resolved -> appendSuggestionRows(video, resolved),
                         error -> Log.e(TAG, "appendSuggestions error: %s", error.getMessage())
@@ -1172,8 +1184,11 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     private void appendChaptersIfNeeded(MediaItemMetadata mediaItemMetadata) {
-        mChapters = mediaItemMetadata.getChapters();
-        
+        List<ChapterItem> chapters = mediaItemMetadata.getChapters();
+        mIsAutoChaptersHidden = chapters != null && mediaItemMetadata.isAutoChapters() &&
+                !AutoChaptersData.instance(getContext()).isShowEnabled();
+        mChapters = mIsAutoChaptersHidden ? null : chapters;
+
         addChapterMarkersIfNeeded();
         appendChapterSuggestionsIfNeeded();
         startChapterNotificationServiceIfNeeded();
@@ -1486,6 +1501,7 @@ public class SuggestionsController extends BasePlayerController {
         }
 
         mChapters = null;
+        mIsAutoChaptersHidden = false;
         mNextSectionVideo = null;
         mSuggestions = null;
         if (mBrowseProcessor != null) {

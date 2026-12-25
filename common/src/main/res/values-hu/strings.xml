@@ -197,8 +197,10 @@
   <string name="msg_live_head_switch">Az élő közvetítés szervere nem válaszolt: %s. Másik kliens kipróbálása…</string>
   <string name="msg_live_head_wait">Az élő közvetítés most nem küld videót. Várakozás…</string>
   <string name="msg_live_no_rewind">Ez az élő közvetítés nem tekerhető vissza</string>
-  <string name="msg_subtitles_original_for_video">A lefordított feliratok nem töltődtek be, ezért ennél a videónál az eredetiek láthatók.</string>
+  <string name="msg_subtitles_original_for_video">A lefordított feliratok nem töltődtek be: %s. Ennél a videónál az eredetiek láthatók.</string>
   <string name="msg_subtitles_off_for_video">A feliratok nem töltődtek be, ezért ennél a videónál ki vannak kapcsolva.</string>
+  <string name="msg_subtitles_off_for_video_reason">A feliratok nem töltődtek be: %s. Ennél a videónál ki vannak kapcsolva.</string>
+  <string name="msg_subtitle_translations_refused_network">A lefordított feliratokat elutasítják ezen a hálózaton: %s. Helyettük a videó saját feliratai láthatók.</string>
   <string name="msg_client_fallback">%1$s nem tudja lejátszani ezt a videót. Lejátszás ezzel: %2$s</string>
   <string name="msg_potoken_network_failure">A YouTube poTokenje nem hozható létre: %s. Egy ideig nem próbálkozik újra</string>
   <string name="msg_no_media_retry">Még nincs mit lejátszani. Újrapróbálkozás 30 mp múlva</string>
@@ -356,6 +358,7 @@
   <string name="msg_player_error">Lejátszási hiba történt %s. A lejátszás újraindítása..</string>
   <string name="msg_device_refuses_audio">Az eszköz nem hajlandó hangot lejátszani. A javításhoz indítsa újra az eszközt.</string>
   <string name="msg_attestation_sign_in">A YouTube minden kliensen leállította ezt a videót, hogy ellenőrizze, nem robot-e. A lejátszáshoz jelentkezzen be.</string>
+  <string name="msg_bot_check_vpn">A YouTube minden kliensen leállította ezt a videót, hogy ellenőrizze, nem robot-e. A lejátszáshoz jelentkezzen be, vagy kapcsolja ki a VPN-t.</string>
   <string name="msg_protected_media">Ez a videó DRM-védelemmel van ellátva, és ebben az alkalmazásban nem játszható le.</string>
   <string name="msg_refused_on_every_client">A YouTube minden kipróbált kliensen elutasította ezt a videót: %s. Próbálja újra később.</string>
   <string name="msg_servers_unreachable">A videó szerverei most nem érhetők el erről a hálózatról. Újrapróbálás…</string>
@@ -999,6 +1002,7 @@
   <string name="sony_frame_drop_fix_desc">Javítja a késleltetést / késést a Sony TV-n és néhány más eszközön.</string>
   <string name="audio_language">Hang nyelve</string>
     <string name="audio_voice_boost">Beszédkiemelés</string>
+    <string name="video_ai_upscaled">MI-vel felskálázva</string>
   <string name="old_home_look">A Kezdőlap régi megjelenése</string>
   <string name="hide_shorts_everywhere">Rövid klipek elrejtése mindenhol</string>
   <string name="update_found">Frissítés</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">A videók, listák, csatornák és hivatkozások, amelyeket egy alkotó a videó közepén elhelyez, néhány másodpercig a felső sarokban. Válasszon egyet felfelé nyomva.</string>
     <string name="player_most_replayed">A legtöbbször újranézett részek grafikonja</string>
     <string name="player_most_replayed_desc">Grafikon a keresősáv felett a videó azon részeiről, amelyeket a legtöbben néznek meg újra, a YouTube-tól. A népszerű videóknál van ilyen.</string>
+    <string name="player_auto_chapters">Automatikus fejezetek</string>
+    <string name="player_auto_chapters_desc">Azok a fejezetek, amelyeket a YouTube maga készít, ha az alkotó nem adott hozzá egyet sem. Az alkotó saját fejezetei mindig megjelennek.</string>
     <string name="add_remove_from_home_rows">Hozzáadás/eltávolítás a Főoldalról</string>
     <string name="add_channel_to_home">Csatorna hozzáadása a Főoldalhoz</string>
     <string name="remove_channel_from_home">Csatorna eltávolítása a Főoldalról</string>

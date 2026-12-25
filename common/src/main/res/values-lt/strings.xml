@@ -206,8 +206,10 @@
     <string name="msg_live_head_switch">Tiesioginės transliacijos serveris neatsakė: %s. Bandomas kitas klientas…</string>
     <string name="msg_live_head_wait">Tiesioginė transliacija dabar nesiunčia vaizdo. Laukiama…</string>
     <string name="msg_live_no_rewind">Šios tiesioginės transliacijos negalima atsukti atgal</string>
-    <string name="msg_subtitles_original_for_video">Išversti subtitrai neįsikėlė, todėl šiam vaizdo įrašui rodomi originalūs.</string>
+    <string name="msg_subtitles_original_for_video">Išversti subtitrai neįsikėlė: %s. Šiam vaizdo įrašui rodomi originalūs.</string>
     <string name="msg_subtitles_off_for_video">Subtitrai neįsikėlė, todėl šiam vaizdo įrašui jie išjungti.</string>
+    <string name="msg_subtitles_off_for_video_reason">Subtitrai neįsikėlė: %s. Šiam vaizdo įrašui jie išjungti.</string>
+    <string name="msg_subtitle_translations_refused_network">Išversti subtitrai šiame tinkle atmetami: %s. Vietoj jų rodomi paties vaizdo įrašo subtitrai.</string>
     <string name="msg_client_fallback">%1$s negali atkurti šio vaizdo įrašo. Atkuriama per %2$s</string>
     <string name="msg_potoken_network_failure">Nepavyksta sukurti „YouTube“ poToken: %s. Kurį laiką nebus bandoma iš naujo</string>
     <string name="msg_no_media_retry">Kol kas nėra ką leisti. Bandoma iš naujo po 30 s</string>
@@ -370,6 +372,7 @@
     <string name="msg_player_error">Įvyko grotuvo klaida \„%s\“. Atkūrimas paleidžiamas iš naujo…</string>
     <string name="msg_device_refuses_audio">Įrenginys atsisako leisti garsą. Norėdami tai ištaisyti, paleiskite įrenginį iš naujo.</string>
     <string name="msg_attestation_sign_in">„YouTube“ sustabdė šį vaizdo įrašą visuose klientuose, kad patikrintų, ar nesate robotas. Prisijunkite, kad jį atkurtumėte.</string>
+    <string name="msg_bot_check_vpn">„YouTube“ sustabdė šį vaizdo įrašą visuose klientuose, kad patikrintų, ar nesate robotas. Kad jį atkurtumėte, prisijunkite arba išjunkite VPN.</string>
     <string name="msg_protected_media">Šis vaizdo įrašas apsaugotas DRM ir šioje programėlėje jo atkurti negalima.</string>
     <string name="msg_refused_on_every_client">„YouTube“ atmetė šį vaizdo įrašą visuose išbandytuose klientuose: %s. Bandykite vėliau.</string>
     <string name="msg_servers_unreachable">Šio vaizdo įrašo serveriai dabar nepasiekiami iš šio tinklo. Bandoma iš naujo…</string>
@@ -794,7 +797,7 @@
     <string name="master_volume">Bendras garsumas</string>
     <string name="volume_limit">Garsumo limitas</string>
     <string name="play_video">Leisti</string>
-    <string name="remember_position_of_short_videos">Atsiminti trumpų (iki 10 min) vaizdo įrašų atkūrimo poziciją</string>
+    <string name="remember_position_of_short_videos">Atsiminti trumpų (iki 5 min) vaizdo įrašų atkūrimo poziciją</string>
     <string name="player_show_tooltips">Rodyti mygtukų antraštes</string>
     <string name="action_like_unset">\„Patinka\“ paspaudimas atšauktas</string>
     <string name="action_dislike_unset">\„Nepatinka\“ paspaudimas atšauktas</string>
@@ -1083,6 +1086,8 @@
     <string name="player_info_cards_desc">Vaizdo įrašai, grojaraščiai, kanalai ir nuorodos, kuriuos kūrėjas įdeda vaizdo įraše, kelias sekundes rodomi viršutiniame kampe. Paspauskite aukštyn, kad pasirinktumėte.</string>
     <string name="player_most_replayed">Dažniausiai peržiūrimų dalių grafikas</string>
     <string name="player_most_replayed_desc">Grafikas virš slinkties juostos su vaizdo įrašo dalimis, kurias žmonės dažniausiai peržiūri iš naujo, iš YouTube. Populiarūs vaizdo įrašai jį turi.</string>
+    <string name="player_auto_chapters">Automatiniai skyriai</string>
+    <string name="player_auto_chapters_desc">Skyriai, kuriuos „YouTube“ pati sukuria vaizdo įrašams, kuriems kūrėjas jų nepridėjo. Kūrėjo skyriai rodomi visada.</string>
     <string name="add_remove_from_home_rows">Pridėti/pašalinti iš Pagrindinio</string>
     <string name="add_channel_to_home">Pridėti kanalą į Pagrindinį</string>
     <string name="remove_channel_from_home">Pašalinti kanalą iš Pagrindinio</string>
@@ -1091,6 +1096,7 @@
     <string name="added_to_home_rows">Pridėta į Pagrindinį</string>
     <string name="removed_from_home_rows">Pašalinta iš Pagrindinio</string>
     <string name="audio_voice_boost">Balso stiprinimas</string>
+    <string name="video_ai_upscaled">Padidinta DI</string>
     <string name="disable_history">Išjungti istoriją</string>
     <string name="enable_history">Įjungti istoriją</string>
     <string name="clear_history">Išvalyti istoriją</string>

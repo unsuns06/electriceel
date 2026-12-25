@@ -218,8 +218,10 @@
   <string name="msg_live_head_switch">პირდაპირი ტრანსლაციის სერვერმა არ უპასუხა: %s. ცდილობს სხვა კლიენტს…</string>
   <string name="msg_live_head_wait">პირდაპირი ეთერი ახლა ვიდეოს არ აგზავნის. ლოდინი…</string>
   <string name="msg_live_no_rewind">ამ პირდაპირი ეთერის უკან გადახვევა შეუძლებელია</string>
-  <string name="msg_subtitles_original_for_video">თარგმნილი სუბტიტრები ვერ ჩაიტვირთა, ამიტომ ამ ვიდეოსთვის ორიგინალი ნაჩვენებია.</string>
+  <string name="msg_subtitles_original_for_video">თარგმნილი სუბტიტრები ვერ ჩაიტვირთა: %s. ამ ვიდეოსთვის ორიგინალი ნაჩვენებია.</string>
   <string name="msg_subtitles_off_for_video">სუბტიტრები ვერ ჩაიტვირთა, ამიტომ ამ ვიდეოსთვის გამორთულია.</string>
+  <string name="msg_subtitles_off_for_video_reason">სუბტიტრები ვერ ჩაიტვირთა: %s. ამ ვიდეოსთვის გამორთულია.</string>
+  <string name="msg_subtitle_translations_refused_network">თარგმნილი სუბტიტრები ამ ქსელში უარყოფილია: %s. მათ ნაცვლად ნაჩვენებია ვიდეოს საკუთარი სუბტიტრები.</string>
   <string name="msg_client_fallback">%1$s ვერ უკრავს ამ ვიდეოს. უკრავს %2$s-ით</string>
   <string name="msg_potoken_network_failure">YouTube-ის poToken ვერ შეიქმნა: %s. ცოტა ხანს ხელახლა არ ეცდება</string>
   <string name="msg_no_media_retry">ჯერ დასაკრავი არაფერია. ხელახალი ცდა 30 წმ-ში</string>
@@ -378,6 +380,7 @@
   <string name="msg_player_error">ფლეიერში წარმოიშვა შეცდომა %s. ვაჩერებ და ვრთავ ხელახლა…</string>
   <string name="msg_device_refuses_audio">მოწყობილობა უარს ამბობს ხმის დაკვრაზე. გამოსასწორებლად გადატვირთეთ მოწყობილობა.</string>
   <string name="msg_attestation_sign_in">YouTube-მა ეს ვიდეო ყველა კლიენტზე შეაჩერა, რომ შეამოწმოს, რომ ბოტი არ ხართ. დასაკრავად შედით ანგარიშში.</string>
+  <string name="msg_bot_check_vpn">YouTube-მა ეს ვიდეო ყველა კლიენტზე შეაჩერა, რომ შეამოწმოს, რომ ბოტი არ ხართ. დასაკრავად შედით ანგარიშში ან გამორთეთ VPN.</string>
   <string name="msg_protected_media">ეს ვიდეო დაცულია DRM-ით და ამ აპში მისი დაკვრა შეუძლებელია.</string>
   <string name="msg_refused_on_every_client">YouTube-მა ეს ვიდეო ყველა ნაცად კლიენტზე უარყო: %s. სცადეთ მოგვიანებით.</string>
   <string name="msg_servers_unreachable">ამ ვიდეოს სერვერები ახლა ამ ქსელიდან მიუწვდომელია. ხელახლა ცდა…</string>
@@ -1063,6 +1066,7 @@
   <string name="sony_frame_drop_fix_desc">Sony TV-სა და სხვა ზოგიერთ მოწყობილობაზე შეფერხებების გამოსწორება. შენიშვნა: აუდიო სინქრონიზაციასთან დაკავშირებული შესაძლო პრობლემები. </string>
   <string name="audio_language">აუდიოს ენა</string>
   <string name="audio_voice_boost">ხმის გაძლიერება</string>
+  <string name="video_ai_upscaled">AI-ით გადიდებული</string>
   <string name="old_home_look">მთავარი განყოფილების ძველი სახე</string>
   <string name="old_channel_look">არხის გვერდის ძველი სახე</string>
   <string name="hide_shorts_everywhere">shorts-ის ყველგან დამალვა</string>
@@ -1396,6 +1400,8 @@
   <string name="player_info_cards_desc">ვიდეოები, ფლეილისტები, არხები და ბმულები, რომლებსაც ავტორი ვიდეოს შუაში სვამს, რამდენიმე წამით ზედა კუთხეში. ასარჩევად დააჭირეთ ზემოთ.</string>
   <string name="player_most_replayed">ყველაზე ხშირად გადახედილი ნაწილების გრაფიკი</string>
   <string name="player_most_replayed_desc">გრაფიკი გადახვევის ზოლის ზემოთ ვიდეოს იმ ნაწილებით, რომლებსაც ხალხი ყველაზე ხშირად ხელახლა უყურებს, YouTube-დან. პოპულარულ ვიდეოებს აქვთ.</string>
+  <string name="player_auto_chapters">ავტომატური ეპიზოდები</string>
+  <string name="player_auto_chapters_desc">ეპიზოდები, რომლებსაც YouTube თავად ქმნის ვიდეოებისთვის, რომლებსაც ავტორმა ისინი არ დაუმატა. ავტორის ეპიზოდები ყოველთვის ჩანს.</string>
   <plurals name="seconds">
         <item quantity="one">%s წამი</item>
         <item quantity="other">%s წამი</item>

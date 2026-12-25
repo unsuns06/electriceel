@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">Serverul transmisiunii în direct nu a răspuns: %s. Se încearcă alt client…</string>
     <string name="msg_live_head_wait">Transmisiunea live nu trimite video acum. Se așteaptă…</string>
     <string name="msg_live_no_rewind">Această transmisiune live nu poate fi derulată înapoi</string>
-    <string name="msg_subtitles_original_for_video">Subtitrările traduse nu s-au încărcat, așa că pentru acest videoclip se afișează cele originale.</string>
+    <string name="msg_subtitles_original_for_video">Subtitrările traduse nu s-au încărcat: %s. Pentru acest videoclip se afișează cele originale.</string>
     <string name="msg_subtitles_off_for_video">Subtitrările nu s-au încărcat, așa că sunt dezactivate pentru acest videoclip.</string>
+    <string name="msg_subtitles_off_for_video_reason">Subtitrările nu s-au încărcat: %s. Sunt dezactivate pentru acest videoclip.</string>
+    <string name="msg_subtitle_translations_refused_network">Subtitrările traduse sunt refuzate în această rețea: %s. În locul lor se afișează subtitrările proprii ale videoclipului.</string>
     <string name="msg_client_fallback">%1$s nu poate reda acest videoclip. Se redă cu %2$s</string>
     <string name="msg_potoken_network_failure">Nu se poate crea poToken-ul YouTube: %s. Nu se mai încearcă o vreme</string>
     <string name="msg_no_media_retry">Încă nimic de redat. Nouă încercare în 30 s</string>
@@ -380,6 +382,7 @@
     <string name="msg_player_error">A apărut eroarea %s la player. Se repornește redării..</string>
     <string name="msg_device_refuses_audio">Dispozitivul refuză să redea sunetul. Reporniți dispozitivul pentru a remedia problema.</string>
     <string name="msg_attestation_sign_in">YouTube a oprit acest videoclip pe toți clienții pentru a verifica dacă nu sunteți un robot. Conectați-vă pentru a-l reda.</string>
+    <string name="msg_bot_check_vpn">YouTube a oprit acest videoclip pe toți clienții pentru a verifica dacă nu sunteți un robot. Pentru a-l reda, conectați-vă sau dezactivați VPN-ul.</string>
     <string name="msg_protected_media">Acest videoclip este protejat prin DRM și nu poate fi redat în această aplicație.</string>
     <string name="msg_refused_on_every_client">YouTube a refuzat acest videoclip pe toți clienții încercați: %s. Încercați din nou mai târziu.</string>
     <string name="msg_servers_unreachable">Serverele acestui videoclip nu pot fi accesate din această rețea acum. Se încearcă din nou…</string>
@@ -1077,6 +1080,7 @@
     <string name="sony_frame_drop_fix_desc">Remediați întârzierile pe televizoarele Sony și pe alte dispozitive. Notă: posibile probleme cu sincronizarea audio.</string>
     <string name="audio_language">Limba audio</string>
     <string name="audio_voice_boost">Amplificare voce</string>
+    <string name="video_ai_upscaled">Mărit cu IA</string>
     <string name="old_home_look">Aspectul vechi al secțiunii Acasă</string>
     <string name="old_channel_look">Aspectul vechi a paginii Canal</string>
     <string name="hide_shorts_everywhere">Ascundeți shorts peste tot</string>
@@ -1405,6 +1409,8 @@
     <string name="player_info_cards_desc">Videoclipurile, playlisturile, canalele și linkurile puse de un creator în timpul videoclipului, afișate câteva secunde în colțul de sus. Apăsați sus pentru a alege unul.</string>
     <string name="player_most_replayed">Graficul celor mai revăzute momente</string>
     <string name="player_most_replayed_desc">Un grafic deasupra barei de derulare cu părțile videoclipului pe care oamenii le revăd cel mai des, de la YouTube. Videoclipurile populare au unul.</string>
+    <string name="player_auto_chapters">Capitole automate</string>
+    <string name="player_auto_chapters_desc">Capitolele pe care YouTube le creează singur pentru videoclipurile la care creatorul nu a adăugat niciunul. Cele ale creatorului apar mereu.</string>
     <plurals name="seconds">
         <item quantity="one">%s secundă</item>
         <item quantity="few">%s secunde</item>

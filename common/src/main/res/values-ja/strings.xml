@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">ライブ配信のサーバーから応答がありませんでした: %s。別のクライアントを試しています…</string>
     <string name="msg_live_head_wait">ライブ配信は現在映像を送信していません。待機中…</string>
     <string name="msg_live_no_rewind">このライブ配信は巻き戻せません</string>
-    <string name="msg_subtitles_original_for_video">翻訳された字幕を読み込めなかったため、この動画では元の字幕を表示しています。</string>
+    <string name="msg_subtitles_original_for_video">翻訳された字幕を読み込めませんでした: %s。この動画では元の字幕を表示しています。</string>
     <string name="msg_subtitles_off_for_video">字幕を読み込めなかったため、この動画では字幕をオフにしています。</string>
+    <string name="msg_subtitles_off_for_video_reason">字幕を読み込めませんでした: %s。この動画では字幕をオフにしています。</string>
+    <string name="msg_subtitle_translations_refused_network">このネットワークでは翻訳字幕が拒否されています: %s。代わりに動画の元の字幕を表示しています。</string>
     <string name="msg_client_fallback">%1$s ではこの動画を再生できません。%2$s で再生しています</string>
     <string name="msg_potoken_network_failure">YouTube の poToken を作成できません: %s。しばらく再試行しません</string>
     <string name="msg_no_media_retry">まだ再生できるものがありません。30 秒後に再試行します</string>
@@ -376,6 +378,7 @@
     <string name="msg_player_error">プレーヤーエラー %s が発生しました。再生を再開します…</string>
     <string name="msg_device_refuses_audio">デバイスが音声の再生を拒否しています。デバイスを再起動すると直ります。</string>
     <string name="msg_attestation_sign_in">YouTube がボットでないことを確認するため、すべてのクライアントでこの動画を停止しました。再生するにはログインしてください。</string>
+    <string name="msg_bot_check_vpn">YouTube がボットでないことを確認するため、すべてのクライアントでこの動画を停止しました。再生するには、ログインするか VPN をオフにしてください。</string>
     <string name="msg_protected_media">この動画は DRM で保護されているため、このアプリでは再生できません。</string>
     <string name="msg_refused_on_every_client">YouTube が試したすべてのクライアントでこの動画を拒否しました: %s。しばらくしてからもう一度お試しください。</string>
     <string name="msg_servers_unreachable">現在このネットワークからこの動画のサーバーに接続できません。再試行しています…</string>
@@ -1055,6 +1058,7 @@
     <string name="sony_frame_drop_fix_desc">Sony 製のテレビやその他デバイスの遅延を修正します。注意: 音声の同期に問題が発生する可能性があります。</string>
     <string name="audio_language">音声の言語</string>
     <string name="audio_voice_boost">ボイスブースト</string>
+    <string name="video_ai_upscaled">AI アップスケール</string>
     <string name="old_home_look">ホームセクションを古い外観に戻す</string>
     <string name="old_channel_look">チャンネルページを古い外観に戻す</string>
     <string name="hide_shorts_everywhere">ショートを完全に非表示</string>
@@ -1451,6 +1455,8 @@
     <string name="player_info_cards_desc">クリエイターが動画の途中に置いた動画、再生リスト、チャンネル、リンクを上隅に数秒間表示します。上を押して選択します。</string>
     <string name="player_most_replayed">繰り返し再生された部分のグラフ</string>
     <string name="player_most_replayed_desc">シークバーの上に、動画の中で特に繰り返し再生されている部分をグラフで表示します（YouTube のデータ）。人気の動画にあります。</string>
+    <string name="player_auto_chapters">自動チャプター</string>
+    <string name="player_auto_chapters_desc">クリエイターがチャプターを追加していない動画に、YouTubeが自動で作成するチャプター。クリエイターが追加したチャプターは常に表示されます。</string>
     <string name="add_remove_from_home_rows">ホームに追加または削除</string>
     <string name="add_channel_to_home">チャンネルをホームに追加</string>
     <string name="remove_channel_from_home">チャンネルをホームから削除</string>

@@ -206,8 +206,10 @@
     <string name="msg_live_head_switch">เซิร์ฟเวอร์ของไลฟ์สตรีมไม่ตอบกลับ: %s กำลังลองไคลเอนต์อื่น…</string>
     <string name="msg_live_head_wait">ไลฟ์สตรีมไม่ได้ส่งวิดีโอในขณะนี้ กำลังรอ…</string>
     <string name="msg_live_no_rewind">ไลฟ์สตรีมนี้ย้อนกลับไม่ได้</string>
-    <string name="msg_subtitles_original_for_video">คำบรรยายที่แปลแล้วโหลดไม่ได้ จึงแสดงคำบรรยายต้นฉบับสำหรับวิดีโอนี้</string>
+    <string name="msg_subtitles_original_for_video">คำบรรยายที่แปลแล้วโหลดไม่ได้: %s จึงแสดงคำบรรยายต้นฉบับสำหรับวิดีโอนี้</string>
     <string name="msg_subtitles_off_for_video">คำบรรยายโหลดไม่ได้ จึงปิดไว้สำหรับวิดีโอนี้</string>
+    <string name="msg_subtitles_off_for_video_reason">คำบรรยายโหลดไม่ได้: %s จึงปิดไว้สำหรับวิดีโอนี้</string>
+    <string name="msg_subtitle_translations_refused_network">คำบรรยายที่แปลแล้วถูกปฏิเสธบนเครือข่ายนี้: %s จึงแสดงคำบรรยายของวิดีโอเองแทน</string>
     <string name="msg_client_fallback">%1$s เล่นวิดีโอนี้ไม่ได้ กำลังเล่นด้วย %2$s</string>
     <string name="msg_potoken_network_failure">สร้าง poToken ของ YouTube ไม่ได้: %s จะไม่ลองใหม่สักพัก</string>
     <string name="msg_no_media_retry">ยังไม่มีอะไรให้เล่น จะลองอีกครั้งใน 30 วินาที</string>
@@ -364,6 +366,7 @@
     <string name="msg_player_error">เกิดข้อผิดพลาดของเครื่องเล่น %s กำลังเริ่มเล่นใหม่…</string>
     <string name="msg_device_refuses_audio">อุปกรณ์ปฏิเสธการเล่นเสียง รีสตาร์ทอุปกรณ์เพื่อแก้ไข</string>
     <string name="msg_attestation_sign_in">YouTube หยุดวิดีโอนี้ในทุกไคลเอ็นต์เพื่อตรวจว่าคุณไม่ใช่บอท ลงชื่อเข้าใช้เพื่อเล่น</string>
+    <string name="msg_bot_check_vpn">YouTube หยุดวิดีโอนี้ในทุกไคลเอ็นต์เพื่อตรวจว่าคุณไม่ใช่บอท ลงชื่อเข้าใช้หรือปิด VPN เพื่อเล่น</string>
     <string name="msg_protected_media">วิดีโอนี้ได้รับการป้องกันด้วย DRM และไม่สามารถเล่นในแอปนี้ได้</string>
     <string name="msg_refused_on_every_client">YouTube ปฏิเสธวิดีโอนี้ในทุกไคลเอ็นต์ที่ลอง: %s ลองใหม่ภายหลัง</string>
     <string name="msg_servers_unreachable">เข้าถึงเซิร์ฟเวอร์ของวิดีโอนี้จากเครือข่ายนี้ไม่ได้ในขณะนี้ กำลังลองใหม่…</string>
@@ -1057,6 +1060,8 @@
     <string name="player_info_cards_desc">วิดีโอ เพลย์ลิสต์ ช่อง และลิงก์ที่ครีเอเตอร์ใส่ระหว่างวิดีโอ แสดงไม่กี่วินาทีที่มุมบน กดขึ้นเพื่อเลือก</string>
     <string name="player_most_replayed">กราฟส่วนที่เล่นซ้ำมากที่สุด</string>
     <string name="player_most_replayed_desc">กราฟเหนือแถบค้นหาที่แสดงส่วนของวิดีโอที่ผู้คนดูซ้ำมากที่สุด จาก YouTube วิดีโอยอดนิยมจะมีกราฟนี้</string>
+    <string name="player_auto_chapters">บทอัตโนมัติ</string>
+    <string name="player_auto_chapters_desc">บทที่ YouTube สร้างขึ้นเองสำหรับวิดีโอที่ครีเอเตอร์ไม่ได้เพิ่มบทไว้ บทของครีเอเตอร์จะแสดงเสมอ</string>
     <string name="add_remove_from_home_rows">เพิ่ม/ลบจากหน้าแรก</string>
     <string name="add_channel_to_home">เพิ่มช่องลงในหน้าแรก</string>
     <string name="remove_channel_from_home">นำช่องออกจากหน้าแรก</string>
@@ -1065,6 +1070,7 @@
     <string name="added_to_home_rows">เพิ่มลงในหน้าแรกแล้ว</string>
     <string name="removed_from_home_rows">นำออกจากหน้าแรกแล้ว</string>
     <string name="audio_voice_boost">เพิ่มเสียงพูด</string>
+    <string name="video_ai_upscaled">อัปสเกลด้วย AI</string>
     <string name="disable_history">ปิดประวัติ</string>
     <string name="enable_history">เปิดประวัติ</string>
     <string name="clear_history">ล้างประวัติ</string>

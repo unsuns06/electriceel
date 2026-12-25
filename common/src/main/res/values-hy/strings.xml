@@ -217,8 +217,10 @@
     <string name="msg_live_head_switch">Ուղիղ հեռարձակման սերվերը չպատասխանեց՝ %s։ Փորձվում է մեկ այլ սպասառու…</string>
     <string name="msg_live_head_wait">Ուղիղ եթերը հիմա տեսանյութ չի ուղարկում։ Սպասում…</string>
     <string name="msg_live_no_rewind">Այս ուղիղ եթերը հնարավոր չէ ետ տալ</string>
-    <string name="msg_subtitles_original_for_video">Թարգմանված ենթագրերը չբեռնվեցին, ուստի այս տեսանյութի համար ցուցադրվում են բնօրինակները։</string>
+    <string name="msg_subtitles_original_for_video">Թարգմանված ենթագրերը չբեռնվեցին: %s։ Այս տեսանյութի համար ցուցադրվում են բնօրինակները։</string>
     <string name="msg_subtitles_off_for_video">Ենթագրերը չբեռնվեցին, ուստի այս տեսանյութի համար անջատված են։</string>
+    <string name="msg_subtitles_off_for_video_reason">Ենթագրերը չբեռնվեցին: %s։ Այս տեսանյութի համար անջատված են։</string>
+    <string name="msg_subtitle_translations_refused_network">Թարգմանված ենթագրերը մերժվում են այս ցանցում: %s։ Դրանց փոխարեն ցուցադրվում են տեսանյութի սեփական ենթագրերը։</string>
     <string name="msg_client_fallback">%1$s-ը չի կարող նվագարկել այս տեսանյութը։ Նվագարկվում է %2$s-ով</string>
     <string name="msg_potoken_network_failure">Չհաջողվեց ստեղծել YouTube-ի poToken-ը․ %s։ Որոշ ժամանակ նոր փորձ չի լինի</string>
     <string name="msg_no_media_retry">Դեռ նվագարկելու ոչինչ չկա։ Կրկին փորձ 30 վ անց</string>
@@ -377,6 +379,7 @@
     <string name="msg_player_error">Տեղի ունեցավ նվագարկիչի սխալ %s: Նվագարկումը վերսկսվում է…</string>
     <string name="msg_device_refuses_audio">Սարքը հրաժարվում է ձայն նվագարկել։ Ուղղելու համար վերագործարկեք սարքը։</string>
     <string name="msg_attestation_sign_in">YouTube-ը կանգնեցրեց այս տեսանյութը բոլոր կլիենտներում՝ ստուգելու, որ դուք բոտ չեք։ Մուտք գործեք՝ այն նվագարկելու համար։</string>
+    <string name="msg_bot_check_vpn">YouTube-ը կանգնեցրեց այս տեսանյութը բոլոր կլիենտներում՝ ստուգելու, որ դուք բոտ չեք։ Այն նվագարկելու համար մուտք գործեք կամ անջատեք VPN-ը։</string>
     <string name="msg_protected_media">Այս տեսանյութը պաշտպանված է DRM-ով և չի կարող նվագարկվել այս հավելվածում։</string>
     <string name="msg_refused_on_every_client">YouTube-ը մերժեց այս տեսանյութը բոլոր փորձված կլիենտներում․ %s։ Փորձեք ավելի ուշ։</string>
     <string name="msg_servers_unreachable">Այս տեսանյութի սերվերները հիմա հասանելի չեն այս ցանցից։ Նոր փորձ…</string>
@@ -1065,6 +1068,8 @@
     <string name="player_info_cards_desc">Տեսանյութեր, նվագացանկեր, ալիքներ և հղումներ, որոնք հեղինակը դնում է տեսանյութի ընթացքում, մի քանի վայրկյան վերին անկյունում։ Սեղմեք վերև՝ ընտրելու համար։</string>
     <string name="player_most_replayed">Ամենաշատ վերադիտված մասերի գրաֆիկ</string>
     <string name="player_most_replayed_desc">Գրաֆիկ առաջխաղացման գոտու վրա՝ տեսանյութի այն մասերով, որոնք մարդիկ ամենաշատն են վերադիտում, YouTube-ից։ Հայտնի տեսանյութերն ունեն այն։</string>
+    <string name="player_auto_chapters">Ավտոմատ գլուխներ</string>
+    <string name="player_auto_chapters_desc">Գլուխները, որոնք YouTube-ն ինքն է ստեղծում այն տեսանյութերի համար, որոնց հեղինակը գլուխներ չի ավելացրել։ Հեղինակի գլուխները միշտ ցուցադրվում են։</string>
     <string name="add_remove_from_home_rows">Ավելացնել/Հեռացնել Գլխավոր էջից</string>
     <string name="add_channel_to_home">Ավելացնել ալիքը Գլխավոր էջին</string>
     <string name="remove_channel_from_home">Հեռացնել ալիքը Գլխավոր էջից</string>
@@ -1073,6 +1078,7 @@
     <string name="added_to_home_rows">Ավելացվեց Գլխավոր էջին</string>
     <string name="removed_from_home_rows">Հեռացվեց Գլխավոր էջից</string>
     <string name="audio_voice_boost">Ձայնի ուժեղացում</string>
+    <string name="video_ai_upscaled">Մեծացված AI-ով</string>
     <string name="disable_history">Անջատել պատմությունը</string>
     <string name="enable_history">Միացնել պատմությունը</string>
     <string name="clear_history">Մաքրել պատմությունը</string>

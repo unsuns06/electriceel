@@ -196,8 +196,10 @@
   <string name="msg_live_head_switch">Сървърът на предаването на живо не отговори: %s. Опитва се друг клиент…</string>
   <string name="msg_live_head_wait">Предаването на живо не изпраща видео в момента. Изчакване…</string>
   <string name="msg_live_no_rewind">Това предаване на живо не може да се превърта назад</string>
-  <string name="msg_subtitles_original_for_video">Преведените субтитри не се заредиха, затова за това видео са показани оригиналните.</string>
+  <string name="msg_subtitles_original_for_video">Преведените субтитри не се заредиха: %s. За това видео са показани оригиналните.</string>
   <string name="msg_subtitles_off_for_video">Субтитрите не се заредиха, затова са изключени за това видео.</string>
+  <string name="msg_subtitles_off_for_video_reason">Субтитрите не се заредиха: %s. Изключени са за това видео.</string>
+  <string name="msg_subtitle_translations_refused_network">Преведените субтитри се отказват в тази мрежа: %s. На тяхно място се показват собствените субтитри на видеото.</string>
   <string name="msg_client_fallback">%1$s не може да възпроизведе това видео. Възпроизвеждане с %2$s</string>
   <string name="msg_potoken_network_failure">Не може да се създаде poToken на YouTube: %s. Няма да се опитва отново известно време</string>
   <string name="msg_no_media_retry">Все още няма какво да се пусне. Нов опит след 30 с</string>
@@ -355,6 +357,7 @@
   <string name="msg_player_error">Възникна грешка в плеъра %s. Рестартиране на възпроизвеждането…</string>
   <string name="msg_device_refuses_audio">Устройството отказва да възпроизвежда звук. Рестартирайте устройството, за да го поправите.</string>
   <string name="msg_attestation_sign_in">YouTube спря това видео на всички клиенти, за да провери, че не сте бот. Влезте в профила си, за да го пуснете.</string>
+  <string name="msg_bot_check_vpn">YouTube спря това видео на всички клиенти, за да провери, че не сте бот. За да го пуснете, влезте в профила си или изключете VPN.</string>
   <string name="msg_protected_media">Това видео е защитено с DRM и не може да се възпроизведе в това приложение.</string>
   <string name="msg_refused_on_every_client">YouTube отказа това видео на всички изпробвани клиенти: %s. Опитайте отново по-късно.</string>
   <string name="msg_servers_unreachable">Сървърите на това видео не са достъпни от тази мрежа в момента. Нов опит…</string>
@@ -1020,6 +1023,7 @@
   <string name="sony_frame_drop_fix_desc">Поправяне на забавянията при Sony TV и някои други устройства. Забележка: възможни са проблеми със синхронизацията на звука.</string>
   <string name="audio_language">Език на аудиото</string>
     <string name="audio_voice_boost">Усилване на гласа</string>
+    <string name="video_ai_upscaled">Увеличено с ИИ</string>
   <string name="old_home_look">Стар вид на раздел Начало</string>
   <string name="hide_shorts_everywhere">Скрийте кратките видеа навсякъде</string>
   <string name="update_found">Актуализирай</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">Видеата, плейлистите, каналите и връзките, които автор слага по време на видео, за няколко секунди в горния ъгъл. Натиснете нагоре, за да изберете.</string>
     <string name="player_most_replayed">Графика на най-гледаното отново</string>
     <string name="player_most_replayed_desc">Графика над лентата за превъртане с частите от видеото, които хората гледат отново най-често, от YouTube. Популярните видеоклипове имат такава.</string>
+    <string name="player_auto_chapters">Автоматични глави</string>
+    <string name="player_auto_chapters_desc">Главите, които YouTube сам създава за видеоклипове, чийто автор не е добавил такива. Главите на автора се показват винаги.</string>
     <string name="add_remove_from_home_rows">Добавяне/премахване от Начало</string>
     <string name="add_channel_to_home">Добавяне на канала в Начало</string>
     <string name="remove_channel_from_home">Премахване на канала от Начало</string>

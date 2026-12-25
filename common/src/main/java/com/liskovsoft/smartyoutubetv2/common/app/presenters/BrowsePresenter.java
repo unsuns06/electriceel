@@ -35,9 +35,11 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.errors.PasswordError;
 import com.liskovsoft.smartyoutubetv2.common.app.models.errors.SignInError;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService.State;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.base.BasePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.VideoActionPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.ChannelUploadsMenuPresenter;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.HistoryRemover;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.SectionMenuPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.VideoMenuPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.VideoMenuPresenter.VideoMenuCallback;
@@ -49,6 +51,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.misc.AppDataSourceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.BlockedChannelResolver;
 import com.liskovsoft.smartyoutubetv2.common.misc.BrowseProcessorManager;
+import com.liskovsoft.smartyoutubetv2.common.misc.CardSelection;
 import com.liskovsoft.smartyoutubetv2.common.misc.DuplicateFilter;
 import com.liskovsoft.smartyoutubetv2.common.misc.HiddenVideoResolver;
 import com.liskovsoft.smartyoutubetv2.common.misc.HomeRowOrderer;
@@ -74,6 +77,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.ErrorMessages;
 import com.liskovsoft.youtubeapi.service.YouTubeMediaItemService;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -91,6 +95,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 
@@ -114,6 +119,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private final AppDataSourceManager mDataSourcePresenter;
     private final BrowseProcessorManager mBrowseProcessor;
     private final List<Disposable> mActions;
+    // What AiSList still looks up for the cards of the section shown (see HiddenVideoResolver.resolveGroups)
+    private final CompositeDisposable mLateLookups = new CompositeDisposable();
     // The rows added to Home in its last load: they're not YouTube's (see HomeRowsData, cleared as Home loads)
     private final Map<MediaGroup, Row> mAddedHomeRows = Collections.synchronizedMap(new IdentityHashMap<>());
     // The rows of channels of the last load of Home, with the channel: their cards don't name it (see findAddedHomeRowChannelId)
@@ -146,6 +153,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     // (see onBlockedChannelsFound)
     private List<Video> mBlockedChannels;
     private long mLastUpdateTimeMs = -1;
+    // The cards of the grid of the section shown, all its pages (see updateVideoGrid), not the results of a search of it
+    private WeakReference<VideoGroup> mGridGroup = new WeakReference<>(null);
     // The search of the section shown, History, Subscriptions, Watch later or My videos (see searchSection): the query whose results are
     // shown in place of its cards, null while its cards are
     private String mSearchQuery;
@@ -153,6 +162,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private Video mSearchVideo;
     // Apart from the loads of the section: a search that finds nothing leaves the section as it is
     private Disposable mSearchAction;
+    // As mLateLookups, for the pages it read: also of the ones read before, whose videos the next search may show
+    private final CompositeDisposable mSearchLateLookups = new CompositeDisposable();
     // The pages of the section read by its searches, while it's shown (see SectionSearch), and the section's id
     private SectionSearch mSectionSearch;
     private int mSectionSearchId = -1;
@@ -862,6 +873,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         super.onViewDestroyed();
         disposeActions();
         RxHelper.disposeActions(mSearchAction);
+        mSearchLateLookups.clear();
+        CardSelection.instance().end();
         saveSelectedItems();
     }
 
@@ -888,6 +901,12 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
+        // Checked or unchecked, not opened (see chooseHistoryItems)
+        if (CardSelection.instance().isActive()) {
+            CardSelection.instance().toggle(item);
+            return;
+        }
+
         // Check that channels new look enabled and we're on the first columnAdd commentMore actions
         if (belongsToChannelUploadsMultiGrid(item)) {
             if (getMainUIData().isUploadsAutoLoadEnabled()) {
@@ -906,6 +925,11 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
+        if (CardSelection.instance().isActive()) {
+            showChosenHistoryItemsMenu();
+            return;
+        }
+
         if (belongsToChannelUploads(item)) { // We need to be sure we exactly on Channels section
             ChannelUploadsMenuPresenter.instance(getContext()).showMenu(item, (videoItem, action) -> {
                 if (action == VideoMenuCallback.ACTION_UNSUBSCRIBE) { // works with any uploads section look
@@ -914,26 +938,138 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
                 }
             });
         } else {
-            VideoMenuPresenter.instance(getContext()).showMenu(item, (videoItem, action) -> {
-                if (action == VideoMenuCallback.ACTION_REMOVE || action == VideoMenuCallback.ACTION_HIDE ||
-                    action == VideoMenuCallback.ACTION_REMOVE_FROM_PLAYLIST ||
-                    (action == VideoMenuCallback.ACTION_REMOVE_FROM_QUEUE && isPlaybackQueueSection())) {
-                    removeItem(videoItem);
+            // Held while the menu is open: the section can be loaded again before YouTube answers (see removeHistoryItems)
+            VideoGroup group = item != null ? item.getGroup() : null;
 
-                    // Out of Watch later: a search finds it no more (see readPlaylist)
-                    if (action == VideoMenuCallback.ACTION_REMOVE_FROM_PLAYLIST && isWatchLaterSection() && mPlaylistVideos != null) {
-                        mPlaylistVideos.remove(videoItem.videoId);
-                    }
-                } else if (action == VideoMenuCallback.ACTION_UNSUBSCRIBE && isMultiGridChannelUploadsSection()) {
-                    removeItem(mCurrentVideo);
-                    VideoMenuPresenter.instance(getContext()).closeDialog();
-                } else if (action == VideoMenuCallback.ACTION_UNSUBSCRIBE && isSubscriptionsSection()) {
-                    removeItemAuthor(videoItem);
-                    VideoMenuPresenter.instance(getContext()).closeDialog();
-                } else if (action == VideoMenuCallback.ACTION_REMOVE_AUTHOR) {
-                    removeItemAuthor(videoItem);
+            VideoMenuPresenter.instance(getContext()).showMenu(item, new VideoMenuCallback() {
+                @Override
+                public void onItemAction(Video videoItem, int action) {
+                    onVideoMenuAction(videoItem, action);
+                }
+
+                @Override
+                public void onRemovedFromHistory(List<Video> videos) {
+                    removeHistoryItems(videos, group);
                 }
             });
+        }
+    }
+
+    private void onVideoMenuAction(Video videoItem, int action) {
+        if (action == VideoMenuCallback.ACTION_REMOVE || action == VideoMenuCallback.ACTION_HIDE ||
+            action == VideoMenuCallback.ACTION_REMOVE_FROM_PLAYLIST ||
+            (action == VideoMenuCallback.ACTION_REMOVE_FROM_QUEUE && isPlaybackQueueSection())) {
+            removeItem(videoItem);
+
+            // Out of Watch later: a search finds it no more (see readPlaylist)
+            if (action == VideoMenuCallback.ACTION_REMOVE_FROM_PLAYLIST && isWatchLaterSection() && mPlaylistVideos != null) {
+                mPlaylistVideos.remove(videoItem.videoId);
+            }
+        } else if (action == VideoMenuCallback.ACTION_UNSUBSCRIBE && isMultiGridChannelUploadsSection()) {
+            removeItem(mCurrentVideo);
+            VideoMenuPresenter.instance(getContext()).closeDialog();
+        } else if (action == VideoMenuCallback.ACTION_UNSUBSCRIBE && isSubscriptionsSection()) {
+            removeItemAuthor(videoItem);
+            VideoMenuPresenter.instance(getContext()).closeDialog();
+        } else if (action == VideoMenuCallback.ACTION_REMOVE_AUTHOR) {
+            removeItemAuthor(videoItem);
+        }
+    }
+
+    /**
+     * Remove several from history: the cards are chosen on the grid of History itself, its results of a search too (see CardSelection).
+     * OK checks a card rather than opens it, holding OK on any card has the button that removes the checked ones (see
+     * showChosenHistoryItemsMenu), and Back ends it (see onBack), as anything that loads the section again or leaves it does.
+     * @param video the first one chosen
+     */
+    public void chooseHistoryItems(Video video) {
+        VideoGroup group = video.getGroup(); // read once: a weak reference
+
+        if (group == null || getView() == null || !isHistorySection()) {
+            return;
+        }
+
+        CardSelection.instance().start(group, video);
+        MessageHelpers.showLongMessage(getContext(), R.string.remove_several_hint);
+    }
+
+    private void showChosenHistoryItemsMenu() {
+        List<Video> chosen = CardSelection.instance().getChosen();
+
+        // Nothing to remove yet: how to choose
+        if (chosen.isEmpty()) {
+            MessageHelpers.showLongMessage(getContext(), R.string.remove_several_hint);
+            return;
+        }
+
+        AppDialogPresenter dialog = AppDialogPresenter.instance(getContext());
+        dialog.appendSingleButton(UiOptionItem.from(
+                getContext().getResources().getQuantityString(R.plurals.remove_videos_from_history, chosen.size(), chosen.size()), option -> {
+                    dialog.closeDialog();
+                    removeChosenHistoryItems(chosen);
+                }));
+        dialog.appendSingleButton(UiOptionItem.from(getContext().getString(R.string.cancel_dialog), option -> {
+            dialog.closeDialog();
+            CardSelection.instance().end();
+        }));
+        dialog.showDialog(getContext().getString(R.string.remove_several_from_history));
+    }
+
+    private void removeChosenHistoryItems(List<Video> chosen) {
+        VideoGroup group = chosen.get(0).getGroup(); // held till YouTube answers (see removeHistoryItems)
+        CardSelection.instance().end();
+
+        if (getView() != null) {
+            getView().showProgressBar(true);
+        }
+
+        HistoryRemover.remove(getContext(), chosen, removed -> {
+            // Not the one of a load started meanwhile (e.g. of another section)
+            if (getView() != null && !hasPendingActions() && !RxHelper.isAnyActionRunning(mSearchAction)) {
+                getView().showProgressBar(false);
+            }
+
+            if (!removed.isEmpty()) {
+                removeHistoryItems(removed, group);
+            }
+        });
+    }
+
+    /**
+     * The videos removed from History (see HistoryRemover): out of the section, and of its searches. A grid left short gets its next
+     * page: the pages are read as the focus nears the last card, and there may be none left to focus.
+     * @param group the one of their cards when the menu was opened
+     */
+    private void removeHistoryItems(List<Video> videos, @Nullable VideoGroup group) {
+        if (mSectionSearch != null && mSectionSearchId == MediaGroup.TYPE_HISTORY) {
+            for (Video video : videos) {
+                mSectionSearch.remove(video.videoId);
+            }
+        }
+
+        BrowseSection section = group != null ? group.getSection() : null;
+
+        // Another section was opened meanwhile, which can have the same videos: theirs is loaded again when it's back
+        if (section != null && !isSection(section.getId())) {
+            return;
+        }
+
+        removeItems(videos);
+
+        // Only the grid they were in: a section loaded again meanwhile has its pages, the results of a search have none of their own
+        if (getView() == null || group == null || group != mGridGroup.get() || isSearchShown() || hasPendingActions()) {
+            return;
+        }
+
+        if (group.getNextPageKey() != null && MediaServiceManager.instance().shouldRefillGridGroup(getContext(), group)) {
+            continueGroup(group);
+
+            // As the section loaded again (see onBack): the page gets the focus the removed cards had
+            if (getView().isEmpty()) {
+                getView().focusOnContent();
+            }
+        } else if (getView().isEmpty() && !showLocalHistoryIfEmpty()) {
+            handleLoadError(null);
         }
     }
 
@@ -1299,7 +1435,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
                     Observable<MediaGroup> group = Observable.just(PlaylistSearch.toMediaGroup(found, MediaGroup.TYPE_WATCH_LATER));
 
                     return HiddenVideoResolver.resolveGroup(getContext(), VideoCategoryManager.instance(getContext()).resolveGroup(group),
-                            results.section).map(unused -> found);
+                            results.section, mSearchLateLookups).map(unused -> found);
                 })
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
@@ -1354,7 +1490,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
         // As the section's pages are (see updateVideoGrid): what hides some of their videos is known before they're matched
         mSearchAction = HiddenVideoResolver.resolveGroup(getContext(), VideoCategoryManager.instance(getContext()).resolveGroup(page),
-                        results.section)
+                        results.section, mSearchLateLookups)
                 .subscribe(
                         mediaGroup -> {
                             int from = sectionSearch.size();
@@ -1413,6 +1549,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             results.isShown = true;
             // The section's loads and next pages: their cards would go among the results
             disposeActions();
+            CardSelection.instance().end();
             getView().showProgressBar(false);
 
             VideoGroup clear = VideoGroup.from(results.section);
@@ -1472,9 +1609,15 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     /**
      * Back while the results of a search of the section are shown: the section again. Its grid selects the card selected before when
      * it's among the ones shown.
-     * @return true when they were
+     * @return true when they were, or cards were being chosen
      */
     public boolean onBack() {
+        // The cards being chosen first (see chooseHistoryItems): none is removed
+        if (CardSelection.instance().isActive()) {
+            CardSelection.instance().end();
+            return true;
+        }
+
         if (mSearchQuery == null) {
             // A search still running ends with the screen or the section
             if (RxHelper.isAnyActionRunning(mSearchAction)) {
@@ -1504,6 +1647,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
     private void resetSectionSearch() {
         RxHelper.disposeActions(mSearchAction);
+        mSearchLateLookups.clear();
         boolean isShown = mSearchQuery != null;
         mSearchQuery = null;
         mSearchVideo = null;
@@ -1525,6 +1669,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
     private void updateCurrentSection() {
         disposeActions();
+        // Its cards go
+        CardSelection.instance().end();
         // The section loaded again (shown again, refreshed, another account): the section, not the results of a search of it
         resetSectionSearch();
 
@@ -1694,7 +1840,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         // The rows of this load share it: a video is kept by the first row that has it
         DuplicateFilter duplicateFilter = DuplicatesData.instance(getContext()).isSectionEnabled(section.getId()) ? new DuplicateFilter() : null;
 
-        Disposable updateAction = HiddenVideoResolver.resolveGroups(getContext(), VideoCategoryManager.instance(getContext()).resolveGroups(groups), section)
+        Disposable updateAction = HiddenVideoResolver.resolveGroups(getContext(), VideoCategoryManager.instance(getContext()).resolveGroups(groups), section,
+                        mLateLookups)
                 // The rows that lost their videos to Hide content get the next ones before they're shown. Not the hidden ones: they're
                 // kept as they are (see isHiddenRow).
                 .concatMap(mediaGroups -> {
@@ -1875,6 +2022,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         VideoGroup baseGroup = VideoGroup.from(section, column);
         baseGroup.setAction(VideoGroup.ACTION_REPLACE);
         getView().updateSection(baseGroup);
+        mGridGroup = new WeakReference<>(baseGroup);
 
         if (group == null) {
             // No group. Maybe just clear.
@@ -1888,7 +2036,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         // isn't an empty section, the end of that reading is (see continueGroup)
         AtomicBoolean isReadOn = new AtomicBoolean();
 
-        Disposable updateAction = HiddenVideoResolver.resolveGroup(getContext(), VideoCategoryManager.instance(getContext()).resolveGroup(group), section)
+        Disposable updateAction = HiddenVideoResolver.resolveGroup(getContext(), VideoCategoryManager.instance(getContext()).resolveGroup(group), section,
+                        mLateLookups)
                 .subscribe(
                         mediaGroup -> {
                             if (getView() == null) {
@@ -2033,7 +2182,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         //}
 
         return HiddenVideoResolver.resolveGroup(getContext(),
-                VideoCategoryManager.instance(getContext()).resolveGroup(getContentService().continueGroupObserve(mediaGroup)), group.getSection());
+                VideoCategoryManager.instance(getContext()).resolveGroup(getContentService().continueGroupObserve(mediaGroup)), group.getSection(),
+                mLateLookups);
     }
 
     private void authCheck(boolean check, Runnable callback) {
@@ -2078,6 +2228,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
     private void disposeActions() {
         RxHelper.disposeActions(mActions);
+        // The section's cards go with them
+        mLateLookups.clear();
         Utils.removeCallbacks(mRefreshSection);
         mLastUpdateTimeMs = -1;
         mBrowseProcessor.dispose();
@@ -2550,6 +2702,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         }
 
         getView().updateSection(grid);
+        mGridGroup = new WeakReference<>(grid);
     }
 
     /**
@@ -2593,7 +2746,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
         for (State state : states) {
             if (isHistoryEmpty || state.timestamp > stateService.getSessionStartTimeMs()) {
-                videoGroup.add(0, state.video);
+                videoGroup.addLocal(state.video);
             }
         }
     }

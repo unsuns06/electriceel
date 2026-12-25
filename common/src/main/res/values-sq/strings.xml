@@ -212,8 +212,10 @@
   <string name="msg_live_head_switch">Serveri i transmetimit të drejtpërdrejtë nuk u përgjigj: %s. Po provohet një klient tjetër…</string>
   <string name="msg_live_head_wait">Transmetimi i drejtpërdrejtë nuk po dërgon video tani. Në pritje…</string>
   <string name="msg_live_no_rewind">Ky transmetim i drejtpërdrejtë nuk mund të kthehet pas</string>
-  <string name="msg_subtitles_original_for_video">Titrat e përkthyera nuk u ngarkuan, prandaj për këtë video shfaqen ato origjinale.</string>
+  <string name="msg_subtitles_original_for_video">Titrat e përkthyera nuk u ngarkuan: %s. Për këtë video shfaqen ato origjinale.</string>
   <string name="msg_subtitles_off_for_video">Titrat nuk u ngarkuan, prandaj për këtë video janë të çaktivizuara.</string>
+  <string name="msg_subtitles_off_for_video_reason">Titrat nuk u ngarkuan: %s. Për këtë video janë të çaktivizuara.</string>
+  <string name="msg_subtitle_translations_refused_network">Titrat e përkthyera refuzohen në këtë rrjet: %s. Në vend të tyre shfaqen titrat e vetë videos.</string>
   <string name="msg_client_fallback">%1$s nuk mund ta luajë këtë video. Po luhet me %2$s</string>
   <string name="msg_potoken_network_failure">poToken-i i YouTube nuk mund të krijohet: %s. Nuk do të provohet përsëri për një kohë</string>
   <string name="msg_no_media_retry">Ende asgjë për të luajtur. Provohet sërish pas 30 s</string>
@@ -372,6 +374,7 @@
   <string name="msg_player_error">Ndodhi një gabim i luajtësit %s. Po niset përsëri luajtja…</string>
   <string name="msg_device_refuses_audio">Pajisja refuzon të luajë zë. Rinisni pajisjen për ta rregulluar.</string>
   <string name="msg_attestation_sign_in">YouTube e ndaloi këtë video në të gjithë klientët për të kontrolluar që nuk je robot. Identifikohu për ta luajtur.</string>
+  <string name="msg_bot_check_vpn">YouTube e ndaloi këtë video në të gjithë klientët për të kontrolluar që nuk je robot. Për ta luajtur, identifikohu ose çaktivizo VPN-në.</string>
   <string name="msg_protected_media">Kjo video mbrohet me DRM dhe nuk mund të luhet në këtë aplikacion.</string>
   <string name="msg_refused_on_every_client">YouTube e refuzoi këtë video në të gjithë klientët e provuar: %s. Provo përsëri më vonë.</string>
   <string name="msg_servers_unreachable">Serverët e kësaj videoje nuk arrihen nga ky rrjet tani. Po provohet përsëri…</string>
@@ -1038,6 +1041,7 @@
   <string name="sony_frame_drop_fix_desc">Rregullo ngadalësimet në televizorët Sony dhe disa pajisje të tjera. Shënim: mund të ketë probleme me sinkronizimin e tingullit.</string>
   <string name="audio_language">Gjuha e tingullit</string>
     <string name="audio_voice_boost">Përforcim i zërit</string>
+    <string name="video_ai_upscaled">Zmadhuar me IA</string>
   <string name="old_home_look">Pamja e vjetër e seksionit Kryefaqe</string>
   <string name="old_channel_look">Pamja e vjetër e faqes Kanali</string>
   <string name="hide_shorts_everywhere">Fshih video të shkurtra kudo</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">Videot, listat, kanalet dhe lidhjet që një krijues vendos në mes të videos, të shfaqura disa sekonda në cepin e sipërm. Shtyp lart për të zgjedhur.</string>
     <string name="player_most_replayed">Grafiku i pjesëve më të rishikuara</string>
     <string name="player_most_replayed_desc">Një grafik mbi shiritin e kërkimit me pjesët e videos që njerëzit i rishikojnë më shumë, nga YouTube. Videot e njohura e kanë.</string>
+    <string name="player_auto_chapters">Kapituj automatikë</string>
+    <string name="player_auto_chapters_desc">Kapitujt që YouTube i krijon vetë për videot ku krijuesi nuk ka shtuar asnjë. Kapitujt e krijuesit shfaqen gjithmonë.</string>
     <string name="add_remove_from_home_rows">Shto/Hiq nga Kryefaqja</string>
     <string name="add_channel_to_home">Shto kanalin në Kryefaqe</string>
     <string name="remove_channel_from_home">Hiq kanalin nga Kryefaqja</string>

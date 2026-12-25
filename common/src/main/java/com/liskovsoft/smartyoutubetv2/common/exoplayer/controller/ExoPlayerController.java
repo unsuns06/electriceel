@@ -44,6 +44,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.LiveEdge;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.Connections;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.DecoderTypes;
+import com.liskovsoft.smartyoutubetv2.common.diagnostics.DeviceCapabilities;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.FormatAttempts;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.HeapContents;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.LastState;
@@ -69,6 +70,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.errors.LiveSegmentsGone;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.errors.TrackErrorFixer;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.CensoredWords.Range;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameDropCodecs;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameThinning;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameRateMeter;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameStepper;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.KeyframeResume;
@@ -76,6 +78,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.RangeMuter;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SentenceSubtitles;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.TunnelingFallback;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.VolumeBooster;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.DisplayLimit;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.ExoFormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackInfoFormatter2;
@@ -192,6 +195,10 @@ public class ExoPlayerController implements Player.EventListener {
      */
     private int mSurfaceLosses;
     private long mLastSurfaceLossMs = -1;
+    /**
+     * When it last came back after a loss, -1 for never since the source was prepared
+     */
+    private long mLastSurfaceBackMs = -1;
     private long mSurfaceLostAtMs = -1;
     /**
      * The video decoder's counters, from its enabling (see AnalyticsListener#onDecoderEnabled), and the frames dropped told of them so
@@ -325,6 +332,10 @@ public class ExoPlayerController implements Player.EventListener {
                 mSurfaceLostAtMs = nowMs;
                 mLastSurfaceLossMs = nowMs;
             } else if (hasSurface) {
+                if (!mHasSurface && mLastSurfaceLossMs >= 0) {
+                    mLastSurfaceBackMs = nowMs;
+                }
+
                 mSurfaceLostAtMs = -1;
             }
 
@@ -537,6 +548,11 @@ public class ExoPlayerController implements Player.EventListener {
     private boolean mIsEmbed;
 
     /**
+     * The source playing has no video the device decodes, and the listener was told (see PlayerEngineEventListener#onNoPlayableVideo)
+     */
+    private boolean mIsNoPlayableVideoTold;
+
+    /**
      * Of the embed player's controller, right after it's made
      */
     public void setEmbed(boolean isEmbed) {
@@ -576,6 +592,7 @@ public class ExoPlayerController implements Player.EventListener {
         VideoTrack.sIsAltPresetsEnabled = playerTweaksData.isAltPresetsEnabled();
         MediaTrack.setAvcOverVp9Preferred(playerTweaksData.isAvcOverVp9Preferred());
         TrackSelectorUtil.setVoiceBoostMark(context.getString(R.string.audio_voice_boost));
+        TrackSelectorUtil.setUpscaledMark(context.getString(R.string.video_ai_upscaled));
     }
 
     /**
@@ -668,8 +685,9 @@ public class ExoPlayerController implements Player.EventListener {
                 mEventListener.onLiveSegmentsGone(failure);
             } else if (PlayerFailure.TRACK_TEXT.equals(track) && isServerRefusal(responseCode)) {
                 // A fix when it happens, with its actions recorded (see ErrorFixerController#onSubtitleLoadError): ExoPlayer retries the
-                // subtitle every 5.4 s till a seek or a pick makes it fatal (EQ82C19S: 219 requests; 5BNBH1NN: 108, 5 reloads)
-                mEventListener.onSubtitleLoadError(failure, responseCode);
+                // subtitle every 5.4 s till a seek or a pick makes it fatal (EQ82C19S: 219 requests; 5BNBH1NN: 108, 5 reloads). With its
+                // URL: its server's host for the user (the failure keeps only its domain, see PlayerFailure#describeHost).
+                mEventListener.onSubtitleLoadError(failure, responseCode, uri);
             } else if ((responseCode == 401 || responseCode == 403) && !switched
                     && (PlayerFailure.TRACK_AUDIO.equals(track) || PlayerFailure.TRACK_VIDEO.equals(track))) {
                 // Final (see DashDefaultLoadErrorHandlingPolicy): the fix is picked now, its actions recorded, not once the buffer
@@ -777,6 +795,13 @@ public class ExoPlayerController implements Player.EventListener {
                 sample.inputBuffers = counters.inputBufferCount;
             }
 
+            if (mVideoRenderer != null) {
+                // Of the mode now: the auto frame rate switches it
+                sample.refreshRate = DeviceCapabilities.getRefreshRate(mContext);
+                mVideoRenderer.setRefreshRate(sample.refreshRate);
+                sample.newPictures = mVideoRenderer.getNewPictures();
+            }
+
             // For the failures recorded elsewhere and the fixes that depend on it (e.g. a long stall's, see ErrorFixerController)
             DebugInfoMediaCodecVideoRenderer renderer = mVideoRenderer;
             sample.videoBufferedAheadMs = getVideoBufferedAheadMs(renderer, sample.positionMs);
@@ -800,7 +825,9 @@ public class ExoPlayerController implements Player.EventListener {
             sample.isVideoRendered = FormatAttempts.isVideoRendered();
             checkSilentVideo(sample);
 
-            for (String kind : mHealth.onSample(sample)) {
+            List<String> kinds = mHealth.onSample(sample);
+
+            for (String kind : kinds) {
                 // A card's preview playing into no surface: nothing shows its picture, the user sees none of it, and no fix is made for
                 // it (see ErrorFixerController#onHealthFailure). 3DHY646B #1: a preview resumed at 0:05.3 after the user went back,
                 // its clock still for 5.2 s, recorded as a clock_crawl. The player's own screen with no surface is still told (MGVXCBXR:
@@ -833,6 +860,11 @@ public class ExoPlayerController implements Player.EventListener {
                 }
 
                 recordHealthFailure(kind, sample);
+            }
+
+            // Not over a failure's own fix
+            if (kinds.isEmpty()) {
+                maybeThinFrames(sample);
             }
 
             long soundBackMs = mHealth.takeSoundBackMs();
@@ -1052,6 +1084,14 @@ public class ExoPlayerController implements Player.EventListener {
             failure.detail("afterCatchUp", mHealth.isDropsAfterCatchUp());
             // The clock stood still in the drops' window: the device held, and the drops are its catch-up (CQ4YADYT #1)
             failure.detail("afterStillClock", mHealth.isDropsAfterStillClock(sample.nowMs));
+            // What the screen showed of it (see FrameThinning)
+            float newPictures = mHealth.getNewPicturesPerSecond();
+
+            if (newPictures >= 0 && sample.refreshRate > 0) {
+                failure.detail("newPicturesPerSecond", Math.round(newPictures * 10) / 10d);
+                failure.detail("refreshRate", Math.round(sample.refreshRate * 100) / 100d);
+            }
+
             // The device held in the drops' window, its main thread or all of it: the drops are its catch-up, not the codec's (see
             // ErrorFixerController#onHealthFailure, FrameDropCodecs). A82ZMX0Z #9-#12 and #15, MGVXCBXR #2-#3 and the Proeletronic
             // box's starts counted such bursts against their codec.
@@ -1103,6 +1143,11 @@ public class ExoPlayerController implements Player.EventListener {
                 mHealth.onDropsUnfixed();
             }
 
+            // Fewer of its frames decoded in the same play (see ErrorFixerController#applyFrameThinning): counted again from there
+            if (PlaybackHealth.KIND_FRAME_DROPS.equals(kind) && failure.getActions().contains("thin_frames:" + FrameThinning.getTarget())) {
+                mHealth.onFramesThinned(sample.nowMs);
+            }
+
             // Its decoder flushed: a freeze after it is reported again, its fix the engine's restart (see PlaybackHealth#onDecoderFlushed)
             if (PlaybackHealth.KIND_VIDEO_FROZEN.equals(kind) && failure.getActions().contains("flush_decoder")) {
                 mHealth.onDecoderFlushed();
@@ -1131,6 +1176,7 @@ public class ExoPlayerController implements Player.EventListener {
         if (mSurfaceLosses > 0) {
             failure.detail("surfaceLosses", mSurfaceLosses);
             failure.detail("surfaceLostAgoMs", Math.max(0, sample.nowMs - mLastSurfaceLossMs));
+            failure.detail("surfaceBackAgoMs", mLastSurfaceBackMs >= 0 ? Math.max(0, sample.nowMs - mLastSurfaceBackMs) : null);
         }
 
         failure.detail("sampleLateMs", sample.tickLateMs >= 0 ? sample.tickLateMs : null);
@@ -1141,8 +1187,8 @@ public class ExoPlayerController implements Player.EventListener {
     /**
      * The frame drops reported came with the device held in their window (see PlaybackHealth#getDropsWindow): a main-thread hold of
      * DROPS_HOLD_MS or more (see MainThreadHolds#addDetails, added to the failure before), a playback-thread hold of
-     * DROPS_PLAYBACK_HOLD_MS or more (see PlaybackThreadHolds#addDetails, added before too), a surface lost in the window, a sample late
-     * by a second or more, or the picture standing still (see PlaybackHealth#isDropsAtStillOrLate).
+     * DROPS_PLAYBACK_HOLD_MS or more (see PlaybackThreadHolds#addDetails, added before too), a surface lost or back in the window, a
+     * sample late by a second or more, or the picture standing still (see PlaybackHealth#isDropsAtStillOrLate).
      */
     private boolean isDropsAtHold(PlayerFailure failure, long nowMs) {
         if (mHealth.isDropsAtStillOrLate(nowMs)) {
@@ -1169,7 +1215,7 @@ public class ExoPlayerController implements Player.EventListener {
         // The surface was lost in the window: the decoder was handed another when it came back, and its frames caught up after.
         // MJVAAQGF #1: 46 of the window's 53 drops in its last 0.57 s at the end screen, the surface lost 2.7 s before the report; taken
         // for the codec's, the next AVC video was given the VP9 decoder (see MediaCodecRenderer#onInputFormatChanged).
-        if (mLastSurfaceLossMs >= 0 && nowMs - mLastSurfaceLossMs <= lookBackMs) {
+        if (isSurfaceChangedWithin(nowMs, lookBackMs)) {
             return true;
         }
 
@@ -1203,6 +1249,12 @@ public class ExoPlayerController implements Player.EventListener {
         if (!mHasPlayedSource) {
             mHasPlayedSource = true;
 
+            // Another player since a video at another speed starts at 1x and tells no change: the same speed picked in this one would be
+            // none (see PlaybackHealth#onSpeedChanged)
+            if (mPlayer != null) {
+                mHealth.onSpeedChanged(mPlayer.getPlaybackParameters().speed);
+            }
+
             // Prepared again past the start of the format, its seconds from here are a resume's (see PlaybackHealth#onStarted)
             if (!mHealth.onStarted(SystemClock.elapsedRealtime())) {
                 return;
@@ -1232,7 +1284,8 @@ public class ExoPlayerController implements Player.EventListener {
      * never counted, and #applySpeedCodec (ErrorFixerController) never went to the next size down. Not a start that held: a hold of the
      * audio clock (ZDE2XT95's SHIELD dropped 9-44 frames after each 496 ms one), of the main thread or a late sample (M9VD87Y0 #2's 40
      * frames after a 527 ms hold), a still picture, or a skip to a keyframe. Not a card's preview, nor tunneled (its frames aren't all
-     * counted). Of a whole 10 s only: one ended sooner by a format switch was of the format before.
+     * counted). Of a whole 10 s only: one ended sooner by a format switch was of the format before. Nor one whose speed changed in its
+     * 10 s: the decoder's catch-up after the change is in them (see PlaybackHealth#onSpeedChanged), and part of them at the speed before.
      */
     private void maybeAddSpeedDrops(PlaybackHealth.StartFrames frames) {
         float speed = PlaybackSpeed.get();
@@ -1241,7 +1294,8 @@ public class ExoPlayerController implements Player.EventListener {
 
         if (mIsEmbed || mPlayer == null || speed <= 1 || frames.videoId == null || !frames.isWhole() || VideoDecoderState.isTunneling()
                 || total <= 0 || frames.droppedFrames < START_SPEED_DROPS_MIN || frames.droppedFrames < START_SPEED_DROPS_RATIO * total
-                || frames.droppedToKeyframes > 0 || frames.longestFrozenMs >= DROPS_HOLD_MS || (audio != null && audio.holdReleases > 0)) {
+                || frames.droppedToKeyframes > 0 || frames.longestFrozenMs >= DROPS_HOLD_MS || (audio != null && audio.holdReleases > 0)
+                || mHealth.isSpeedChangedInPlay()) {
             return;
         }
 
@@ -1257,13 +1311,72 @@ public class ExoPlayerController implements Player.EventListener {
         String codec = format != null && format.codecs != null ? TrackSelectorUtil.codecNameShort(format.codecs) : null;
         int size = format != null ? Math.min(format.width, format.height) : -1;
 
-        if (codec == null || size <= 0 || format.frameRate <= 0) {
+        // Of one thinned, the drops are counted as they come, for what was decoded then (see #maybeThinFrames)
+        if (codec == null || size <= 0 || format.frameRate <= 0 || FrameThinning.isThinned(codec, format.frameRate, speed)) {
             return;
         }
 
         String kind = FrameDropCodecs.kindOf(codec, size, format.frameRate, speed);
         int videos = FrameDropCodecs.add(mContext, kind, frames.videoId);
         Log.d(TAG, "The start dropped %s of %s frames at %sx: %s, on %s videos", frames.droppedFrames, total, speed, kind, videos);
+    }
+
+    /**
+     * Faster than 1x, an AVC video drops frames in the last seconds, as few as #maybeAddSpeedDrops counts, the device not held, and the
+     * screen gets fewer new pictures than it would with fewer frames decoded: they are from now on (see FrameThinning#onDropped), in the
+     * player that plays, nothing reloaded. Under what a frame_drops report takes: a Sansui's AVC 1080p50 at 1.5x dropped 9-19 % of its
+     * first 10 s and got no fix (M9VD87Y0, 1FYC7KC1). The report's own fix does the same (see ErrorFixerController#applyFrameThinning).
+     * Not a card's preview, nor tunneled (its frames aren't all counted).
+     */
+    @VisibleForTesting
+    void maybeThinFrames(PlaybackHealth.Sample sample) {
+        float speed = PlaybackSpeed.get();
+        Format format = mPlayer != null ? mPlayer.getVideoFormat() : null;
+        String videoId = sample.videoId;
+
+        if (mIsEmbed || format == null || videoId == null || !sample.isPlaying || VideoDecoderState.isTunneling() || FrameThinning.isSpent()
+                || !mHealth.isDropping(START_SPEED_DROPS_MIN, START_SPEED_DROPS_RATIO) || mHealth.isDropsOneSkip()) {
+            return;
+        }
+
+        String codec = format.codecs != null ? TrackSelectorUtil.codecNameShort(format.codecs) : null;
+        int size = Math.min(format.width, format.height);
+
+        if (size <= 0 || !FrameThinning.canThin(codec, format.frameRate, speed) || TrackSelectorUtil.isFrameRateBeyondDecoder(format)
+                || isHeldInDropsWindow(sample.nowMs)) {
+            return;
+        }
+
+        float newPictures = mHealth.getNewPicturesPerSecond();
+        int target = FrameThinning.onDropped(mContext, videoId, codec, size, format.frameRate, speed, newPictures, sample.refreshRate);
+
+        if (target > 0) {
+            Log.d(TAG, "%sp%s at %sx, %s new pictures a second: %s frames a second decoded from now on", size, format.frameRate, speed,
+                    newPictures, target);
+            mHealth.onFramesThinned(sample.nowMs);
+        }
+    }
+
+    /**
+     * As #isDropsAtHold, of drops with no failure: the device was held in their window, or just before it
+     */
+    private boolean isHeldInDropsWindow(long nowMs) {
+        long lookBackMs = mHealth.getDropsWindowMs(nowMs) + START_HOLD_LOOKBACK_MS;
+
+        return mHealth.isDropsAtStillOrLate(nowMs) || mHealth.getLongestLateMs(nowMs) >= DROPS_HOLD_MS
+                || isSurfaceChangedWithin(nowMs, lookBackMs)
+                || MainThreadHolds.getLongestHoldSince(nowMs - lookBackMs) >= DROPS_HOLD_MS
+                || PlaybackThreadHolds.getLongestHoldMs(lookBackMs) >= DROPS_PLAYBACK_HOLD_MS;
+    }
+
+    /**
+     * The surface was lost in the last ms given, or came back in them, however long before it was lost: the decoder begins at the keyframe
+     * before the position then, and drops its way up to it. JHX5G8QQ #1: 199 of 247 frames dropped in the 2 s after the picture came
+     * back from 12.2 s behind another screen.
+     */
+    private boolean isSurfaceChangedWithin(long nowMs, long withinMs) {
+        return mLastSurfaceLossMs >= 0 && nowMs - mLastSurfaceLossMs <= withinMs
+                || mLastSurfaceBackMs >= 0 && nowMs - mLastSurfaceBackMs <= withinMs;
     }
 
     private static JSONArray toJson(List<long[]> rows) {
@@ -1366,6 +1479,7 @@ public class ExoPlayerController implements Player.EventListener {
 
         mTrackSelectorManager.setMergedSource(mediaSource instanceof MergingMediaSource);
         mTrackSelectorManager.invalidate();
+        mIsNoPlayableVideoTold = false;
         mOnSourceChanged = true;
         Video video = getVideo();
         // Each controller's part, of those that take long (see PlaybackPresenter#onSourceChanged)
@@ -1384,6 +1498,7 @@ public class ExoPlayerController implements Player.EventListener {
         // Of this source: one gone now is still told (see #addSamplingDetails)
         mSurfaceLosses = 0;
         mLastSurfaceLossMs = -1;
+        mLastSurfaceBackMs = -1;
         // A play of its own: whether the video is known silent is read again (see #checkSilentVideo)
         mSoundVideoId = null;
         mHasPlayedSource = false;
@@ -2092,6 +2207,13 @@ public class ExoPlayerController implements Player.EventListener {
     public boolean hasHiddenHdrFormats() {
         return mTrackSelectorManager.hasHiddenHdrFormats();
     }
+
+    /**
+     * See PlayerEngine#setDisplayLimit
+     */
+    public void setDisplayLimit(@Nullable DisplayLimit limit) {
+        mTrackSelectorManager.setDisplayLimit(limit);
+    }
     
     public List<FormatItem> getAudioFormats() {
         return ExoFormatItem.from(mTrackSelectorManager.getAudioTracks());
@@ -2116,6 +2238,7 @@ public class ExoPlayerController implements Player.EventListener {
 
                 if (rendererIndex == TrackSelectorManager.RENDERER_INDEX_VIDEO || rendererIndex == TrackSelectorManager.RENDERER_INDEX_AUDIO) {
                     mHealth.onFormatSwitched(rendererIndex == TrackSelectorManager.RENDERER_INDEX_VIDEO);
+                    FormatAttempts.onFormatPicked();
                 }
             }
         }
@@ -2237,6 +2360,12 @@ public class ExoPlayerController implements Player.EventListener {
         }
         
         setQualityInfo(mTrackFormatter.getQualityLabel());
+
+        // Once a source: its tracks change again with a pick (e.g. of the subtitles)
+        if (!mIsNoPlayableVideoTold && mTrackSelectorManager.hasNoPlayableVideo()) {
+            mIsNoPlayableVideoTold = true;
+            mEventListener.onNoPlayableVideo(mTrackSelectorManager.hasLockedVideoFormats());
+        }
 
         // Manage audio focus. E.g. use Spotify when audio is disabled. (NOT NEEDED!!!)
         //MediaTrack audioTrack = mTrackSelectorManager.getAudioTrack();

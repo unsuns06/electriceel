@@ -32,19 +32,24 @@ import java.util.regex.Pattern;
  * QERERR7C: AV1 720p dropped at 2x ("av1 720p120"), and the next run went straight to AV1 1440p at 2x ("av1 1440p120", no history),
  * 45,214 frames dropped.
  * <p>
+ * An AVC video thinned for the speed is a codec of its own for each number of frames decoded, at the rate all of them would be, e.g.
+ * "avc/60 1080p120", and one that left the screen short of new pictures is another too, "vp9/short 1080p120" (see FrameThinning).
+ * <p>
  * Not the drops of a device that held (its main thread, a late sample, a still picture, see ErrorFixerController#onHealthFailure): a
  * start's burst at a 0.5-1.1 s hold put VP9 and AVC 720p60 here on the Proeletronic box and the HKC (A82ZMX0Z #9-#12, #15), AVC 1080p25
  * and 720p30 on the Skyworth (MGVXCBXR #2, #3), and, most likely from such a burst, a VP9 720p kind of 30 fps or less sent the
  * Proeletronic's 720p60 to AVC 720p30 over VP9 720p30 (H39TZ5YD #1, EQ82C19S #2, #3).
  */
 public final class FrameDropCodecs {
-    private static final String PREFS = "frame_drop_kinds";
+    private static final String PREFS = "frame_drop_counts";
     /**
      * Cleared once (see #getPrefs). Of the apps that kept the kinds by the video's own frame rate, whatever the speed (see above): what
      * they kept isn't known to be of 1x. Of the apps that counted the drops of a device that held (see above): what they kept is mostly
-     * those, kept 30 days, and a codec a start's burst put here would have been left on its next drops.
+     * those, kept 30 days, and a codec a start's burst put here would have been left on its next drops. Of the apps that counted the drops
+     * of a playback-thread hold and of a surface that was lost or came back: JHX5G8QQ #2's put AVC 720p30 here, which plays there with no
+     * trouble, and #5's 1080p60 went to 720p30, not 720p60, for one such count.
      */
-    private static final String[] OLD_PREFS = {"frame_drop_codecs", "frame_drop_rates"};
+    private static final String[] OLD_PREFS = {"frame_drop_codecs", "frame_drop_rates", "frame_drop_kinds"};
     private static boolean sIsOldCleared;
     @VisibleForTesting
     static final long KEEP_MS = 30L * 24 * 60 * 60 * 1_000;
@@ -54,10 +59,10 @@ public final class FrameDropCodecs {
     @VisibleForTesting
     static final int MAX_VIDEOS = 4;
     /**
-     * The kinds kept, the one that dropped frames longest ago going first
+     * The kinds kept, the one that dropped frames longest ago going first. An AVC one may have four at a speed (see FrameThinning).
      */
     @VisibleForTesting
-    static final int MAX_KINDS = 16;
+    static final int MAX_KINDS = 32;
     @VisibleForTesting
     static Clock sClock = System::currentTimeMillis;
     /**

@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">Server živého přenosu neodpověděl: %s. Zkouší se jiný klient…</string>
     <string name="msg_live_head_wait">Živý přenos teď neposílá obraz. Čekám…</string>
     <string name="msg_live_no_rewind">Tento živý přenos nelze přetočit zpět</string>
-    <string name="msg_subtitles_original_for_video">Přeložené titulky se nenačetly, proto se u tohoto videa zobrazují původní.</string>
+    <string name="msg_subtitles_original_for_video">Přeložené titulky se nenačetly: %s. U tohoto videa se zobrazují původní.</string>
     <string name="msg_subtitles_off_for_video">Titulky se nenačetly, proto jsou u tohoto videa vypnuté.</string>
+    <string name="msg_subtitles_off_for_video_reason">Titulky se nenačetly: %s. U tohoto videa jsou vypnuté.</string>
+    <string name="msg_subtitle_translations_refused_network">Přeložené titulky jsou v této síti odmítány: %s. Místo nich se zobrazují vlastní titulky videa.</string>
     <string name="msg_client_fallback">%1$s toto video nepřehraje. Přehrávám přes %2$s</string>
     <string name="msg_potoken_network_failure">Nelze vytvořit poToken YouTube: %s. Chvíli se to nebude zkoušet znovu</string>
     <string name="msg_no_media_retry">Zatím není co přehrát. Nový pokus za 30 s</string>
@@ -382,6 +384,7 @@
     <string name="msg_player_error">Došlo k chybě přehrávače %s. Restartuji přehrávání…</string>
     <string name="msg_device_refuses_audio">Zařízení odmítá přehrávat zvuk. Opravíte to restartováním zařízení.</string>
     <string name="msg_attestation_sign_in">YouTube zastavil toto video na všech klientech, aby ověřil, že nejste bot. Přihlaste se, abyste ho přehráli.</string>
+    <string name="msg_bot_check_vpn">YouTube zastavil toto video na všech klientech, aby ověřil, že nejste bot. Abyste ho přehráli, přihlaste se nebo vypněte VPN.</string>
     <string name="msg_protected_media">Toto video je chráněno pomocí DRM a v této aplikaci ho nelze přehrát.</string>
     <string name="msg_refused_on_every_client">YouTube toto video odmítl na všech vyzkoušených klientech: %s. Zkuste to později.</string>
     <string name="msg_servers_unreachable">Servery tohoto videa jsou teď z této sítě nedostupné. Zkouším znovu…</string>
@@ -1082,6 +1085,7 @@
     <string name="sony_frame_drop_fix_desc">Opravuje záseky na televizích Sony a jiných zařízeních. Pozor: mohou nastat problémy se synchronizací audia</string>
     <string name="audio_language">Jazyk zvuku</string>
     <string name="audio_voice_boost">Zesílení hlasu</string>
+    <string name="video_ai_upscaled">Zvětšeno pomocí AI</string>
     <string name="old_home_look">Původní vzhled sekce Domů</string>
     <string name="old_channel_look">Původní vzhled stránky Kanálu</string>
     <string name="hide_shorts_everywhere">Skrýt Shorts ze všech sekcí</string>
@@ -1523,6 +1527,8 @@
     <string name="player_info_cards_desc">Videa, playlisty, kanály a odkazy, které autor vloží do videa, na pár sekund v horním rohu. Stiskněte nahoru a jeden vyberte.</string>
     <string name="player_most_replayed">Graf nejčastěji přehrávaných částí</string>
     <string name="player_most_replayed_desc">Graf nad posuvníkem s částmi videa, které si lidé nejčastěji pouštějí znovu, z YouTube. Mají ho oblíbená videa.</string>
+    <string name="player_auto_chapters">Automatické kapitoly</string>
+    <string name="player_auto_chapters_desc">Kapitoly, které YouTube sám vytváří u videí, k nimž je autor nepřidal. Kapitoly od autora se zobrazují vždy.</string>
     <string name="add_remove_from_home_rows">Přidat/Odebrat ze sekce Domů</string>
     <string name="add_channel_to_home">Přidat kanál na Domů</string>
     <string name="remove_channel_from_home">Odebrat kanál z Domů</string>

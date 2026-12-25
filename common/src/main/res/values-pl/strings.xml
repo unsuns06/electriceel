@@ -212,8 +212,10 @@
   <string name="msg_live_head_switch">Serwer transmisji na żywo nie odpowiedział: %s. Próba z innym klientem…</string>
   <string name="msg_live_head_wait">Transmisja na żywo nie wysyła teraz obrazu. Czekam…</string>
   <string name="msg_live_no_rewind">Tej transmisji na żywo nie można przewinąć do tyłu</string>
-  <string name="msg_subtitles_original_for_video">Przetłumaczone napisy się nie wczytały, więc dla tego filmu pokazane są oryginalne.</string>
+  <string name="msg_subtitles_original_for_video">Przetłumaczone napisy się nie wczytały: %s. Dla tego filmu pokazane są oryginalne.</string>
   <string name="msg_subtitles_off_for_video">Napisy się nie wczytały, więc dla tego filmu są wyłączone.</string>
+  <string name="msg_subtitles_off_for_video_reason">Napisy się nie wczytały: %s. Dla tego filmu są wyłączone.</string>
+  <string name="msg_subtitle_translations_refused_network">Przetłumaczone napisy są odrzucane w tej sieci: %s. Zamiast nich pokazywane są własne napisy filmu.</string>
   <string name="msg_client_fallback">%1$s nie może odtworzyć tego filmu. Odtwarzam przez %2$s</string>
   <string name="msg_potoken_network_failure">Nie można utworzyć poTokena YouTube: %s. Przez jakiś czas nie będzie ponownej próby</string>
   <string name="msg_no_media_retry">Na razie nie ma czego odtworzyć. Ponowna próba za 30 s</string>
@@ -376,6 +378,7 @@
   <string name="msg_player_error">Wystąpił błąd odtwarzacza %s. Wznawiam odtwarzanie…</string>
   <string name="msg_device_refuses_audio">Urządzenie odmawia odtwarzania dźwięku. Uruchom ponownie urządzenie, aby to naprawić.</string>
   <string name="msg_attestation_sign_in">YouTube zatrzymał ten film na wszystkich klientach, by sprawdzić, czy nie jesteś botem. Zaloguj się, aby go odtworzyć.</string>
+  <string name="msg_bot_check_vpn">YouTube zatrzymał ten film na wszystkich klientach, by sprawdzić, czy nie jesteś botem. Aby go odtworzyć, zaloguj się lub wyłącz VPN.</string>
   <string name="msg_protected_media">Ten film jest chroniony przez DRM i nie można go odtworzyć w tej aplikacji.</string>
   <string name="msg_refused_on_every_client">YouTube odrzucił ten film na wszystkich wypróbowanych klientach: %s. Spróbuj ponownie później.</string>
   <string name="msg_servers_unreachable">Serwery tego filmu są teraz nieosiągalne z tej sieci. Ponawianie…</string>
@@ -1056,6 +1059,7 @@
   <string name="sony_frame_drop_fix_desc">Poprawka opóźnień na telewizorach Sony i niektórych innych urządzeniach. UWAGA: możliwe problemy z synchronizacją audio</string>
   <string name="audio_language">Język audio</string>
     <string name="audio_voice_boost">Wzmocnienie głosu</string>
+    <string name="video_ai_upscaled">Skalowanie AI</string>
   <string name="old_home_look">Poprzedni wygląd sekcji Główna</string>
   <string name="old_channel_look">Poprzedni wygląd sekcji Kanały</string>
   <string name="hide_shorts_everywhere">Ukryj Shorts we wszystkich sekcjach</string>
@@ -1523,6 +1527,8 @@
     <string name="player_info_cards_desc">Filmy, playlisty, kanały i linki, które twórca dodaje w trakcie filmu, przez kilka sekund w górnym rogu. Naciśnij w górę, aby wybrać.</string>
     <string name="player_most_replayed">Wykres najczęściej oglądanych ponownie</string>
     <string name="player_most_replayed_desc">Wykres nad paskiem przewijania z fragmentami filmu, które ludzie najczęściej oglądają ponownie, z YouTube. Mają go popularne filmy.</string>
+    <string name="player_auto_chapters">Automatyczne rozdziały</string>
+    <string name="player_auto_chapters_desc">Rozdziały, które YouTube sam tworzy dla filmów, do których twórca ich nie dodał. Rozdziały twórcy są zawsze widoczne.</string>
     <string name="add_remove_from_home_rows">Dodaj/Usuń ze strony głównej</string>
     <string name="add_channel_to_home">Dodaj kanał do Strony głównej</string>
     <string name="remove_channel_from_home">Usuń kanał ze Strony głównej</string>

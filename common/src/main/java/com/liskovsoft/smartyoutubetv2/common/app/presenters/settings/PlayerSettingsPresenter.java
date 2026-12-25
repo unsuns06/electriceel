@@ -19,6 +19,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.TunnelingFallback;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorUtil;
 import com.liskovsoft.smartyoutubetv2.common.misc.Skins;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoCategoryManager;
+import com.liskovsoft.smartyoutubetv2.common.prefs.AutoChaptersData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.EndScreenData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.InfoCardData;
@@ -289,6 +290,13 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 option -> mostReplayedData.setShowEnabled(option.isSelected()),
                 mostReplayedData.isShowEnabled()));
 
+        // Taken by the next video
+        AutoChaptersData autoChaptersData = AutoChaptersData.instance(getContext());
+        options.add(UiOptionItem.from(getContext().getString(R.string.player_auto_chapters),
+                getContext().getString(R.string.player_auto_chapters_desc),
+                option -> autoChaptersData.setShowEnabled(option.isSelected()),
+                autoChaptersData.isShowEnabled()));
+
         settingsPresenter.appendToggleCategory(getContext().getString(R.string.settings_show_options), options);
     }
 
@@ -467,6 +475,12 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                     mPlayerTweaksData.setDashUrlStreamsForced(option.isSelected());
                 },
                 mPlayerTweaksData.isDashUrlStreamsForced()));
+
+        // Off by default: the clients that give DASH (e.g. VISIONOS) fail more often than TV, whose live streams are SABR's
+        options.add(UiOptionItem.from(getContext().getString(R.string.prefer_dash_live_streams),
+                getContext().getString(R.string.prefer_dash_live_streams_desc),
+                option -> mMediaServiceData.setLiveDashPreferred(option.isSelected()),
+                mMediaServiceData.isLiveDashPreferred()));
 
         options.add(UiOptionItem.from(getContext().getString(R.string.fix_empty_subs_and_channels),
                 option -> mMediaServiceData.setLegacyUIEnabled(option.isSelected()),
@@ -739,6 +753,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 PlayerTweaksData.PLAYER_BUTTON_AFR,
                 PlayerTweaksData.PLAYER_BUTTON_SOUND_OFF,
                 PlayerTweaksData.PLAYER_BUTTON_AUDIO_ONLY,
+                PlayerTweaksData.PLAYER_BUTTON_STREAM_TYPE,
                 PlayerTweaksData.PLAYER_BUTTON_VIDEO_ROTATE,
                 PlayerTweaksData.PLAYER_BUTTON_VIDEO_FLIP,
                 PlayerTweaksData.PLAYER_BUTTON_CHAT,

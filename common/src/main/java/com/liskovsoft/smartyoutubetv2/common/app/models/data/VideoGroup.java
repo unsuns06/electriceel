@@ -86,10 +86,14 @@ public class VideoGroup {
     private Boolean mKind;
     // Left out as a video of a row above (see DuplicateFilter): decided once, when it's added
     private final Set<Video> mDuplicates = Collections.newSetFromMap(new IdentityHashMap<>());
+    // The videos watched here put on top of the account's History (see addLocal)
+    private final Set<Video> mLocalVideos = Collections.newSetFromMap(new IdentityHashMap<>());
     // The videos the service left out of the pages that didn't give them (see MediaGroup.getAllMediaItems)
     private int mServiceHiddenCount;
     // The lookups the filters had when the group was made (see HiddenVideoResolver.getLookups), -1 when unknown
     private int mLookups = -1;
+    // What AiSList looked up late was applied this many times when the group was made or filtered again (see refilterIfMissed)
+    private int mLateApplyCount = HiddenVideoResolver.getLateApplyCount();
     // The first row of the section's load: VideoCategoryManager keeps its single video (see isCategoryRowHidden)
     private boolean mIsTopRow;
     // What the whole row is about (see MediaGroup.getTopic), from its first page
@@ -640,6 +644,7 @@ public class VideoGroup {
             return null;
         }
 
+        mLateApplyCount = HiddenVideoResolver.getLateApplyCount();
         Set<Video> shown = Collections.newSetFromMap(new IdentityHashMap<>());
         shown.addAll(mVideos);
         Set<Video> marksChanged = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -688,6 +693,16 @@ public class VideoGroup {
         }
 
         return marksChanged;
+    }
+
+    /**
+     * Before the group is shown: what AiSList looked up late (see HiddenVideoResolver) was applied to the cards shown after the group was
+     * made (e.g. the rows of Home, held while they're filled, see GroupFiller), so not to its cards. Nothing would look at them again.
+     */
+    public void refilterIfMissed() {
+        if (mAllVideos != null && mLateApplyCount != HiddenVideoResolver.getLateApplyCount()) {
+            refilter(null);
+        }
     }
 
     /**
@@ -895,6 +910,21 @@ public class VideoGroup {
     }
 
     /**
+     * A video watched here, on top of the account's History (see BrowsePresenter.appendLocalHistory)
+     */
+    public synchronized void addLocal(Video video) {
+        mLocalVideos.add(video);
+        add(0, video);
+    }
+
+    /**
+     * Watched here, not one of the account's (see addLocal): its media item is the one of where it was played from
+     */
+    public synchronized boolean isLocal(Video video) {
+        return mLocalVideos.contains(video);
+    }
+
+    /**
      * Keep remote completion when an older local playback position exists.
      */
     private static void syncWithApp(Video video) {
@@ -1089,8 +1119,9 @@ public class VideoGroup {
         }
 
         if (isAiSListEnabled && video.channelHandle == null) {
-            // Most TV cards have only the channel name, a collaboration the names of its channels. The handles are looked up
-            // by a video before the group is created (see HiddenVideoResolver). A channel card has no video: its name was seen on one.
+            // Most TV cards have only the channel name, a collaboration the names of its channels. The handles are looked up by a video
+            // before the group is created (see HiddenVideoResolver), or after when that takes long: the filters are applied again then
+            // (see AiSListLookups). A channel card has no video: its name was seen on one.
             video.channelHandle = manager.getCachedHandle(AiSListManager.getLookupKey(video), section);
         }
 

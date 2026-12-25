@@ -215,8 +215,10 @@
   <string name="msg_live_head_switch">Server live stream tidak menjawab: %s. Mencoba klien lain…</string>
   <string name="msg_live_head_wait">Siaran langsung sedang tidak mengirim video. Menunggu…</string>
   <string name="msg_live_no_rewind">Siaran langsung ini tidak bisa diputar mundur</string>
-  <string name="msg_subtitles_original_for_video">Subtitle terjemahan tidak termuat, jadi subtitle asli ditampilkan untuk video ini.</string>
+  <string name="msg_subtitles_original_for_video">Subtitle terjemahan tidak termuat: %s. Subtitle asli ditampilkan untuk video ini.</string>
   <string name="msg_subtitles_off_for_video">Subtitle tidak termuat, jadi dimatikan untuk video ini.</string>
+  <string name="msg_subtitles_off_for_video_reason">Subtitle tidak termuat: %s. Subtitle dimatikan untuk video ini.</string>
+  <string name="msg_subtitle_translations_refused_network">Subtitle terjemahan ditolak di jaringan ini: %s. Subtitle bawaan video ditampilkan sebagai gantinya.</string>
   <string name="msg_client_fallback">%1$s tidak bisa memutar video ini. Memutarnya dengan %2$s</string>
   <string name="msg_potoken_network_failure">Tidak dapat membuat poToken YouTube: %s. Tidak dicoba lagi untuk sementara</string>
   <string name="msg_no_media_retry">Belum ada yang bisa diputar. Mencoba lagi dalam 30 dtk</string>
@@ -372,6 +374,7 @@
   <string name="msg_player_error">Terjadi eror pemutar %s. Memulai ulang pemutaran…</string>
   <string name="msg_device_refuses_audio">Perangkat menolak memutar suara. Mulai ulang perangkat untuk memperbaikinya.</string>
   <string name="msg_attestation_sign_in">YouTube menghentikan video ini di semua klien untuk memeriksa bahwa Anda bukan bot. Masuk untuk memutarnya.</string>
+  <string name="msg_bot_check_vpn">YouTube menghentikan video ini di semua klien untuk memeriksa bahwa Anda bukan bot. Untuk memutarnya, masuk atau matikan VPN.</string>
   <string name="msg_protected_media">Video ini dilindungi DRM dan tidak dapat diputar di aplikasi ini.</string>
   <string name="msg_refused_on_every_client">YouTube menolak video ini di semua klien yang dicoba: %s. Coba lagi nanti.</string>
   <string name="msg_servers_unreachable">Server video ini sedang tidak dapat dijangkau dari jaringan ini. Mencoba lagi…</string>
@@ -1027,6 +1030,7 @@
   <string name="sony_frame_drop_fix_desc">Memperbaiki lag pada TV Sony dan beberapa perangkat lain. Catatan: kemungkinan masalah dengan sinkronisasi suara.</string>
   <string name="audio_language">Bahasa suara</string>
     <string name="audio_voice_boost">Penguat suara</string>
+    <string name="video_ai_upscaled">Ditingkatkan AI</string>
   <string name="old_home_look">Tampilan lama bagian Beranda</string>
   <string name="old_channel_look">tampilan lama halaman Channel</string>
   <string name="hide_shorts_everywhere">Sembunyikan Shorts di mana saja</string>
@@ -1451,6 +1455,8 @@
     <string name="player_info_cards_desc">Video, playlist, channel, dan tautan yang dipasang kreator di tengah video, tampil beberapa detik di sudut atas. Tekan atas untuk memilih.</string>
     <string name="player_most_replayed">Grafik paling sering diputar ulang</string>
     <string name="player_most_replayed_desc">Grafik di atas bilah pencarian berisi bagian video yang paling sering ditonton ulang, dari YouTube. Video populer memilikinya.</string>
+    <string name="player_auto_chapters">Chapter otomatis</string>
+    <string name="player_auto_chapters_desc">Chapter yang dibuat sendiri oleh YouTube untuk video yang tidak diberi chapter oleh kreatornya. Chapter dari kreator selalu ditampilkan.</string>
     <string name="add_remove_from_home_rows">Tambah/Hapus dari Beranda</string>
     <string name="add_channel_to_home">Tambahkan channel ke Beranda</string>
     <string name="remove_channel_from_home">Hapus channel dari Beranda</string>

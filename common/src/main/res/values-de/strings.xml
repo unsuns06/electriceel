@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">Der Server des Livestreams hat nicht geantwortet: %s. Ein anderer Client wird versucht…</string>
     <string name="msg_live_head_wait">Der Livestream sendet gerade kein Video. Es wird darauf gewartet…</string>
     <string name="msg_live_no_rewind">Dieser Livestream kann nicht zurückgespult werden</string>
-    <string name="msg_subtitles_original_for_video">Die übersetzten Untertitel wurden nicht geladen, daher werden für dieses Video die Originaluntertitel angezeigt.</string>
+    <string name="msg_subtitles_original_for_video">Die übersetzten Untertitel wurden nicht geladen: %s. Für dieses Video werden die Originaluntertitel angezeigt.</string>
     <string name="msg_subtitles_off_for_video">Die Untertitel wurden nicht geladen, daher sind sie für dieses Video aus.</string>
+    <string name="msg_subtitles_off_for_video_reason">Die Untertitel wurden nicht geladen: %s. Für dieses Video sind sie aus.</string>
+    <string name="msg_subtitle_translations_refused_network">Übersetzte Untertitel werden in diesem Netzwerk abgelehnt: %s. Stattdessen werden die eigenen Untertitel des Videos angezeigt.</string>
     <string name="msg_client_fallback">%1$s kann dieses Video nicht abspielen. Es wird mit %2$s abgespielt</string>
     <string name="msg_potoken_network_failure">Der poToken von YouTube kann nicht erstellt werden: %s. Er wird eine Weile nicht erneut versucht</string>
     <string name="msg_no_media_retry">Noch nichts abzuspielen. Neuer Versuch in 30 s</string>
@@ -378,6 +380,7 @@
     <string name="msg_player_error">Wiedergabefehler %s. Neu starten…</string>
     <string name="msg_device_refuses_audio">Das Gerät verweigert die Tonwiedergabe. Starten Sie das Gerät neu, um das zu beheben.</string>
     <string name="msg_attestation_sign_in">YouTube hat dieses Video auf allen Clients angehalten, um zu prüfen, dass Sie kein Bot sind. Melden Sie sich an, um es abzuspielen.</string>
+    <string name="msg_bot_check_vpn">YouTube hat dieses Video auf allen Clients angehalten, um zu prüfen, dass Sie kein Bot sind. Melden Sie sich an oder schalten Sie das VPN aus, um es abzuspielen.</string>
     <string name="msg_protected_media">Dieses Video ist DRM-geschützt und kann in dieser App nicht abgespielt werden.</string>
     <string name="msg_refused_on_every_client">YouTube hat dieses Video auf allen versuchten Clients abgelehnt: %s. Versuchen Sie es später erneut.</string>
     <string name="msg_servers_unreachable">Die Server dieses Videos sind von diesem Netzwerk aus gerade nicht erreichbar. Neuer Versuch…</string>
@@ -1058,6 +1061,7 @@
     <string name="sony_frame_drop_fix_desc">Behebt Verzögerungen/Lags auf Sony-TV und einigen anderen Geräten. Hinweis: Mögliche Probleme mit der Audio-Synchronisation.</string>
     <string name="audio_language">Audio-Sprache</string>
     <string name="audio_voice_boost">Stimmverstärkung</string>
+    <string name="video_ai_upscaled">KI-hochskaliert</string>
     <string name="old_home_look">Altes Aussehen der Startseite</string>
     <string name="old_channel_look">Altes Aussehen der Kanalseite</string>
     <string name="hide_shorts_everywhere">Shorts überall ausblenden</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">Videos, Playlists, Kanäle und Links, die ein Creator mitten im Video einblendet, einige Sekunden oben in der Ecke. Nach oben drücken, um eines zu wählen.</string>
     <string name="player_most_replayed">Grafik der meistwiederholten Stellen</string>
     <string name="player_most_replayed_desc">Eine Grafik über der Suchleiste mit den Stellen des Videos, die am häufigsten erneut angesehen werden, von YouTube. Beliebte Videos haben eine.</string>
+    <string name="player_auto_chapters">Automatische Kapitel</string>
+    <string name="player_auto_chapters_desc">Die Kapitel, die YouTube selbst für Videos erstellt, wenn der Creator keine hinzugefügt hat. Die Kapitel des Creators werden immer angezeigt.</string>
     <string name="add_remove_from_home_rows">Hinzufügen/Entfernen aus Start</string>
     <string name="add_channel_to_home">Kanal zu Start hinzufügen</string>
     <string name="remove_channel_from_home">Kanal aus Start entfernen</string>

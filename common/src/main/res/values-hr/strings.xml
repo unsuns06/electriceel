@@ -208,8 +208,10 @@
     <string name="msg_live_head_switch">Poslužitelj prijenosa uživo nije odgovorio: %s. Pokušava se drugi klijent…</string>
     <string name="msg_live_head_wait">Prijenos uživo trenutno ne šalje video. Čekam…</string>
     <string name="msg_live_no_rewind">Ovaj prijenos uživo ne može se premotati unatrag</string>
-    <string name="msg_subtitles_original_for_video">Prevedeni podnaslovi nisu se učitali, pa se za ovaj videozapis prikazuju izvorni.</string>
+    <string name="msg_subtitles_original_for_video">Prevedeni podnaslovi nisu se učitali: %s. Za ovaj videozapis prikazuju se izvorni.</string>
     <string name="msg_subtitles_off_for_video">Podnaslovi se nisu učitali, pa su za ovaj videozapis isključeni.</string>
+    <string name="msg_subtitles_off_for_video_reason">Podnaslovi se nisu učitali: %s. Za ovaj videozapis su isključeni.</string>
+    <string name="msg_subtitle_translations_refused_network">Prevedeni podnaslovi odbijaju se na ovoj mreži: %s. Umjesto njih prikazuju se vlastiti podnaslovi videozapisa.</string>
     <string name="msg_client_fallback">%1$s ne može reproducirati ovaj videozapis. Reproduciram pomoću %2$s</string>
     <string name="msg_potoken_network_failure">Ne mogu napraviti YouTubeov poToken: %s. Neko vrijeme neće se ponovno pokušavati</string>
     <string name="msg_no_media_retry">Još nema ništa za reprodukciju. Novi pokušaj za 30 s</string>
@@ -370,6 +372,7 @@
     <string name="msg_player_error">Greška reproduktora %s. Ponovno pokretanje reprodukcije…</string>
     <string name="msg_device_refuses_audio">Uređaj odbija reproducirati zvuk. Ponovno pokrenite uređaj da biste to popravili.</string>
     <string name="msg_attestation_sign_in">YouTube je zaustavio ovaj videozapis na svim klijentima da provjeri da nisi bot. Prijavi se da ga reproduciraš.</string>
+    <string name="msg_bot_check_vpn">YouTube je zaustavio ovaj videozapis na svim klijentima da provjeri da nisi bot. Da ga reproduciraš, prijavi se ili isključi VPN.</string>
     <string name="msg_protected_media">Ovaj je videozapis zaštićen DRM-om i ne može se reproducirati u ovoj aplikaciji.</string>
     <string name="msg_refused_on_every_client">YouTube je odbio ovaj videozapis na svim isprobanim klijentima: %s. Pokušaj ponovno kasnije.</string>
     <string name="msg_servers_unreachable">Poslužitelji ovog videozapisa trenutno nisu dostupni s ove mreže. Pokušavam ponovno…</string>
@@ -1085,6 +1088,8 @@
     <string name="player_info_cards_desc">Videozapisi, popisi, kanali i poveznice koje autor stavi usred videozapisa, prikazani nekoliko sekundi u gornjem kutu. Pritisni gore za odabir.</string>
     <string name="player_most_replayed">Grafikon najčešće ponovno gledanog</string>
     <string name="player_most_replayed_desc">Grafikon iznad trake za premotavanje s dijelovima videa koje ljudi najčešće ponovno gledaju, s YouTubea. Popularni videozapisi ga imaju.</string>
+    <string name="player_auto_chapters">Automatska poglavlja</string>
+    <string name="player_auto_chapters_desc">Poglavlja koja YouTube sam izrađuje za videe kojima ih autor nije dodao. Autorova poglavlja uvijek se prikazuju.</string>
     <string name="add_remove_from_home_rows">Dodaj/Ukloni s Početne</string>
     <string name="add_channel_to_home">Dodaj kanal na Početnu</string>
     <string name="remove_channel_from_home">Ukloni kanal s Početne</string>
@@ -1093,6 +1098,7 @@
     <string name="added_to_home_rows">Dodano na Početnu</string>
     <string name="removed_from_home_rows">Uklonjeno s Početne</string>
     <string name="audio_voice_boost">Pojačanje glasa</string>
+    <string name="video_ai_upscaled">Povećano UI-jem</string>
     <string name="disable_history">Onemogući povijest</string>
     <string name="enable_history">Omogući povijest</string>
     <string name="video_rotate">Zakreni</string>

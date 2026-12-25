@@ -210,8 +210,10 @@
   <string name="msg_live_head_switch">Le serveur du direct n\'a pas répondu : %s. Essai d\'un autre client…</string>
   <string name="msg_live_head_wait">Le direct n\'envoie pas de vidéo pour le moment. En attente…</string>
   <string name="msg_live_no_rewind">Ce direct ne peut pas être rembobiné</string>
-  <string name="msg_subtitles_original_for_video">Les sous-titres traduits n\'ont pas été chargés : les sous-titres d\'origine sont affichés pour cette vidéo.</string>
+  <string name="msg_subtitles_original_for_video">Les sous-titres traduits n\'ont pas été chargés : %s. Les sous-titres d\'origine sont affichés pour cette vidéo.</string>
   <string name="msg_subtitles_off_for_video">Les sous-titres n\'ont pas été chargés : ils sont désactivés pour cette vidéo.</string>
+  <string name="msg_subtitles_off_for_video_reason">Les sous-titres n\'ont pas été chargés : %s. Ils sont désactivés pour cette vidéo.</string>
+  <string name="msg_subtitle_translations_refused_network">Les sous-titres traduits sont refusés sur ce réseau : %s. Les sous-titres propres à la vidéo sont affichés à leur place.</string>
   <string name="msg_client_fallback">%1$s ne peut pas lire cette vidéo. Lecture avec %2$s</string>
   <string name="msg_potoken_network_failure">Impossible de créer le poToken de YouTube : %s. Pas de nouvel essai avant un moment</string>
   <string name="msg_no_media_retry">Rien à lire pour l\'instant. Nouvel essai dans 30 s</string>
@@ -370,6 +372,7 @@
   <string name="msg_player_error">Une erreur s\'est produite durant la lecture %s. Redémarrage du lecteur…</string>
   <string name="msg_device_refuses_audio">L\'appareil refuse de lire le son. Redémarrez l\'appareil pour corriger cela.</string>
   <string name="msg_attestation_sign_in">YouTube a arrêté cette vidéo sur tous les clients pour vérifier que vous n\'êtes pas un robot. Connectez-vous pour la lire.</string>
+  <string name="msg_bot_check_vpn">YouTube a arrêté cette vidéo sur tous les clients pour vérifier que vous n\'êtes pas un robot. Pour la lire, connectez-vous ou désactivez le VPN.</string>
   <string name="msg_protected_media">Cette vidéo est protégée par DRM et ne peut pas être lue dans cette application.</string>
   <string name="msg_refused_on_every_client">YouTube a refusé cette vidéo sur tous les clients essayés : %s. Réessayez plus tard.</string>
   <string name="msg_servers_unreachable">Les serveurs de cette vidéo sont injoignables depuis ce réseau pour le moment. Nouvelle tentative…</string>
@@ -1017,6 +1020,7 @@
   <string name="sony_frame_drop_fix_desc">Corrige les ralentissements sur les téléviseurs Sony et certains autres appareils. Avertissement : cette option peut entraîner des problèmes de synchronisation audio.</string>
   <string name="audio_language">Langue de la piste audio</string>
     <string name="audio_voice_boost">Amplification de la voix</string>
+    <string name="video_ai_upscaled">Mis à l\'échelle par IA</string>
   <string name="old_home_look">Utiliser l\'ancienne apparence pour la section Accueil</string>
   <string name="hide_shorts_everywhere">Masquer les shorts partout</string>
   <string name="update_found">Mise à jour</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">Les vidéos, playlists, chaînes et liens qu\'un créateur place en cours de vidéo, affichés quelques secondes dans le coin supérieur. Appuyez sur haut pour en choisir un.</string>
     <string name="player_most_replayed">Graphique des passages les plus revus</string>
     <string name="player_most_replayed_desc">Un graphique au-dessus de la barre de progression des passages de la vidéo les plus revus, fourni par YouTube. Les vidéos populaires en ont un.</string>
+    <string name="player_auto_chapters">Chapitres automatiques</string>
+    <string name="player_auto_chapters_desc">Les chapitres que YouTube crée lui-même pour les vidéos dont le créateur n\'en a pas ajouté. Ceux du créateur s\'affichent toujours.</string>
     <string name="add_remove_from_home_rows">Ajouter/Retirer de l\'Accueil</string>
     <string name="add_channel_to_home">Ajouter la chaîne à l\'Accueil</string>
     <string name="remove_channel_from_home">Retirer la chaîne de l\'Accueil</string>

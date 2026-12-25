@@ -218,8 +218,10 @@
     <string name="msg_live_head_switch">Pelayan strim langsung tidak menjawab: %s. Mencuba klien lain…</string>
     <string name="msg_live_head_wait">Strim langsung tidak menghantar video sekarang. Menunggu…</string>
     <string name="msg_live_no_rewind">Strim langsung ini tidak boleh diundur</string>
-    <string name="msg_subtitles_original_for_video">Sari kata terjemahan tidak dimuatkan, jadi sari kata asal ditunjukkan untuk video ini.</string>
+    <string name="msg_subtitles_original_for_video">Sari kata terjemahan tidak dimuatkan: %s. Sari kata asal ditunjukkan untuk video ini.</string>
     <string name="msg_subtitles_off_for_video">Sari kata tidak dimuatkan, jadi ia dimatikan untuk video ini.</string>
+    <string name="msg_subtitles_off_for_video_reason">Sari kata tidak dimuatkan: %s. Ia dimatikan untuk video ini.</string>
+    <string name="msg_subtitle_translations_refused_network">Sari kata terjemahan ditolak pada rangkaian ini: %s. Sari kata video itu sendiri ditunjukkan sebagai gantinya.</string>
     <string name="msg_client_fallback">%1$s tidak dapat memainkan video ini. Memainkannya dengan %2$s</string>
     <string name="msg_potoken_network_failure">Tidak dapat membuat poToken YouTube: %s. Ia tidak dicuba lagi buat seketika</string>
     <string name="msg_no_media_retry">Belum ada apa-apa untuk dimainkan. Mencuba semula dalam 30 s</string>
@@ -376,6 +378,7 @@
     <string name="msg_player_error">Ralat pemain berlaku %s. Memulakan semula main balik…</string>
     <string name="msg_device_refuses_audio">Peranti enggan memainkan bunyi. Mulakan semula peranti untuk membetulkannya.</string>
     <string name="msg_attestation_sign_in">YouTube menghentikan video ini pada setiap klien untuk menyemak bahawa anda bukan bot. Log masuk untuk memainkannya.</string>
+    <string name="msg_bot_check_vpn">YouTube menghentikan video ini pada setiap klien untuk menyemak bahawa anda bukan bot. Untuk memainkannya, log masuk atau matikan VPN.</string>
     <string name="msg_protected_media">Video ini dilindungi DRM dan tidak boleh dimainkan dalam apl ini.</string>
     <string name="msg_refused_on_every_client">YouTube menolak video ini pada setiap klien yang dicuba: %s. Cuba lagi kemudian.</string>
     <string name="msg_servers_unreachable">Pelayan video ini tidak dapat dicapai dari rangkaian ini sekarang. Mencuba lagi…</string>
@@ -1062,6 +1065,7 @@
     <string name="sony_frame_drop_fix_desc">Betulkan kelewatan pada TV Sony dan sesetengah peranti lain. Nota: mungkin terdapat masalah dengan penyegerakan audio.</string>
     <string name="audio_language">Bahasa audio</string>
     <string name="audio_voice_boost">Penguat suara</string>
+    <string name="video_ai_upscaled">Ditingkatkan AI</string>
     <string name="old_home_look">Paparan lama bahagian Laman Utama</string>
     <string name="old_channel_look">Paparan lama halaman Saluran</string>
     <string name="hide_shorts_everywhere">Sembunyikan Shorts di mana-mana</string>
@@ -1384,6 +1388,8 @@
     <string name="player_info_cards_desc">Video, senarai main, saluran dan pautan yang diletakkan pencipta di tengah video, ditunjukkan beberapa saat di penjuru atas. Tekan atas untuk memilih.</string>
     <string name="player_most_replayed">Graf paling banyak dimainkan semula</string>
     <string name="player_most_replayed_desc">Graf di atas bar carian bagi bahagian video yang paling kerap ditonton semula, daripada YouTube. Video popular mempunyainya.</string>
+    <string name="player_auto_chapters">Bab automatik</string>
+    <string name="player_auto_chapters_desc">Bab yang dibuat sendiri oleh YouTube untuk video yang penciptanya tidak menambah bab. Bab daripada pencipta sentiasa dipaparkan.</string>
     <plurals name="seconds">
         <item quantity="other">%s saat</item>
     </plurals>

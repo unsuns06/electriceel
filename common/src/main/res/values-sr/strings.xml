@@ -215,8 +215,10 @@
     <string name="msg_live_head_switch">Сервер преноса уживо није одговорио: %s. Покушава се други клијент…</string>
     <string name="msg_live_head_wait">Пренос уживо тренутно не шаље видео. Чекам…</string>
     <string name="msg_live_no_rewind">Овај пренос уживо не може да се премота уназад</string>
-    <string name="msg_subtitles_original_for_video">Преведени титлови се нису учитали, па се за овај видео приказују оригинални.</string>
+    <string name="msg_subtitles_original_for_video">Преведени титлови се нису учитали: %s. За овај видео се приказују оригинални.</string>
     <string name="msg_subtitles_off_for_video">Титлови се нису учитали, па су за овај видео искључени.</string>
+    <string name="msg_subtitles_off_for_video_reason">Титлови се нису учитали: %s. За овај видео су искључени.</string>
+    <string name="msg_subtitle_translations_refused_network">Преведени титлови се одбијају на овој мрежи: %s. Уместо њих се приказују титлови самог видеа.</string>
     <string name="msg_client_fallback">%1$s не може да пусти овај видео. Пуштам га преко %2$s</string>
     <string name="msg_potoken_network_failure">Не могу да направим YouTube poToken: %s. Неко време се неће поново покушавати</string>
     <string name="msg_no_media_retry">Још нема ничега за пуштање. Нови покушај за 30 с</string>
@@ -377,6 +379,7 @@
     <string name="msg_player_error">Дошло је до грешке %s. Поново покрећем …</string>
     <string name="msg_device_refuses_audio">Уређај одбија да репродукује звук. Поново покрените уређај да бисте то поправили.</string>
     <string name="msg_attestation_sign_in">YouTube је зауставио овај видео на свим клијентима да провери да нисте бот. Пријавите се да бисте га пустили.</string>
+    <string name="msg_bot_check_vpn">YouTube је зауставио овај видео на свим клијентима да провери да нисте бот. Да бисте га пустили, пријавите се или искључите VPN.</string>
     <string name="msg_protected_media">Овај видео је заштићен DRM-ом и не може да се репродукује у овој апликацији.</string>
     <string name="msg_refused_on_every_client">YouTube је одбио овај видео на свим испробаним клијентима: %s. Покушајте поново касније.</string>
     <string name="msg_servers_unreachable">Сервери овог видеа тренутно нису доступни са ове мреже. Покушавам поново…</string>
@@ -1065,6 +1068,7 @@
     <string name="sony_frame_drop_fix_desc">Сређује сецкање на Сони телевизорима и неким другим уређајима. Напомена: могући проблеми са синхронизацијом звука.</string>
     <string name="audio_language">Језик звука</string>
     <string name="audio_voice_boost">Појачање гласа</string>
+    <string name="video_ai_upscaled">Увећано помоћу ВИ</string>
     <string name="old_home_look">Стари излед одељка Почетна</string>
     <string name="old_channel_look">Стари изглед странице Канал</string>
     <string name="hide_shorts_everywhere">Сакриј кратке свугде</string>
@@ -1499,6 +1503,8 @@
     <string name="player_info_cards_desc">Видео снимци, листе, канали и линкови које аутор стави усред видеа, приказани неколико секунди у горњем углу. Притисните горе за избор.</string>
     <string name="player_most_replayed">Графикон најчешће поново гледаног</string>
     <string name="player_most_replayed_desc">Графикон изнад траке за премотавање са деловима видеа које људи најчешће поново гледају, са YouTube-а. Популарни видео снимци га имају.</string>
+    <string name="player_auto_chapters">Аутоматска поглавља</string>
+    <string name="player_auto_chapters_desc">Поглавља која YouTube сам прави за видее којима их аутор није додао. Поглавља аутора се увек приказују.</string>
     <string name="add_remove_from_home_rows">Додај/уклони са Почетне</string>
     <string name="add_channel_to_home">Додај канал на Почетну</string>
     <string name="remove_channel_from_home">Уклони канал са Почетне</string>

@@ -252,13 +252,16 @@ public final class SyncedSettings {
         // YouTube's most replayed graph over the seek bar (Electric Eel)
         section("Player", MostReplayedData.class.getSimpleName(), true);
         add("player.mostReplayed", MostReplayedData.SHOW_INDEX, Type.BOOL, "Most replayed graph");
+        // The chapters YouTube makes by itself (Electric Eel)
+        section("Player", AutoChaptersData.class.getSimpleName(), true);
+        add("player.autoChapters", AutoChaptersData.SHOW_INDEX, Type.BOOL, "Automatic chapters");
 
         section("Player tweaks", PlayerTweaksData.VIDEO_PLAYER_TWEAKS_DATA, true);
         // Not the workarounds of hardware, decoders, streams and audio output: 0-5, 7-10, 12, 18, 21, 26-30, 34, 38, 42, 47, 51, 54, 59
         add("tweaks.playbackNotificationsDisabled", 11, Type.BOOL, "Playback notifications disabled");
         add("tweaks.playerButtons", 13, Type.INT, "Player buttons");
         add("tweaks.altPresets", 15, Type.BOOL, "Alternative quality presets");
-        add("tweaks.rememberPositionOfShorts", 16, Type.BOOL, "Remember the position of Shorts");
+        add("tweaks.rememberPositionOfShorts", 16, Type.BOOL, "Remember the position of short videos");
         add("tweaks.suggestionsDisabled", 17, Type.BOOL, "Suggestions disabled");
         add("tweaks.chatPlacedLeft", 19, Type.BOOL, "Chat on the left");
         add("tweaks.realChannelIcon", 20, Type.BOOL, "Real channel icon");

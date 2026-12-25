@@ -323,6 +323,7 @@
   <string name="msg_player_error">Afpillerfejl opstod %s. Genstarter afspilning…</string>
   <string name="msg_device_refuses_audio">Enheden nægter at afspille lyd. Genstart enheden for at løse det.</string>
   <string name="msg_attestation_sign_in">YouTube stoppede denne video på alle klienter for at tjekke, at du ikke er en bot. Log ind for at afspille den.</string>
+  <string name="msg_bot_check_vpn">YouTube stoppede denne video på alle klienter for at tjekke, at du ikke er en bot. Log ind, eller slå VPN fra, for at afspille den.</string>
   <string name="msg_protected_media">Denne video er DRM-beskyttet og kan ikke afspilles i denne app.</string>
   <string name="msg_refused_on_every_client">YouTube afviste denne video på alle de prøvede klienter: %s. Prøv igen senere.</string>
   <string name="msg_servers_unreachable">Denne videos servere kan ikke nås fra dette netværk lige nu. Prøver igen…</string>
@@ -489,8 +490,10 @@
   <string name="msg_live_head_switch">Livestreamens server svarede ikke: %s. Prøver en anden klient…</string>
   <string name="msg_live_head_wait">Livestreamen sender ikke video lige nu. Venter…</string>
   <string name="msg_live_no_rewind">Denne livestream kan ikke spoles tilbage</string>
-  <string name="msg_subtitles_original_for_video">De oversatte undertekster blev ikke indlæst, så de originale vises for denne video.</string>
+  <string name="msg_subtitles_original_for_video">De oversatte undertekster blev ikke indlæst: %s. De originale vises for denne video.</string>
   <string name="msg_subtitles_off_for_video">Underteksterne blev ikke indlæst, så de er slået fra for denne video.</string>
+  <string name="msg_subtitles_off_for_video_reason">Underteksterne blev ikke indlæst: %s. De er slået fra for denne video.</string>
+  <string name="msg_subtitle_translations_refused_network">Oversatte undertekster afvises på dette netværk: %s. Videoens egne undertekster vises i stedet.</string>
   <string name="msg_client_fallback">%1$s kan ikke afspille denne video. Afspiller den med %2$s</string>
   <string name="msg_potoken_network_failure">Kan ikke lave YouTubes poToken: %s. Det prøves ikke igen et stykke tid</string>
   <string name="msg_no_media_retry">Intet at afspille endnu. Prøver igen om 30 s</string>
@@ -765,6 +768,7 @@
   <string name="old_home_look">Det gamle udseende af Hjem-sektionen</string>
   <string name="audio_language">Lydsprog</string>
     <string name="audio_voice_boost">Stemmeforstærkning</string>
+    <string name="video_ai_upscaled">AI-opskaleret</string>
   <string name="sony_frame_drop_fix_desc">Retter lag på Sony TV og visse andre enheder. Bemærk: Mulige problemer med lydsynkronisering.</string>
   <string name="sony_frame_drop_fix">Rettelse #1 til tab af frames</string>
   <string name="disable_stream_buffer_desc">Rettelse til situationer, hvor streamen er for langt bagud. Bemærk: Streamen kan begynde at lagge.</string>
@@ -1475,6 +1479,8 @@
     <string name="player_info_cards_desc">De videoer, playlister, kanaler og links, en skaber sætter ind midt i en video, vist et par sekunder i det øverste hjørne. Tryk op for at vælge et.</string>
     <string name="player_most_replayed">Graf over mest genafspillede dele</string>
     <string name="player_most_replayed_desc">En graf over søgebjælken med de dele af videoen, folk ser igen mest, fra YouTube. Populære videoer har en.</string>
+    <string name="player_auto_chapters">Automatiske kapitler</string>
+    <string name="player_auto_chapters_desc">De kapitler, YouTube selv laver til videoer, hvor skaberen ikke har tilføjet nogen. Skaberens egne kapitler vises altid.</string>
     <string name="add_remove_from_home_rows">Tilføj/fjern fra Hjem</string>
     <string name="add_channel_to_home">Føj kanalen til Hjem</string>
     <string name="remove_channel_from_home">Fjern kanalen fra Hjem</string>

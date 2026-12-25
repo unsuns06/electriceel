@@ -234,9 +234,11 @@
     <string name="msg_live_head_switch">The live stream\'s server didn\'t answer: %s. Trying another client…</string>
     <string name="msg_live_head_wait">The live stream isn\'t sending video right now. Waiting for it…</string>
     <string name="msg_live_no_rewind">This live stream can\'t be rewound</string>
-    <string name="msg_subtitles_original_for_video">The translated subtitles didn\'t load, so the original ones are shown for this video.</string>
+    <string name="msg_subtitles_original_for_video">The translated subtitles didn\'t load: %s. The original ones are shown for this video.</string>
     <string name="msg_subtitles_off_for_video">The subtitles didn\'t load, so they\'re off for this video.</string>
-    <string name="msg_subtitles_refused_network">YouTube is refusing subtitles to this network for now (%s), so they\'re off on each video they don\'t load for.</string>
+    <string name="msg_subtitles_off_for_video_reason">The subtitles didn\'t load: %s. They\'re off for this video.</string>
+    <string name="msg_subtitles_refused_network">Subtitles are refused on this network for now: %s. They\'re off on each video they don\'t load for.</string>
+    <string name="msg_subtitle_translations_refused_network">Subtitle translations are refused on this network: %s. The video\'s own subtitles are shown in their place.</string>
     <string name="msg_client_fallback">%1$s can\'t play this video. Playing it with %2$s</string>
     <string name="msg_potoken_network_failure">Can\'t make YouTube\'s poToken: %s. It isn\'t tried again for a while</string>
     <string name="msg_no_media_retry">Nothing to play yet. Trying again in 30 s</string>
@@ -396,7 +398,11 @@
     <string name="msg_player_error">Player error occurred %s. Restarting playback…</string>
     <string name="msg_device_refuses_audio">The device refuses to play sound. Restart the device to fix it.</string>
     <string name="msg_attestation_sign_in">YouTube stopped this video on every client to check that you\'re not a bot. Sign in to play it.</string>
+    <string name="msg_bot_check_vpn">YouTube stopped this video on every client to check that you\'re not a bot. Sign in, or turn off the VPN, to play it.</string>
     <string name="msg_protected_media">This video is DRM-protected and can\'t be played in this app.</string>
+    <string name="msg_no_playable_video">This device can\'t decode this video\'s picture, so only its sound plays.</string>
+    <!-- The name of the setting that may show it, "Unlock all video formats". Android cuts a message at two lines, about 75 characters. -->
+    <string name="msg_no_playable_video_locked">This device can\'t decode the picture. Try \"%s\".</string>
     <string name="msg_refused_on_every_client">YouTube refused this video on every client tried: %s. Try it again later.</string>
     <string name="msg_servers_unreachable">This video\'s servers can\'t be reached from this network right now. Trying again…</string>
     <string name="msg_too_slow_for_format">The connection (%s) is too slow for the quality picked. Pick a lower one to play it.</string>
@@ -568,6 +574,20 @@
     <string name="content_block_highlight">Interesting point (bookmark)</string>
     <string name="removed_from_history">Video has been removed from history</string>
     <string name="remove_from_history">Remove from history</string>
+    <string name="remove_several_from_history">Remove several from history</string>
+    <string name="remove_several_hint">OK chooses a video. Hold OK to remove the chosen ones. Back cancels.</string>
+    <plurals name="remove_videos_from_history">
+        <item quantity="one">Remove %d video from history</item>
+        <item quantity="other">Remove %d videos from history</item>
+    </plurals>
+    <plurals name="videos_removed_from_history">
+        <item quantity="one">%d video has been removed from history</item>
+        <item quantity="other">%d videos have been removed from history</item>
+    </plurals>
+    <plurals name="videos_not_removed_from_history">
+        <item quantity="one">Can\'t remove %d video from history</item>
+        <item quantity="other">Can\'t remove %d videos from history</item>
+    </plurals>
     <string name="upload_date">Upload date</string>
     <string name="upload_date_any">All time</string>
     <string name="upload_date_today">Today</string>
@@ -1098,6 +1118,12 @@
     <string name="client_order">YouTube clients order</string>
     <string name="client_signed_in">%s (signed in, the best for Premium)</string>
     <string name="player_client">YouTube client</string>
+    <string name="player_stream_type">Stream type</string>
+    <string name="stream_type_sabr" translatable="false">SABR</string>
+    <string name="stream_type_dash" translatable="false">DASH</string>
+    <string name="msg_stream_type_fallback">%1$s can\'t play this video. Playing it over %2$s</string>
+    <string name="prefer_dash_live_streams">Prefer DASH for live streams</string>
+    <string name="prefer_dash_live_streams_desc">Plays live streams over DASH when a YouTube client has it, rather than SABR. Rewinding works on the live streams SABR can\'t rewind. The clients that have DASH fail more often than TV.</string>
     <string name="cronet_desc">Cronet is the Chromium network stack. Cronet can reduce the latency and increase networking performance, which can help with buffering issues.</string>
     <string name="unlock_all_formats">Unlock all video formats</string>
     <string name="unlock_all_formats_desc">On some devices the firmware incorrectly reports some formats as unsupported, even if they are.\n(e.g. 1080p smart TVs tend to report 4k as not supported).</string>
@@ -1120,6 +1146,7 @@
     <string name="sony_frame_drop_fix_desc">Fix lags on Sony TV and some other devices. Note: possible problems with audio synchronization.</string>
     <string name="audio_language">Audio language</string>
     <string name="audio_voice_boost">Voice boost</string>
+    <string name="video_ai_upscaled">AI-upscaled</string>
     <string name="old_home_look">Old look of the Home section</string>
     <string name="old_channel_look">Old look of the Channel page</string>
     <string name="hide_shorts_everywhere">Hide shorts everywhere</string>
@@ -1448,6 +1475,8 @@
     <string name="player_info_cards_desc">The videos, playlists, channels and links a creator puts partway through a video, shown for a few seconds in the top corner. Press up to pick one.</string>
     <string name="player_most_replayed">Most replayed graph</string>
     <string name="player_most_replayed_desc">A graph over the seek bar of the parts of the video people watch again the most, from YouTube. Popular videos have one.</string>
+    <string name="player_auto_chapters">Automatic chapters</string>
+    <string name="player_auto_chapters_desc">The chapters YouTube makes by itself for videos whose creator added none. The creator\'s own chapters always show.</string>
     <plurals name="seconds">
         <item quantity="one">%s second</item>
         <item quantity="other">%s seconds</item>

@@ -50,6 +50,7 @@ import com.liskovsoft.smartyoutubetv2.common.diagnostics.VideoBuffer;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.VideoDecoderState;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.VideoStarts;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameDropCodecs;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameThinning;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SoundCodecs;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.TunnelingFallback;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
@@ -160,6 +161,8 @@ public class ErrorFixerControllerTest {
         getPlayerData().setTempAudioFormat(null);
         // No segment loaded or loading
         VideoStarts.onPrepare();
+        // Nor a line proven fast by another test's responses (see FormatAttempts#getProvenLineKbps)
+        FormatAttempts.resetForTesting();
         // Nor a server asked of: another test's aren't this one's (see FormatAttempts#getHostNumber)
         FormatAttempts.onNewVideo(RuntimeEnvironment.getApplication(), "noHosts");
         FormatAttempts.onRequest("no.host.invalid");
@@ -169,6 +172,7 @@ public class ErrorFixerControllerTest {
         LiveHeadWaits.resetForTesting();
         ProtectionStatuses.resetForTesting(null);
         NetworkEngineFallback.resetForTesting();
+        FrameThinning.onNewVideo();
         ShadowToast.reset();
     }
 
@@ -190,6 +194,7 @@ public class ErrorFixerControllerTest {
         NetworkEngineFallback.resetForTesting();
         // A test's player played at its own speed (see ErrorFixerController#onPlay)
         PlaybackSpeed.onChanged(1f);
+        FrameThinning.onNewVideo();
     }
 
     /**
@@ -2462,6 +2467,77 @@ public class ErrorFixerControllerTest {
     }
 
     /**
+     * Every client's request was refused: the player's title says why and by which host, a message too, once a run. It stayed black,
+     * saying nothing. Waited for as the network.
+     */
+    @Test
+    public void anEmptyFetchSaysWhyWithItsHost() throws Exception {
+        ClientAttempts.clear("refused");
+        ClientAttempts.record("refused", ClientAttempts.Attempt.exception("TV", new ConnectException("ECONNREFUSED")));
+        ClientAttempts.record("refused", ClientAttempts.Attempt.exception("WEB", new ConnectException("ECONNREFUSED")));
+        List<Object> titles = new ArrayList<>();
+        TestController controller = new TestController(video("refused"), null, titledPlayerStub(titles));
+
+        controller.runFormatErrorAction(new IllegalStateException("fromNullable result is null: refused (www.youtube.com)"));
+        controller.runFormatErrorAction(new IllegalStateException("fromNullable result is null: refused (www.youtube.com)"));
+
+        String shown = "loadFormatInfo error: refused (www.youtube.com)";
+        assertEquals(Arrays.asList(shown, shown), titles);
+        assertEquals(1, ShadowToast.shownToastCount());
+        assertEquals(shown, ShadowToast.getTextOfLatestToast());
+        assertEquals("network_wait", getActions(mLog.readAll().get(0)).get(0));
+    }
+
+    /**
+     * No request failed: there's nothing to say, as before
+     */
+    @Test
+    public void anEmptyFetchWithoutAReasonShowsNothing() throws Exception {
+        ClientAttempts.clear("empty");
+        ClientAttempts.record("empty", ClientAttempts.Attempt.nullResponse("TV"));
+        List<Object> titles = new ArrayList<>();
+        TestController controller = new TestController(video("empty"), null, titledPlayerStub(titles));
+
+        controller.runFormatErrorAction(new IllegalStateException("fromNullable result is null"));
+
+        assertEquals(Collections.emptyList(), titles);
+        assertEquals(0, ShadowToast.shownToastCount());
+    }
+
+    /**
+     * What the clients said of the video goes before the request that failed: it's unplayable, not a format error
+     */
+    @Test
+    public void anUnplayableVideosFailedRequestIsntItsReason() throws Exception {
+        ClientAttempts.clear("blocked");
+        ClientAttempts.record("blocked", ClientAttempts.Attempt.unplayable("TV", "UNPLAYABLE", "This live stream recording is not available."));
+        ClientAttempts.record("blocked", ClientAttempts.Attempt.exception("WEB", interpreterTlsFailure()));
+        List<Object> titles = new ArrayList<>();
+        TestController controller = new TestController(video("blocked"), null, titledPlayerStub(titles));
+
+        controller.runFormatErrorAction(new IllegalStateException("fromNullable result is null: TLS failed (www.google.com)"));
+
+        assertEquals("unplayable", mLog.readAll().get(0).getString("kind"));
+        assertEquals(Collections.singletonList("This live stream recording is not available."), titles);
+    }
+
+    /**
+     * @param titles the player's, in order, as they're set
+     */
+    private static PlaybackView titledPlayerStub(List<Object> titles) {
+        PlaybackView stub = playerStub();
+
+        return (PlaybackView) Proxy.newProxyInstance(PlaybackView.class.getClassLoader(), new Class<?>[]{PlaybackView.class},
+                (proxy, method, args) -> {
+                    if ("setTitle".equals(method.getName())) {
+                        titles.add(args[0]);
+                    }
+
+                    return method.invoke(stub, args);
+                });
+    }
+
+    /**
      * One that failed otherwise has its error
      */
     @Test
@@ -2676,6 +2752,38 @@ public class ErrorFixerControllerTest {
             List<JSONObject> events = mLog.readAll();
             assertEquals(1, events.size());
             assertEquals(Arrays.asList("behind_head_refetch", "refetch_formats", "reload_video"), getActions(events.get(0)));
+            assertEquals(1, controller.mReloads.size());
+        } finally {
+            LiveHeadWaits.resetForTesting();
+        }
+    }
+
+    /**
+     * Rewound from the head, where its server had told a wait 2 s before (xCLTpcx9aO8, 2026-12-21): a 4K segment that takes over 2 s to
+     * load isn't a stream that ended. Reloaded for it, it went back to its live end.
+     */
+    @Test
+    public void aRewindFromTheHeadIsntReloadedForAWaitBeforeIt() throws Exception {
+        Video live = video("xCLTpcx9aO8");
+        live.isLive = true;
+        TestController controller = new TestController(live, null, playerStub(atMs(85_741_000, 86_417_000)));
+
+        try {
+            controller.onPlay();
+            LiveHeadWaits.onWait(C.TRACK_TYPE_AUDIO, 1_250);
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
+            controller.onBuffering();
+            controller.onSeekEnd();
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5));
+
+            assertEquals(0, mLog.readAll().size());
+            assertEquals(0, controller.mReloads.size());
+
+            // One told there since: its segments don't come where they exist
+            LiveHeadWaits.onWait(C.TRACK_TYPE_VIDEO, 1_250);
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3));
+
+            assertEquals(Arrays.asList("behind_head_refetch", "refetch_formats", "reload_video"), getActions(mLog.readAll().get(0)));
             assertEquals(1, controller.mReloads.size());
         } finally {
             LiveHeadWaits.resetForTesting();
@@ -3117,6 +3225,67 @@ public class ErrorFixerControllerTest {
         } finally {
             FormatAttempts.end(RuntimeEnvironment.getApplication());
         }
+    }
+
+    /**
+     * Not to a size upscaled by YouTube's servers, unless the video was lowered from an upscaled one
+     */
+    @Test
+    public void aLoweredVideoIsntRaisedToAnUpscaledSize() throws Exception {
+        FormatItem upscaled1440 = upscaledFormat(8_900_000, 2560, 1440);
+        List<FormatItem> formats = Arrays.asList(BITRATES.get(0), upscaled1440, BITRATES.get(3), BITRATES.get(4));
+        FormatItem[] playing = {BITRATES.get(0)};
+        TestController controller = new TestController(video("0N4ujc0HJus"), null, playingPlayerStub(formats, playing));
+
+        try {
+            playingAt(18_000_000, 2_500);
+            controller.onPlay();
+            stallAgain(controller);
+            assertEquals(720, playing[0].getHeight());
+
+            // Enough for the upscaled 1440p, not for the real 4K
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMinutes(3));
+            loadsLatelyAt(18_000_000, 20_000);
+            controller.checkRaise();
+            assertEquals(720, playing[0].getHeight());
+
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMinutes(1));
+            loadsLatelyAt(18_000_000, 30_000);
+            controller.checkRaise();
+            assertEquals(2160, playing[0].getHeight());
+        } finally {
+            FormatAttempts.end(RuntimeEnvironment.getApplication());
+        }
+    }
+
+    @Test
+    public void aVideoLoweredFromAnUpscaledSizeIsRaisedToIt() throws Exception {
+        FormatItem upscaled1080 = upscaledFormat(4_000_000, 1920, 1080);
+        FormatItem[] playing = {upscaled1080};
+        TestController controller = new TestController(video("0N4ujc0HJus"), null,
+                playingPlayerStub(Arrays.asList(upscaled1080, BITRATES.get(3), BITRATES.get(4)), playing));
+
+        try {
+            playingAt(4_000_000, 2_500);
+            controller.onPlay();
+            stallAgain(controller);
+            assertEquals(720, playing[0].getHeight());
+
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMinutes(3));
+            loadsLatelyAt(2_000_000, 20_000);
+            controller.checkRaise();
+            assertEquals(upscaled1080, playing[0]);
+        } finally {
+            FormatAttempts.end(RuntimeEnvironment.getApplication());
+        }
+    }
+
+    private static FormatItem upscaledFormat(int bitrate, int width, int height) {
+        MediaTrack track = MediaTrack.forRendererIndex(TrackSelectorManager.RENDERER_INDEX_VIDEO);
+        track.format = Format.createVideoSampleFormat(null, "video/x-vnd.on2.vp9", "vp09.00.41.08", bitrate, Format.NO_VALUE, width,
+                height, 25, null, null, true);
+
+        return ExoFormatItem.from(track);
     }
 
     /**
@@ -3907,15 +4076,15 @@ public class ErrorFixerControllerTest {
     /**
      * NNF0PYTN #1, #4, FZC0NPQA #1: at 1.5x every 1080p50 (75 frames a second) dropped 30-40 %, and AVC 720p50 played 15 min twice with
      * 0.2 % dropped. Under 90 frames a second the size goes down first, the rate first only once the next size down at the same rate
-     * dropped frames on the device at it.
+     * dropped frames on the device at it. With no AVC of the size to thin (see FrameThinning).
      */
     @Test
     public void dropsAtOneAndAHalfTimesLowerTheSizeFirstWhereItKeptUp() throws Exception {
         List<FormatItem> formats = Arrays.asList(
-                ExoFormatItem.fromVideoSpec("1920,1080,50,avc", false),
-                ExoFormatItem.fromVideoSpec("1280,720,50,avc", false),
-                ExoFormatItem.fromVideoSpec("1280,720,25,avc", false),
-                ExoFormatItem.fromVideoSpec("854,480,25,avc", false));
+                ExoFormatItem.fromVideoSpec("1920,1080,50,vp9", false),
+                ExoFormatItem.fromVideoSpec("1280,720,50,vp9", false),
+                ExoFormatItem.fromVideoSpec("1280,720,25,vp9", false),
+                ExoFormatItem.fromVideoSpec("854,480,25,vp9", false));
         FormatItem[] playing = {formats.get(0)};
         TestController controller = new TestController(video("Cs5NAZ3ssVY"), null, switchingPlayerStub(formats, playing, 1.5f));
         controller.onPlay();
@@ -3933,11 +4102,11 @@ public class ErrorFixerControllerTest {
     @Test
     public void dropsAtOneAndAHalfTimesLowerTheRateFirstWhereTheSmallerSizeDropped() throws Exception {
         List<FormatItem> formats = Arrays.asList(
-                ExoFormatItem.fromVideoSpec("1920,1080,50,avc", false),
-                ExoFormatItem.fromVideoSpec("1280,720,50,avc", false),
-                ExoFormatItem.fromVideoSpec("1280,720,25,avc", false),
-                ExoFormatItem.fromVideoSpec("854,480,25,avc", false));
-        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("avc", 720, 50, 1.5f), "b5RkeRUGjFU");
+                ExoFormatItem.fromVideoSpec("1920,1080,50,vp9", false),
+                ExoFormatItem.fromVideoSpec("1280,720,50,vp9", false),
+                ExoFormatItem.fromVideoSpec("1280,720,25,vp9", false),
+                ExoFormatItem.fromVideoSpec("854,480,25,vp9", false));
+        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("vp9", 720, 50, 1.5f), "b5RkeRUGjFU");
         FormatItem[] playing = {formats.get(0)};
         TestController controller = new TestController(video("Cs5NAZ3ssVY"), null, switchingPlayerStub(formats, playing, 1.5f));
         controller.onPlay();
@@ -3960,9 +4129,9 @@ public class ErrorFixerControllerTest {
     public void dropsAtASpeedTheMinimumLeavesNoFixForAreTold() throws Exception {
         getPlayerData().setMinVideoHeight(1080);
         List<FormatItem> formats = Arrays.asList(
-                ExoFormatItem.fromVideoSpec("1920,1080,60,avc", false),
-                ExoFormatItem.fromVideoSpec("1280,720,60,avc", false),
-                ExoFormatItem.fromVideoSpec("1280,720,30,avc", false));
+                ExoFormatItem.fromVideoSpec("1920,1080,60,vp9", false),
+                ExoFormatItem.fromVideoSpec("1280,720,60,vp9", false),
+                ExoFormatItem.fromVideoSpec("1280,720,30,vp9", false));
         FormatItem[] playing = {formats.get(0)};
         TestController controller = new TestController(video("IaAnzishGOU"), null, switchingPlayerStub(formats, playing, 2f));
         controller.onPlay();
@@ -4094,14 +4263,14 @@ public class ErrorFixerControllerTest {
     }
 
     /**
-     * 0HCC641V #2: the second video whose AVC 1080p50 dropped frames at 1.5x went to VP9, which kept up at that rate
+     * 0HCC641V #2: the second video whose codec dropped frames at 1.5x went to VP9, which kept up at that rate
      */
     @Test
     public void framesDroppedAtTheSameSpeedCount() throws Exception {
         List<FormatItem> formats = Arrays.asList(
-                ExoFormatItem.fromVideoSpec("1920,1080,50,avc", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,50,av01", false),
                 ExoFormatItem.fromVideoSpec("1920,1080,50,vp9", false));
-        droppedFramesBefore("avc", "-LPIayq78Zw", 1.5f);
+        droppedFramesBefore("av01", "-LPIayq78Zw", 1.5f);
         TestController controller = new TestController(video("nnwnqpQ_Gho"), null,
                 speedPlayerStub(formats, formats.get(0), 1.5f, new ArrayList<>()));
         controller.onPlay();
@@ -4266,16 +4435,16 @@ public class ErrorFixerControllerTest {
     }
 
     /**
-     * BQJTQQ6T #3: AVC 1080p50 at 1.6x went to VP9, which had dropped at that rate too. Every codec of the size dropping: the next size
-     * down.
+     * BQJTQQ6T #3: 1080p50 at 1.6x went to VP9, which had dropped at that rate too. Every codec of the size dropping, and no AVC of it to
+     * thin: the next size down.
      */
     @Test
     public void framesDroppedWhereEveryCodecDropsLowerTheQuality() throws Exception {
         List<FormatItem> formats = Arrays.asList(
-                ExoFormatItem.fromVideoSpec("1920,1080,50,avc", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,50,av01", false),
                 ExoFormatItem.fromVideoSpec("1920,1080,50,vp9", false),
-                ExoFormatItem.fromVideoSpec("1280,720,50,avc", false));
-        droppedFramesBefore("avc", "yVs-o0sfXp4", 1.6f);
+                ExoFormatItem.fromVideoSpec("1280,720,50,av01", false));
+        droppedFramesBefore("av01", "yVs-o0sfXp4", 1.6f);
         droppedFramesBefore("vp9", "hgcXz1YNzZM", 1.6f);
         TestController controller = new TestController(video("cxRv8roC4uY"), null,
                 speedPlayerStub(formats, formats.get(0), 1.6f, new ArrayList<>()));
@@ -4369,9 +4538,280 @@ public class ErrorFixerControllerTest {
         assertEquals(Collections.emptyList(), selected);
 
         droppedFramesBefore("av01", "nnwnqpQ_Gho", 1.5f);
+        FrameThinning.addShort(RuntimeEnvironment.getApplication(), "nnwnqpQ_Gho", "av1", 1080, 50, 1.5f);
+        // Thinned too, to both targets
+        droppedFramesThinnedBefore(60, 1080, 50, 1.5f, "MP7apWQEHNY");
+        droppedFramesThinnedBefore(45, 1080, 50, 1.5f, "MP7apWQEHNY");
         droppedFramesBefore("avc", "MP7apWQEHNY", 1.5f);
         controller.onSpeedChanged(1.5f);
         assertEquals(Collections.emptyList(), selected);
+    }
+
+    /**
+     * An AVC video dropped frames as it was thinned to the target (see FrameThinning), in this run or one before
+     */
+    private static void droppedFramesThinnedBefore(int target, int size, int frameRate, float speed, String videoId) {
+        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("avc/" + target, size, frameRate, speed), videoId);
+    }
+
+    private static List<FormatItem> sixtyFpsFormats() {
+        return Arrays.asList(
+                ExoFormatItem.fromVideoSpec("3840,2160,60,vp9", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,60,vp9", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,60,avc", false),
+                ExoFormatItem.fromVideoSpec("1280,720,60,avc", false),
+                ExoFormatItem.fromVideoSpec("1280,720,30,avc", false),
+                ExoFormatItem.fromVideoSpec("1280,720,30,vp9", false));
+    }
+
+    /**
+     * P48M563T: 720p60 at 1.75-2x dropped 8754 frames in 14 min, then went to 720p30. AVC keeps its size: fewer of its frames are
+     * decoded, the first video too, then fewer still. Dropped as thinned as it gets, it's what it was before: a frame rate that keeps up.
+     */
+    @Test
+    public void avcThatDropsAtASpeedIsThinnedBeforeItsLowered() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FormatItem[] playing = {formats.get(2)};
+        TestController controller = new TestController(video("TIJtak4XU94"), null, switchingPlayerStub(formats, playing, 2f));
+        controller.onPlay();
+
+        PlayerFailure first = dropShort(controller, false);
+        assertEquals(Collections.singletonList("thin_frames:60"), first.getActions());
+        assertNull(first.getDetail("thinnedTo"));
+        assertEquals(60, FrameThinning.getTarget());
+        assertEquals(formats.get(2), playing[0]);
+
+        PlayerFailure second = dropShort(controller, false);
+        assertEquals(Collections.singletonList("thin_frames:45"), second.getActions());
+        assertEquals(60, second.getDetail("thinnedTo"));
+        assertEquals(45, FrameThinning.getTarget());
+        assertEquals(formats.get(2), playing[0]);
+
+        // Of the codec playing
+        assertEquals(Collections.singletonList("lower_fps:30"), dropShort(controller, false).getActions());
+        assertEquals(formats.get(4), playing[0]);
+        assertEquals(0, controller.mRestarts.size());
+        // Its drops at 2x say nothing of 1x, thinned or not
+        assertEquals(0, FrameDropCodecs.count(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("avc", 1080, 60, 1)));
+        assertEquals(1, FrameDropCodecs.count(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("avc/short", 1080, 60, 2)));
+    }
+
+    /**
+     * E2S887JN: 4K60 at 2x went down to 720p30. The biggest AVC keeps up thinned, from its start, in the player that plays.
+     */
+    @Test
+    public void dropsAtASpeedPlayTheBiggestAvcThinned() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FormatItem[] playing = {formats.get(0)};
+        TestController controller = new TestController(video("TIJtak4XU94"), null, switchingPlayerStub(formats, playing, 2f));
+        controller.onPlay();
+
+        dropShort(controller, true).record();
+
+        assertEquals(Arrays.asList("other_codec:avc", "lower_quality", "thin_frames:60"), getActions(mLog.readAll().get(0)));
+        assertEquals(formats.get(2), playing[0]);
+        assertEquals(60, FrameThinning.getTarget());
+        assertEquals(1080, getPlayerData().getTempVideoFormat().getHeight());
+        assertEquals("avc", codecOf(getPlayerData().getTempVideoFormat()));
+        assertEquals(0, controller.mRestarts.size());
+    }
+
+    /**
+     * The Sansui's 1080p50 at 1.5x dropped up to 19-28 % in AV1, VP9 and AVC alike: the size stays, in AVC, not one codec after another
+     */
+    @Test
+    public void dropsAtOneAndAHalfTimesPlayTheAvcOfTheSizeThinned() throws Exception {
+        List<FormatItem> formats = Arrays.asList(
+                ExoFormatItem.fromVideoSpec("1920,1080,50,av01", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,50,vp9", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,50,avc", false),
+                ExoFormatItem.fromVideoSpec("1280,720,50,av01", false));
+        droppedFramesBefore("av01", "-LPIayq78Zw", 1.5f);
+        FormatItem[] playing = {formats.get(0)};
+        TestController controller = new TestController(video("nnwnqpQ_Gho"), null, switchingPlayerStub(formats, playing, 1.5f));
+        controller.onPlay();
+
+        dropShort(controller, false).record();
+
+        assertEquals(Arrays.asList("other_codec:avc", "thin_frames:60"), getActions(mLog.readAll().get(0)));
+        assertEquals(formats.get(2), playing[0]);
+        assertEquals(0, controller.mRestarts.size());
+    }
+
+    /**
+     * A format that keeps up with all of its frames before a thinned one of its size: its frames are evenly spaced
+     */
+    @Test
+    public void aRateThatKeepsUpGoesBeforeAThinnedOneOfItsSize() throws Exception {
+        List<FormatItem> formats = Arrays.asList(
+                ExoFormatItem.fromVideoSpec("2560,1440,60,vp9", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,60,avc", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,30,vp9", false));
+        FormatItem[] playing = {formats.get(0)};
+        TestController controller = new TestController(video("TIJtak4XU94"), null, switchingPlayerStub(formats, playing, 2f));
+        controller.onPlay();
+
+        dropShort(controller, true).record();
+
+        assertEquals(Collections.singletonList("lower_fps:30"), getActions(mLog.readAll().get(0)));
+        assertEquals(formats.get(2), playing[0]);
+        assertEquals(0, FrameThinning.getTarget());
+    }
+
+    /**
+     * AVC known to drop at the rate is thinned from its start, one that dropped thinned to 60 to the next target. The user's pick too:
+     * its format stays.
+     */
+    @Test
+    public void avcKnownToDropAtTheSpeedIsThinnedFromItsStart() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("avc/short", 1080, 60, 2), "A0pu-h9qjDc");
+        List<FormatItem> selected = new ArrayList<>();
+        TestController controller = new TestController(video("TIJtak4XU94"), null, speedPlayerStub(formats, formats.get(2), 2f, selected));
+        FormatAttempts.onNewVideo(RuntimeEnvironment.getApplication(), "TIJtak4XU94");
+
+        try {
+            controller.onTrackChanged(formats.get(2));
+            assertEquals(60, FrameThinning.getTarget());
+
+            // Another video
+            controller.onNewVideo(video("EOIkoWmVRBs"));
+            assertEquals(0, FrameThinning.getTarget());
+
+            droppedFramesThinnedBefore(60, 1080, 60, 2, "A0pu-h9qjDc");
+            controller.onVideoFormatPicked();
+            controller.onTrackChanged(formats.get(2));
+            assertEquals(45, FrameThinning.getTarget());
+            assertEquals(Collections.emptyList(), selected);
+        } finally {
+            FormatAttempts.end(RuntimeEnvironment.getApplication());
+        }
+    }
+
+    /**
+     * 0HCC641V: known to drop at the speed, AV1 is left before it plays: for AVC of its size, thinned, though AVC dropped there too with
+     * all of its frames decoded
+     */
+    @Test
+    public void aFasterSpeedPlaysAvcThinnedFromTheStart() throws Exception {
+        List<FormatItem> formats = Arrays.asList(
+                ExoFormatItem.fromVideoSpec("1920,1080,50,av01", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,50,vp9", false),
+                ExoFormatItem.fromVideoSpec("1920,1080,50,avc", false));
+        droppedFramesBefore("av01", "-LPIayq78Zw", 1.5f);
+        droppedFramesBefore("av01", "nnwnqpQ_Gho", 1.5f);
+        droppedFramesBefore("avc", "nnwnqpQ_Gho", 1.5f);
+        FrameThinning.addShort(RuntimeEnvironment.getApplication(), "nnwnqpQ_Gho", "av1", 1080, 50, 1.5f);
+        List<FormatItem> selected = new ArrayList<>();
+        TestController controller = new TestController(video("EOIkoWmVRBs"), null,
+                speedPlayerStub(formats, formats.get(0), 1.5f, selected));
+        FormatAttempts.onNewVideo(RuntimeEnvironment.getApplication(), "EOIkoWmVRBs");
+
+        try {
+            controller.onTrackChanged(formats.get(0));
+
+            assertEquals(Collections.singletonList(formats.get(2)), selected);
+            assertEquals(60, FrameThinning.getTarget());
+        } finally {
+            FormatAttempts.end(RuntimeEnvironment.getApplication());
+        }
+    }
+
+    /**
+     * The speed told is the one to come: the player's own still reads the one before (see ErrorFixerController#onSpeedChanged)
+     */
+    @Test
+    public void aSpeedSetWhileItPlaysCountsAtOnce() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("vp9", 2160, 60, 2), "A0pu-h9qjDc");
+        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("vp9", 2160, 60, 2), "EOIkoWmVRBs");
+        FrameThinning.addShort(RuntimeEnvironment.getApplication(), "EOIkoWmVRBs", "vp9", 2160, 60, 2);
+        List<FormatItem> selected = new ArrayList<>();
+        TestController controller = new TestController(video("TIJtak4XU94"), null, speedPlayerStub(formats, formats.get(0), 1f, selected));
+
+        controller.onSpeedChanged(2f);
+
+        assertEquals(Collections.singletonList(formats.get(2)), selected);
+        assertEquals(60, FrameThinning.getTarget());
+    }
+
+    /**
+     * AVC that dropped thinned to both targets on the device, on this video or two others: the frame rate that keeps up, from the start
+     */
+    @Test
+    public void avcThatDroppedThinnedStartsAtAFrameRateThatKeepsUp() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FrameDropCodecs.add(RuntimeEnvironment.getApplication(), FrameDropCodecs.kindOf("avc/short", 1080, 60, 2), "TIJtak4XU94");
+        droppedFramesThinnedBefore(60, 1080, 60, 2, "TIJtak4XU94");
+        droppedFramesThinnedBefore(45, 1080, 60, 2, "TIJtak4XU94");
+        List<FormatItem> selected = new ArrayList<>();
+        TestController controller = new TestController(video("TIJtak4XU94"), null, speedPlayerStub(formats, formats.get(2), 2f, selected));
+
+        controller.onTrackChanged(formats.get(2));
+
+        assertEquals(Collections.singletonList(formats.get(4)), selected);
+    }
+
+    /**
+     * A Fire TV Stick 4K at 3x: 30 % of the frames of AVC 1080p60 dropped late, and a new picture at 92 % of the screen's refreshes, 83 %
+     * thinned. Not thinned with 50 a second or more, nor where it isn't known: the fixes there were before.
+     */
+    @Test
+    public void aScreenThatGetsEnoughNewPicturesIsntThinned() throws Exception {
+        for (Float newPictures : new Float[] {55.1f, 50f, null}) {
+            for (int playingIndex : new int[] {1, 2}) {
+                List<FormatItem> formats = sixtyFpsFormats();
+                FormatItem[] playing = {formats.get(playingIndex)};
+                TestController controller = new TestController(video("TIJtak4XU94"), null, switchingPlayerStub(formats, playing, 2f));
+                controller.onPlay();
+
+                assertEquals(Collections.emptyList(), drop(controller, false, newPictures).getActions());
+                assertEquals(Collections.singletonList("lower_fps:30"), drop(controller, true, newPictures).getActions());
+                assertEquals(30, Math.round(playing[0].getFrameRate()));
+                assertEquals(0, FrameThinning.getTarget());
+                assertFalse(FrameThinning.wasShort(RuntimeEnvironment.getApplication(), playingIndex == 1 ? "vp9" : "avc", 1080, 60, 2));
+                clearDropKinds();
+            }
+        }
+    }
+
+    private static void clearDropKinds() {
+        RuntimeEnvironment.getApplication().getSharedPreferences("frame_drop_counts", 0).edit().clear().commit();
+    }
+
+    /**
+     * At 1x every frame is decoded, whatever dropped
+     */
+    @Test
+    public void avcThatDropsAtTheNormalSpeedIsntThinned() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FormatItem[] playing = {formats.get(2)};
+        TestController controller = new TestController(video("TIJtak4XU94"), null, switchingPlayerStub(formats, playing, 1f));
+        controller.onPlay();
+
+        dropFramesAgain(controller);
+
+        assertEquals(0, FrameThinning.getTarget());
+        assertEquals(Collections.singletonList("lower_quality"), getActions(mLog.readAll().get(0)));
+    }
+
+    /**
+     * A live stream isn't sent to AVC to be thinned: most are made with no frames to leave out
+     */
+    @Test
+    public void aLiveStreamIsntSentToAThinnedAvc() throws Exception {
+        List<FormatItem> formats = sixtyFpsFormats();
+        FormatItem[] playing = {formats.get(1)};
+        Video live = video("TIJtak4XU94");
+        live.isLive = true;
+        TestController controller = new TestController(live, null, switchingPlayerStub(formats, playing, 2f));
+        controller.onPlay();
+
+        dropShort(controller, true).record();
+
+        assertEquals(Collections.singletonList("lower_fps:30"), getActions(mLog.readAll().get(0)));
+        assertEquals(formats.get(5), playing[0]);
+        assertEquals(0, FrameThinning.getTarget());
     }
 
     /**
@@ -4590,9 +5030,41 @@ public class ErrorFixerControllerTest {
     }
 
     private static void dropFrames(TestController controller) {
+        drop(controller).record();
+    }
+
+    /**
+     * Not recorded: the ones of a minute are recorded as the first and the last
+     */
+    private static PlayerFailure drop(TestController controller) {
+        return drop(controller, false, null);
+    }
+
+    /**
+     * With 9 new pictures a second on the screen, as the Fire TV Stick 4K's software decoder left it with
+     */
+    private static PlayerFailure dropShort(TestController controller, boolean isAgain) {
+        return drop(controller, isAgain, 9f);
+    }
+
+    /**
+     * @param isAgain reported before, with no fix
+     * @param newPictures the screen, of 60 Hz, got a second, null when not known
+     */
+    private static PlayerFailure drop(TestController controller, boolean isAgain, Float newPictures) {
         PlayerFailure failure = PlayerFailure.create(RuntimeEnvironment.getApplication(), PlaybackHealth.KIND_FRAME_DROPS);
+
+        if (isAgain) {
+            failure.detail("dropsAgain", true);
+        }
+
+        if (newPictures != null) {
+            failure.detail("newPicturesPerSecond", newPictures).detail("refreshRate", 59.94);
+        }
+
         controller.onHealthFailure(PlaybackHealth.KIND_FRAME_DROPS, failure);
-        failure.record();
+
+        return failure;
     }
 
     /**
@@ -5342,6 +5814,7 @@ public class ErrorFixerControllerTest {
         controller.onEngineError(PlayerEventListener.ERROR_TYPE_SOURCE, PlayerEventListener.RENDERER_INDEX_UNKNOWN,
                 new HttpDataSourceException("Unable to connect", new UnknownHostException("Unable to resolve host"), dataSpec(),
                         HttpDataSourceException.TYPE_OPEN));
+        controller.mHasNetwork = true;
         controller.onNetworkReturned();
         controller.onNetworkReturned();
 
@@ -6102,7 +6575,7 @@ public class ErrorFixerControllerTest {
         TestController controller = new TestController(video("34BTqsu1ph8"), null, player);
         PlayerFailure failure = PlayerFailure.create(RuntimeEnvironment.getApplication(), PlayerFailure.KIND_TRACK_LOAD_ERROR);
 
-        controller.onSubtitleLoadError(failure, 429);
+        controller.onSubtitleLoadError(failure, 429, Uri.parse("https://www.youtube.com/api/timedtext?lang=en&tlang=es"));
         failure.record();
 
         JSONObject event = mLog.readAll().get(0);
@@ -6123,14 +6596,15 @@ public class ErrorFixerControllerTest {
         PlayerFailure failure = PlayerFailure.create(RuntimeEnvironment.getApplication(), PlayerFailure.KIND_TRACK_LOAD_ERROR);
 
         try {
-            controller.onSubtitleLoadError(failure, 429);
+            controller.onSubtitleLoadError(failure, 429, Uri.parse("https://www.youtube.com/api/timedtext?lang=en"));
             failure.record();
 
             assertEquals(Collections.singletonList("disable_subtitles_for_video"), getActions(mLog.readAll().get(0)));
             assertEquals(Collections.singletonList(FormatItem.SUBTITLE_NONE), set);
             assertTrue(getPlayerData().isSubtitlesOffFor("eXUgFSMAd5U"));
             assertEquals(1, ShadowToast.shownToastCount());
-            assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_subtitles_off_for_video),
+            assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_subtitles_off_for_video_reason,
+                    "HTTP 429 (www.youtube.com)"),
                     ShadowToast.getTextOfLatestToast());
         } finally {
             getPlayerData().clearSubtitlesOffFor("eXUgFSMAd5U");
@@ -6147,7 +6621,7 @@ public class ErrorFixerControllerTest {
         try {
             for (int i = 0; i < 2; i++) {
                 PlayerFailure failure = PlayerFailure.create(RuntimeEnvironment.getApplication(), PlayerFailure.KIND_TRACK_LOAD_ERROR);
-                controller.onSubtitleLoadError(failure, 503);
+                controller.onSubtitleLoadError(failure, 503, Uri.parse("https://www.youtube.com/api/timedtext?lang=en"));
                 failure.record();
             }
 
@@ -6171,7 +6645,8 @@ public class ErrorFixerControllerTest {
 
             assertEquals(Arrays.asList("disable_subtitles_for_video", "reload_video"), getActions(mLog.readAll().get(0)));
             assertEquals(1, ShadowToast.shownToastCount());
-            assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_subtitles_off_for_video),
+            assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_subtitles_off_for_video_reason,
+                    "Response code: 429"),
                     ShadowToast.getTextOfLatestToast());
         } finally {
             getPlayerData().clearSubtitlesOffFor("eXUgFSMAd5U");
@@ -6191,7 +6666,8 @@ public class ErrorFixerControllerTest {
 
             assertEquals(Arrays.asList("disable_subtitles_for_video", "reload_video"), getActions(mLog.readAll().get(0)));
             assertEquals(1, ShadowToast.shownToastCount());
-            assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_subtitles_off_for_video),
+            assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_subtitles_off_for_video_reason,
+                    "Response code: 429"),
                     ShadowToast.getTextOfLatestToast());
         } finally {
             getPlayerData().clearSubtitlesOffFor("eXUgFSMAd5U");

@@ -136,7 +136,7 @@ public class ExoMediaSourceFactory {
     static {
         // The SABR init answer kept whole while new connections are slow: its connection is the first media chunk's then (see
         // AdaptiveReadTimeout#isConnectSlow)
-        SabrExtractorInput.setInitReadPolicy(AdaptiveReadTimeout::isConnectSlow);
+        SabrExtractorInput.setInitReadPolicy(AdaptiveReadTimeout::isInitReadToEnd);
         // Why a session a crawl cut asked for wasn't swapped in, told with that cut (see FormatAttempts#onSessionRenewalFailed): from
         // the thread its answer came on to the player's
         SabrManifest.setSessionRenewalListener(reason -> Utils.post(() -> FormatAttempts.onSessionRenewalFailed(reason)));
@@ -209,13 +209,12 @@ public class ExoMediaSourceFactory {
     }
 
     /**
-     * The engine of the player's connections: the one chosen in the settings, unless it can't be, or a video's SABR response asked for
-     * OkHttp (see NetworkEngineFallback). IPv6 doesn't connect: only OkHttp can leave it out, the saved engine is used again after a
-     * restart.
+     * The engine of the player's connections: the one of the settings (see Utils#getPlayerDataSource), unless a video's SABR response
+     * asked for OkHttp (see NetworkEngineFallback). IPv6 that doesn't connect doesn't change it: that's for the app's own requests, and
+     * for the player's while OkHttp is its engine (see OkHttpManager#isIpv6Disabled).
      */
     private int getDataSource() {
-        return OkHttpManager.isIpv6Disabled() || NetworkEngineFallback.isOkHttp() ? PlayerTweaksData.PLAYER_DATA_SOURCE_OKHTTP
-                : PlayerTweaksData.instance(mContext).getPlayerDataSource();
+        return NetworkEngineFallback.isOkHttp() ? PlayerTweaksData.PLAYER_DATA_SOURCE_OKHTTP : Utils.getPlayerDataSource(mContext);
     }
 
     /**
@@ -298,7 +297,11 @@ public class ExoMediaSourceFactory {
                 }
                 return dashSource;
             case C.TYPE_HLS:
-                HlsMediaSource hlsSource = new HlsMediaSource.Factory(getMediaDataSourceFactory()).createMediaSource(uri);
+                // A refused segment or playlist (HTTP 401 or 403) isn't asked for again, as DASH's isn't: the default's three more tries
+                // held the start 3-6 s before the next client was asked
+                HlsMediaSource hlsSource = new HlsMediaSource.Factory(getMediaDataSourceFactory())
+                        .setLoadErrorHandlingPolicy(new DashDefaultLoadErrorHandlingPolicy())
+                        .createMediaSource(uri);
                 if (mTrackErrorFixer != null) {
                     hlsSource.addEventListener(Utils.sHandler, mTrackErrorFixer);
                 }
@@ -306,6 +309,7 @@ public class ExoMediaSourceFactory {
             case C.TYPE_OTHER:
                 ExtractorMediaSource extractorSource = new ExtractorMediaSource.Factory(getMediaDataSourceFactory())
                         .setExtractorsFactory(new DefaultExtractorsFactory())
+                        .setLoadErrorHandlingPolicy(new DashDefaultLoadErrorHandlingPolicy()) // as HLS's
                         .createMediaSource(uri);
                 if (mTrackErrorFixer != null) {
                     extractorSource.addEventListener(Utils.sHandler, mTrackErrorFixer);

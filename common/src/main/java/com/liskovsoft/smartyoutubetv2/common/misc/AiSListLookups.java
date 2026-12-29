@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 
 import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.sharedutils.rx.RxHelper;
+import com.liskovsoft.smartyoutubetv2.common.diagnostics.HomeLoads;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -26,11 +27,12 @@ import io.reactivex.subjects.PublishSubject;
 import io.reactivex.subjects.Subject;
 
 /**
- * What AiSList needs to know of a page: its lists, the handles of the channel names and YouTube's AI labels of the videos. The page is
- * held for it (see HiddenVideoResolver), {@value #MAX_HOLD_MS} ms at most: a request per unknown channel, a few at a time, took 24
- * seconds for a page of search results. Then the page is shown with what's known, and the lookups left go on, the ones not started
- * too. The filters are applied again to the cards shown as their answers come (see ShownVideoFilter), a few answers together: a video
- * gets its mark then, or goes where its list hides.<br/>
+ * What AiSList needs to know of a page: its lists, the handles of the channel names and YouTube's AI labels of the videos. And which of
+ * its videos are collaborations (see CollaborationManager). The page is held for it (see HiddenVideoResolver), {@value #MAX_HOLD_MS} ms
+ * at most: a request per unknown channel, a few at a time, took 24 seconds for a page of search results, and the channel searches
+ * YouTube refused over 29 for one of Subscriptions. Then the page is shown with what's known, and the lookups left go on, the ones not
+ * started too. The filters are applied again to the cards shown as their answers come (see ShownVideoFilter), a few answers together: a
+ * video gets its mark then, or goes where it's hidden.<br/>
  * The pages shown share one queue for the names left, so they never crowd the requests of a page still held.<br/>
  * Ends with its owner (e.g. another search), otherwise once everything is known. A failed lookup leaves its video shown.
  */
@@ -55,14 +57,20 @@ final class AiSListLookups implements Disposable {
     private final boolean mUsesLists;
     private final Map<String, String> mNames;
     private final Collection<String> mLabelIds;
+    private final Collection<String> mAuthors;
     @Nullable
     private final CompositeDisposable mOwner;
     private final AsyncSubject<Boolean> mLabels = AsyncSubject.create();
+    private final AsyncSubject<Boolean> mCollaborations = AsyncSubject.create();
     private final BehaviorSubject<Boolean> mEnded = BehaviorSubject.create();
     private final CompositeDisposable mActions = new CompositeDisposable();
     private volatile boolean mAreListsKnown;
     private volatile boolean mIsPageOut;
-    // Of the lookups that go on after the wait: the lists, the names, the labels
+    @Nullable
+    private HomeLoads.Recorder mHomeLoad;
+    @Nullable
+    private Object mHomePage;
+    // Of the lookups that go on after the wait: the lists, the names, the labels, the collaborations
     private int mPartsLeft;
     private boolean mIsFinished;
 
@@ -70,15 +78,30 @@ final class AiSListLookups implements Disposable {
      * @param usesLists a list of AiSList applies to the page: known handles are checked against them too, e.g. at the first start
      * @param names the names AiSList alone needs (see AiSListManager.resolveHandles)
      * @param labelIds the videos to ask YouTube's label of (see AiLabelManager.resolve)
+     * @param authors the channel names that might be a collaboration's (see CollaborationManager.resolve)
      * @param owner ends the lookups that go on after the wait when it's cleared, null: they go on till everything is known
      */
-    AiSListLookups(Context context, boolean usesLists, Map<String, String> names, Collection<String> labelIds, @Nullable CompositeDisposable owner) {
+    AiSListLookups(Context context, boolean usesLists, Map<String, String> names, Collection<String> labelIds, Collection<String> authors,
+                   @Nullable CompositeDisposable owner) {
         mContext = context.getApplicationContext();
         mManager = AiSListManager.instance(context);
         mUsesLists = usesLists;
         mNames = names;
         mLabelIds = labelIds;
+        mAuthors = authors;
         mOwner = owner;
+    }
+
+    /**
+     * Times the wait for each of the lookups (see {@link #hold}), not the ones that go on after it
+     * @param homeLoad the load of Home the page is of, null when it's of another section
+     * @param page as HomeLoads.Recorder#onPage got it
+     */
+    void timeFor(@Nullable HomeLoads.Recorder homeLoad, Object page) {
+        if (homeLoad != null) {
+            mHomeLoad = homeLoad;
+            mHomePage = page;
+        }
     }
 
     /**
@@ -86,7 +109,7 @@ final class AiSListLookups implements Disposable {
      * @param before looked up before the names: the ones the page is held for whatever it takes
      */
     Observable<Boolean> hold(Observable<Boolean> before) {
-        if (!mUsesLists && mNames.isEmpty() && mLabelIds.isEmpty()) {
+        if (!mUsesLists && mNames.isEmpty() && mLabelIds.isEmpty() && mAuthors.isEmpty()) {
             return Observable.just(true);
         }
 
@@ -94,11 +117,18 @@ final class AiSListLookups implements Disposable {
             // Not by the wait: its end would cancel them
             mActions.add(AiLabelManager.instance(mContext).resolve(mLabelIds)
                     .subscribe(mLabels::onNext, mLabels::onError, mLabels::onComplete));
+            mActions.add(CollaborationManager.instance(mContext).resolve(mAuthors)
+                    .subscribe(mCollaborations::onNext, mCollaborations::onError, mCollaborations::onComplete));
 
             Observable<Boolean> lists = mUsesLists ? mManager.awaitLists().doOnNext(ended -> mAreListsKnown = true) : Observable.just(true);
             Observable<Boolean> names = mNames.isEmpty() ? Observable.just(true) : before.concatMap(known -> mManager.resolveHandles(mNames));
 
-            return Observable.zip(lists, names, mLabels, (listed, named, labelled) -> true)
+            return Observable.zip(
+                    HomeLoads.track(mHomeLoad, mHomePage, HomeLoads.WAIT_AI_LISTS, lists),
+                    HomeLoads.track(mHomeLoad, mHomePage, HomeLoads.WAIT_AI_NAMES, names),
+                    HomeLoads.track(mHomeLoad, mHomePage, HomeLoads.WAIT_AI_LABELS, mLabels),
+                    HomeLoads.track(mHomeLoad, mHomePage, HomeLoads.WAIT_COLLABORATIONS, mCollaborations),
+                    (listed, named, labelled, collaborated) -> true)
                     // Ends the names' lookups not started too: they start again from where they were (see goOn)
                     .timeout(MAX_HOLD_MS, TimeUnit.MILLISECONDS, getScheduler(), Observable.defer(() -> {
                         goOn();
@@ -111,7 +141,8 @@ final class AiSListLookups implements Disposable {
      * The page is shown: its lookups left, without it waiting
      */
     private void goOn() {
-        Log.d(TAG, "The page is shown before all is known of its %s channel names and %s videos", mNames.size(), mLabelIds.size());
+        Log.d(TAG, "The page is shown before all is known of its %s channel names, %s videos and %s possible collaborations",
+                mNames.size(), mLabelIds.size(), mAuthors.size());
 
         if (mOwner != null) {
             mOwner.add(this);
@@ -126,6 +157,10 @@ final class AiSListLookups implements Disposable {
 
         if (!mLabels.hasComplete()) {
             goOnWith(mLabels);
+        }
+
+        if (!mCollaborations.hasComplete()) {
+            goOnWith(mCollaborations);
         }
 
         getLateNames().onNext(Observable.defer(() -> isDisposed() ? Observable.<String>empty() : mManager.lookUpHandles(mNames))

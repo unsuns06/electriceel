@@ -40,6 +40,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.BrowseProcessorManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.HiddenVideoResolver;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MembersVideos;
+import com.liskovsoft.smartyoutubetv2.common.misc.UnlocalizedTitleManager;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AiSListFilterData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AutoChaptersData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
@@ -48,12 +49,14 @@ import com.liskovsoft.smartyoutubetv2.common.utils.ErrorMessages;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.disposables.Disposable;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class SuggestionsController extends BasePlayerController {
     private static final String TAG = SuggestionsController.class.getSimpleName();
@@ -65,6 +68,10 @@ public class SuggestionsController extends BasePlayerController {
     private ContentService mContentService;
     private BrowseProcessorManager mBrowseProcessor;
     private Video mNextSectionVideo;
+    /**
+     * The title of the next video, looked up (see showNextTitle)
+     */
+    private Disposable mNextTitleAction;
     /**
      * Of the video playing, as its metadata gave them: a video to play instead of the next one the Members setting hides (see getNext)
      */
@@ -110,6 +117,10 @@ public class SuggestionsController extends BasePlayerController {
      */
     @VisibleForTesting
     static final long[] METADATA_RETRY_REFUSED_MS = {15_000};
+    /**
+     * Between two rows of the suggestions (see appendSuggestionRow): the player's frames and the keys pressed go in between
+     */
+    private static final long ROW_PERIOD_MS = 30;
     /**
      * Of the last load of the metadata (see loadSuggestions): going on, failed or asked again soon
      */
@@ -311,7 +322,13 @@ public class SuggestionsController extends BasePlayerController {
 
         MediaGroup mediaGroup = group.getMediaGroup();
 
-        Disposable continueAction = HiddenVideoResolver.resolveGroup(getContext(), mContentService.continueGroupObserve(mediaGroup), group.getSection())
+        Observable<MediaGroup> page = mContentService.continueGroupObserve(mediaGroup);
+        // Read on for the video playing or the next one, page after page: not held for the titles, its cards get them after
+        Observable<MediaGroup> resolved = callback != null ?
+                HiddenVideoResolver.resolveGroupWithoutTitles(getContext(), page, group.getSection(), null) :
+                HiddenVideoResolver.resolveGroup(getContext(), page, group.getSection());
+
+        Disposable continueAction = resolved
                 .subscribe(
                         continueMediaGroup -> {
                             getPlayer().showProgressBar(false);
@@ -368,11 +385,38 @@ public class SuggestionsController extends BasePlayerController {
             return false;
         }
 
-        getPlayer().setNextTitle(getNext());
+        showNextTitle(getNext());
 
         appendDislikes(video);
 
         return true;
+    }
+
+    /**
+     * With the Unlocalized video titles option, as its channel wrote it (see UnlocalizedTitleManager): YouTube's next video isn't a card
+     * that had it looked up. It's known then by the time the video plays.
+     */
+    void showNextTitle(@Nullable Video next) {
+        RxHelper.disposeActions(mNextTitleAction);
+
+        if (getPlayer() == null) {
+            return;
+        }
+
+        UnlocalizedTitleManager.addKnownTitle(next);
+        getPlayer().setNextTitle(next);
+
+        if (next == null || getContext() == null) {
+            return;
+        }
+
+        mNextTitleAction = UnlocalizedTitleManager.instance(getContext()).followFirst(next).subscribe(
+                video -> {
+                    if (getPlayer() != null) {
+                        getPlayer().setNextTitle(video);
+                    }
+                },
+                error -> Log.e(TAG, "Can't show the unlocalized title: %s", error.getMessage()));
     }
 
     public void loadSuggestions(Video video) {
@@ -472,7 +516,10 @@ public class SuggestionsController extends BasePlayerController {
 
         // NOTE: Load suggestions from mediaItem isn't robust. Because playlistId may be initialized from RemoteControlManager.
         // Video might be loaded from Channels section (has playlistParams)
-        observable = mMediaItemService.getMetadataObserve(video.videoId, video.getPlaylistId(), video.playlistIndex, video.playlistParams);
+        // With the click tracking of the tile it was opened from, as YouTube's own app sends it: what YouTube learns which of the
+        // feed's videos are watched by. Not with a refresh, which no tap asked for.
+        observable = mMediaItemService.getMetadataObserve(video.videoId, video.getPlaylistId(), video.playlistIndex, video.playlistParams,
+                trigger != null ? video.clickTrackingParams : null);
 
         if (trigger != null) {
             onMetadataAsked(video, trigger);
@@ -792,8 +839,9 @@ public class SuggestionsController extends BasePlayerController {
 
         Log.d(TAG, "continueShortsGroup: %s", group.getTitle());
 
-        mShortsContinueAction = HiddenVideoResolver.resolveGroup(getContext(), mContentService.continueGroupObserve(group.getMediaGroup()),
-                        group.getSection())
+        // Not held for the titles: the next Short may be waited for, and gets its own as it plays
+        mShortsContinueAction = HiddenVideoResolver.resolveGroupWithoutTitles(getContext(),
+                        mContentService.continueGroupObserve(group.getMediaGroup()), group.getSection(), null)
                 .subscribe(
                         page -> onShortsPage(group, page),
                         error -> {
@@ -814,7 +862,7 @@ public class SuggestionsController extends BasePlayerController {
                 getPlayer().updateSuggestions(videoGroup); // its row (see appendSectionPlaylistIfNeeded)
             }
 
-            getPlayer().setNextTitle(getNext());
+            showNextTitle(getNext());
         }
 
         answerNextShort(group);
@@ -1002,39 +1050,52 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     private void appendSuggestionRows(Video video, List<MediaGroup> suggestions) {
-        if (getPlayer() == null) {
+        appendSuggestionRow(video, suggestions, 0);
+    }
+
+    /**
+     * FIX: one row at a time, the next one ROW_PERIOD_MS later: all of them in one pass held the main thread for up to 1,515 ms as the
+     * video began to play, and frames were dropped with it (MKZ1Q409 #1). A new video drops the rows left (see disposeActions).
+     */
+    private void appendSuggestionRow(Video video, List<MediaGroup> suggestions, int groupIndex) {
+        if (getPlayer() == null || groupIndex >= suggestions.size()) {
             return;
         }
 
-        int groupIndex = -1;
+        MediaGroup group = suggestions.get(groupIndex);
+        // Remove duplicated playlist
+        boolean isDuplicated = groupIndex == 0 && video.isSectionPlaylistEnabled(getContext()) && video.belongsToSamePlaylistGroup();
 
-        for (MediaGroup group : suggestions) {
-            groupIndex++;
+        if (isDuplicated || group == null || group.isEmpty()) {
+            appendSuggestionRow(video, suggestions, groupIndex + 1);
+            return;
+        }
 
-            // Remove duplicated playlist
-            if (groupIndex == 0 && video.isSectionPlaylistEnabled(getContext()) && video.belongsToSamePlaylistGroup()) {
-                continue;
+        // Before the row: what it asks for may end this video's rows (a new video)
+        if (groupIndex + 1 < suggestions.size()) {
+            mActions.add(Observable.timer(ROW_PERIOD_MS, TimeUnit.MILLISECONDS, AndroidSchedulers.mainThread())
+                    .subscribe(
+                            time -> appendSuggestionRow(video, suggestions, groupIndex + 1),
+                            error -> Log.e(TAG, "appendSuggestionRow error: %s", error.getMessage())
+                    ));
+        }
+
+        VideoGroup videoGroup = VideoGroup.from(group);
+
+        if (TextUtils.isEmpty(videoGroup.getTitle())) {
+            videoGroup.setTitle(getContext().getString(R.string.suggestions));
+            if (getPlayerTweaksData().isSuggestionsHorizontallyScrolled()) {
+                videoGroup.setId(videoGroup.getTitle().hashCode()); // merge by the id
             }
+        }
 
-            if (group != null && !group.isEmpty()) {
-                VideoGroup videoGroup = VideoGroup.from(group);
+        getPlayer().updateSuggestions(videoGroup);
+        mBrowseProcessor.process(videoGroup);
 
-                if (TextUtils.isEmpty(videoGroup.getTitle())) {
-                    videoGroup.setTitle(getContext().getString(R.string.suggestions));
-                    if (getPlayerTweaksData().isSuggestionsHorizontallyScrolled()) {
-                        videoGroup.setId(videoGroup.getTitle().hashCode()); // merge by the id
-                    }
-                }
-
-                getPlayer().updateSuggestions(videoGroup);
-                mBrowseProcessor.process(videoGroup);
-
-                if (groupIndex == 0) {
-                    focusAndContinueIfNeeded(videoGroup);
-                } else {
-                    continueGroupIfNeeded(videoGroup);
-                }
-            }
+        if (groupIndex == 0) {
+            focusAndContinueIfNeeded(videoGroup);
+        } else {
+            continueGroupIfNeeded(videoGroup);
         }
     }
 
@@ -1118,7 +1179,7 @@ public class SuggestionsController extends BasePlayerController {
             markAsQueued(remoteGroup.getVideos(), video);
             playlist.addAll(remoteGroup.getVideos());
             playlist.setCurrent(video);
-            getPlayer().setNextTitle(getNext());
+            showNextTitle(getNext());
             Log.d(TAG, "Cast queue refreshed, items including current: %s", remoteGroup.getSize());
         }
 
@@ -1364,7 +1425,7 @@ public class SuggestionsController extends BasePlayerController {
         int nextIdx = Utils.getRandomIndex(currentIdx, group.getSize());
 
         mNextSectionVideo = group.get(nextIdx);
-        getPlayer().setNextTitle(mNextSectionVideo);
+        showNextTitle(mNextSectionVideo);
     }
 
     private void findNextSectionVideo(Video video) {
@@ -1387,7 +1448,7 @@ public class SuggestionsController extends BasePlayerController {
             if (found && current.hasVideo() && !current.isUpcoming && !isSameVideo(current.videoId, video)) {
                 mNextRetryCount = 0;
                 mNextSectionVideo = current;
-                getPlayer().setNextTitle(mNextSectionVideo);
+                showNextTitle(mNextSectionVideo);
                 return;
             }
 
@@ -1491,6 +1552,7 @@ public class SuggestionsController extends BasePlayerController {
 
     private void disposeActions() {
         RxHelper.disposeActions(mActions);
+        RxHelper.disposeActions(mNextTitleAction);
         Utils.removeCallbacks(mRetryMetadata);
         mIsMetadataRetryDue = false;
 

@@ -648,8 +648,9 @@ public class ErrorFixerControllerTest {
     }
 
     /**
-     * Nothing is picked ahead for a video that never played (its error comes at once, with fixes of its own), a SABR stream (its
-     * refusals have their own), nor one whose end is buffered (it ends there)
+     * Nothing is picked ahead for a video that never played (its error comes at once, with fixes of its own), nor one whose end is
+     * buffered (it ends there). A SABR stream's refusals have a fix of their own: its client stays, and its player response is fetched
+     * again while the buffer plays out.
      */
     @Test
     public void aSegmentRefusedIsLeftToItsErrorWhereThatHasItsOwnFix() throws Exception {
@@ -664,15 +665,16 @@ public class ErrorFixerControllerTest {
         assertEquals(0, controller.mSwitches);
 
         controller.onPlay();
-        controller.mProtocol = PlayerFailure.PROTOCOL_SABR;
-        controller.onMediaRefused(PlayerFailure.create(RuntimeEnvironment.getApplication(), PlayerFailure.KIND_TRACK_LOAD_ERROR));
-        assertEquals(0, controller.mSwitches);
-
-        controller.mProtocol = PlayerFailure.PROTOCOL_DASH;
         answers.put("getBufferedPositionMs", 599_000L);
         controller.onMediaRefused(PlayerFailure.create(RuntimeEnvironment.getApplication(), PlayerFailure.KIND_TRACK_LOAD_ERROR));
         assertEquals(0, controller.mSwitches);
         assertEquals(0, controller.mReloadPrefetches);
+
+        answers.remove("getBufferedPositionMs");
+        controller.mProtocol = PlayerFailure.PROTOCOL_SABR;
+        controller.onMediaRefused(PlayerFailure.create(RuntimeEnvironment.getApplication(), PlayerFailure.KIND_TRACK_LOAD_ERROR));
+        assertEquals(0, controller.mSwitches);
+        assertEquals(1, controller.mReloadPrefetches);
     }
 
     /**
@@ -1641,22 +1643,21 @@ public class ErrorFixerControllerTest {
     }
 
     /**
-     * IPv6 doesn't connect: the player uses OkHttp whatever is chosen, and its lookups tell. The DNS is switched, the engine chosen
+     * OkHttp for the video whatever is chosen (see NetworkEngineFallback), and its lookups tell. The DNS is switched, the engine chosen
      * isn't.
      */
     @Test
     public void theDnsFixKeepsTheEngineChosenWhenOkHttpIsInUse() throws Exception {
         getTweaks().setPlayerDataSource(PlayerTweaksData.PLAYER_DATA_SOURCE_CRONET);
         getTweaks().setPreferredDnsType(PlayerTweaksData.DNS_TYPE_IPV4);
-        getGlobalPrefs().setIpv6TestEnabled(true);
-        setIpv6Working(false);
         TestController controller = new TestController(video("p5miU3x4Sr8"));
+        NetworkEngineFallback.useOkHttpFor("p5miU3x4Sr8");
         lookupFails();
 
         controller.onLongBuffering();
 
         JSONObject event = mLog.readAll().get(0);
-        assertEquals("okhttp_no_ipv6", event.getJSONObject("player").getString("engineEffective"));
+        assertEquals("okhttp", event.getJSONObject("player").getString("engineEffective"));
         assertEquals(Arrays.asList("dns_google", "restart_engine"), getActions(event));
         assertEquals(PlayerTweaksData.PLAYER_DATA_SOURCE_CRONET, getTweaks().getPlayerDataSource());
         assertEquals(PlayerTweaksData.DNS_TYPE_GOOGLE, getTweaks().getPreferredDnsType());

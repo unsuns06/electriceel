@@ -5,11 +5,15 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.common.PendingSave;
 import android.content.Context;
 import android.os.Build.VERSION;
 
+import androidx.annotation.VisibleForTesting;
+
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences;
+import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AppPrefs.ProfileChangeListener;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
+import com.liskovsoft.youtubeapi.websignin.WebSignInService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -69,6 +73,15 @@ public class PlayerTweaksData implements ProfileChangeListener {
      * VideoLoaderController#pickStreamType). Not on by default.
      */
     public static final long PLAYER_BUTTON_STREAM_TYPE = 1L << 35;
+    /**
+     * Hypes the video playing (see HypePresenter). By default on with the web sign-in it needs, off without (see isHypeDefault): on here
+     * is one turned on without the sign-in.
+     */
+    public static final long PLAYER_BUTTON_HYPE = 1L << 36;
+    /**
+     * Not a button: {@link #PLAYER_BUTTON_HYPE} was turned off with the web sign-in
+     */
+    private static final long PLAYER_BUTTON_HYPE_OFF = 1L << 37;
     public static final long PLAYER_BUTTON_DEFAULT = PLAYER_BUTTON_SEARCH | PLAYER_BUTTON_PIP | PLAYER_BUTTON_SCREEN_DIMMING | PLAYER_BUTTON_VIDEO_SPEED |
             PLAYER_BUTTON_VIDEO_STATS | PLAYER_BUTTON_OPEN_CHANNEL | PLAYER_BUTTON_SUBTITLES | PLAYER_BUTTON_SUBSCRIBE |
             PLAYER_BUTTON_LIKE | PLAYER_BUTTON_DISLIKE | PLAYER_BUTTON_ADD_TO_PLAYLIST | PLAYER_BUTTON_PLAY_PAUSE |
@@ -100,10 +113,11 @@ public class PlayerTweaksData implements ProfileChangeListener {
      */
     static final String PLAYER_BUTTONS_ORDER_DATA = "player_buttons_order_data";
     /**
-     * The engine picked before Use Web Proxy switched the player to OkHttp (see #getEngineBeforeProxy). Not in
-     * {@link #VIDEO_PLAYER_TWEAKS_DATA}: SmartTube adds its values at the end of that one.
+     * The engine picked for the player's connections, empty till one is: OkHttp then, on every install. It was in
+     * {@link #VIDEO_PLAYER_TWEAKS_DATA}, saved with the other values whether it was picked or the default of its time (Cronet, or the
+     * device's own engine): no telling which, so that one isn't read anymore.
      */
-    static final String ENGINE_BEFORE_PROXY_DATA = "engine_before_proxy_data";
+    static final String PLAYER_ENGINE_DATA = "player_engine_data";
     public static final int DNS_TYPE_SYSTEM = GlobalPreferences.DNS_TYPE_SYSTEM;
     public static final int DNS_TYPE_IPV4 = GlobalPreferences.DNS_TYPE_IPV4;
     public static final int DNS_TYPE_GOOGLE = GlobalPreferences.DNS_TYPE_GOOGLE;
@@ -115,7 +129,16 @@ public class PlayerTweaksData implements ProfileChangeListener {
     public static final int DNS_PROTOCOL_DOH = GlobalPreferences.DNS_PROTOCOL_DOH;
     @SuppressLint("StaticFieldLeak")
     private static PlayerTweaksData sInstance;
+
+    interface WebSignInState {
+        /**
+         * @return the account in use has the web sign-in (see WebSignInService)
+         */
+        boolean isSignedIn();
+    }
+
     private final AppPrefs mPrefs;
+    private WebSignInState mWebSignIn = () -> WebSignInService.isSignedIn(MediaServiceManager.instance().getSelectedAccount());
     private boolean mIsAmlogicFixEnabled;
     private boolean mIsAmazonFrameDropFixEnabled;
     private boolean mIsSonyFrameDropFixEnabled;
@@ -346,17 +369,63 @@ public class PlayerTweaksData implements ProfileChangeListener {
     }
 
     public boolean isPlayerButtonEnabled(long menuItems) {
-        return (getPlayerButtons() & menuItems) == menuItems;
+        long buttons = getPlayerButtons();
+
+        if ((menuItems & PLAYER_BUTTON_HYPE) != 0 && (buttons & (PLAYER_BUTTON_HYPE | PLAYER_BUTTON_HYPE_OFF)) == 0 && isHypeDefault()) {
+            buttons |= PLAYER_BUTTON_HYPE;
+        }
+
+        return (buttons & menuItems) == menuItems;
     }
 
     public void setPlayerButtonEnabled(long playerButtons) {
-        setPlayerButtons(getPlayerButtons() | playerButtons);
+        setPlayerButtons(withHype(getPlayerButtons() | playerButtons, playerButtons, true));
         persistData();
     }
 
     public void setPlayerButtonDisabled(long playerButtons) {
-        setPlayerButtons(getPlayerButtons() & ~playerButtons);
+        setPlayerButtons(withHype(getPlayerButtons() & ~playerButtons, playerButtons, false));
         persistData();
+    }
+
+    /**
+     * The buttons of a new user
+     */
+    public void setPlayerButtonsDefault() {
+        setPlayerButtons(PLAYER_BUTTON_DEFAULT);
+        persistData();
+    }
+
+    /**
+     * Hype turned on or off is saved only where it's not the default: the same as the default, it goes on following the web sign-in
+     *
+     * @param changed the buttons turned on or off, maybe without Hype
+     */
+    private long withHype(long buttons, long changed, boolean isEnabled) {
+        if ((changed & PLAYER_BUTTON_HYPE) == 0) {
+            return buttons;
+        }
+
+        buttons &= ~(PLAYER_BUTTON_HYPE | PLAYER_BUTTON_HYPE_OFF);
+
+        if (isEnabled == isHypeDefault()) {
+            return buttons;
+        }
+
+        return buttons | (isEnabled ? PLAYER_BUTTON_HYPE : PLAYER_BUTTON_HYPE_OFF);
+    }
+
+    /**
+     * With the web sign-in of the account in use, but not in the child mode: its buttons are the ones it has itself (see
+     * GeneralSettingsPresenter)
+     */
+    private boolean isHypeDefault() {
+        return mWebSignIn.isSignedIn() && !GeneralData.instance(mPrefs.getContext()).isChildModeEnabled();
+    }
+
+    @VisibleForTesting
+    void setWebSignIn(WebSignInState webSignIn) {
+        mWebSignIn = webSignIn;
     }
 
     /**
@@ -484,28 +553,17 @@ public class PlayerTweaksData implements ProfileChangeListener {
         return Helpers.mergeData(orders);
     }
 
+    /**
+     * The engine picked. The player's is OkHttp while something needs it (see Utils#getPlayerDataSource).
+     */
     public int getPlayerDataSource() {
         return mPlayerDataSource;
     }
 
     public void setPlayerDataSource(int dataSource) {
         mPlayerDataSource = dataSource;
+        mPrefs.setProfileData(PLAYER_ENGINE_DATA, String.valueOf(dataSource));
         persistData();
-    }
-
-    /**
-     * The engine picked before Use Web Proxy switched the player to OkHttp, the only one a proxy with a login works over: given back
-     * when it's turned off (see GeneralSettingsPresenter#appendProxyManager). -1 when none is kept, e.g. it was on before this was.
-     */
-    public int getEngineBeforeProxy() {
-        return Helpers.parseInt(mPrefs.getProfileData(ENGINE_BEFORE_PROXY_DATA), -1);
-    }
-
-    /**
-     * @param dataSource -1 for none
-     */
-    public void setEngineBeforeProxy(int dataSource) {
-        mPrefs.setProfileData(ENGINE_BEFORE_PROXY_DATA, dataSource < 0 ? "" : String.valueOf(dataSource));
     }
 
     public boolean isAltPresetsEnabled() {
@@ -910,6 +968,23 @@ public class PlayerTweaksData implements ProfileChangeListener {
         GlobalPreferences.instance(mPrefs.getContext()).setPreferredDnsType(dnsType);
     }
 
+    /**
+     * Asked by the app itself (see PreferredDns in SharedModules): the system's DNS (System, System IPv4-first, a type of a newer
+     * version) isn't. Of OkHttp only: the other network engines ask the system's.
+     */
+    public static boolean isPublicDns(int dnsType) {
+        switch (dnsType) {
+            case DNS_TYPE_GOOGLE:
+            case DNS_TYPE_CLOUDFLARE:
+            case DNS_TYPE_QUAD9:
+            case DNS_TYPE_ADGUARD:
+            case DNS_TYPE_CUSTOM:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     public int getPreferredDnsProtocol() {
         return GlobalPreferences.instance(mPrefs.getContext()).getPreferredDnsProtocol();
     }
@@ -1030,8 +1105,8 @@ public class PlayerTweaksData implements ProfileChangeListener {
         mIsSpeedButtonOldBehaviorEnabled = Helpers.parseBoolean(split, 23, false);
         mIsButtonLongClickEnabled = Helpers.parseBoolean(split, 24, true);
         mIsLongSpeedListEnabled = Helpers.parseBoolean(split, 25, true);
-        mPlayerDataSource = Helpers.parseInt(split, 26, Utils.getFasterDataSource());
-        //mPlayerDataSource = Helpers.parseInt(split, 26, PLAYER_DATA_SOURCE_DEFAULT);
+        // 26 is the engine for SmartTube, which reads it there (see PLAYER_ENGINE_DATA)
+        mPlayerDataSource = Helpers.parseInt(mPrefs.getProfileData(PLAYER_ENGINE_DATA), PLAYER_DATA_SOURCE_OKHTTP);
         mUnlockAllFormats = Helpers.parseBoolean(split, 27, false);
         mIsDashUrlStreamsForced = Helpers.parseBoolean(split, 28, false);
         mIsSonyFrameDropFixEnabled = Helpers.parseBoolean(split, 29, false);

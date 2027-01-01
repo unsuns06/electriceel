@@ -112,6 +112,8 @@
     <dimen name="modern_settings_preview_icon">72dp</dimen>
     <dimen name="modern_settings_preview_circle">120dp</dimen>
     <dimen name="modern_settings_preview_title">30sp</dimen>
+    <!-- From the divider to the rows of a page (modern_dialog_page_details_x less modern_dialog_page_divider_x) -->
+    <dimen name="modern_settings_preview_title_margin">24dp</dimen>
     <!-- Between the title and the description of the focused card, as in a dialog page preview -->
     <dimen name="modern_settings_preview_description_top">12dp</dimen>
 
@@ -216,6 +218,8 @@
     <dimen name="modern_channel_rows_focused_top">105dp</dimen>
     <dimen name="modern_channel_rows_height">435dp</dimen>
     <dimen name="modern_channel_pill_icon_gap">9dp</dimen>
+    <!-- Of the fade over the channel artwork, dark on the side of the name: the other way in values-ldrtl -->
+    <item name="modern_channel_scrim_angle" format="float" type="dimen">0</item>
 
     <!-- Side panel (dialogs) -->
     <dimen name="modern_panel_padding">18dp</dimen>

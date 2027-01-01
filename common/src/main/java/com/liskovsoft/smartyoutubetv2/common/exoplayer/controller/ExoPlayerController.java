@@ -75,11 +75,13 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.listener.Player
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.ExoMediaSourceFactory;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.errors.LiveSegmentsGone;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.errors.TrackErrorFixer;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.AudioKeepAlive;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.CensoredWords.Range;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameDropCodecs;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameThinning;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameRateMeter;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameStepper;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.HlsMergeTimes;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.KeyframeResume;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.RangeMuter;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SentenceSubtitles;
@@ -125,6 +127,11 @@ public class ExoPlayerController implements Player.EventListener {
      * renderers feed the decoder on it, so a hold there makes the frames late directly.
      */
     private static final long DROPS_PLAYBACK_HOLD_MS = 400;
+    /**
+     * Of a freeze's report, the playback thread's holds from this long before the picture stood still too: what stopped it, and the
+     * health sample that found it is up to a second late (see #getHoldsWindowMs)
+     */
+    private static final long HOLDS_BEFORE_MS = 2_000;
     /**
      * A shorter hold than those counts when the frames dropped are no more than were due while it lasted, and this much more (see
      * #isDropsAtHold)
@@ -383,6 +390,8 @@ public class ExoPlayerController implements Player.EventListener {
                 if (!mIsEmbed) {
                     VideoStarts.onVideoFormat(FormatAttempts.getKeptVideoDecoder(format));
                 }
+            } else if (trackType == C.TRACK_TYPE_AUDIO) {
+                updateAudioKeepAlive();
             }
         }
 
@@ -406,6 +415,14 @@ public class ExoPlayerController implements Player.EventListener {
             if (trackType == C.TRACK_TYPE_VIDEO) {
                 mDropCounters = decoderCounters;
                 mToldDrops = 0;
+            }
+        }
+
+        @Override
+        public void onDecoderDisabled(EventTime eventTime, int trackType, DecoderCounters decoderCounters) {
+            if (trackType == C.TRACK_TYPE_AUDIO) {
+                // The player still has the audio's format here (see SimpleExoPlayer#getAudioFormat): not read
+                AudioKeepAlive.onPlayerState(ExoPlayerController.this, false);
             }
         }
 
@@ -443,10 +460,16 @@ public class ExoPlayerController implements Player.EventListener {
                 VideoStarts.onLoadStarted(mediaLoadData.dataType == C.DATA_TYPE_MEDIA_INITIALIZATION, isVideoLoad(mediaLoadData),
                         mediaLoadData.trackType == C.TRACK_TYPE_AUDIO, loadEventInfo.elapsedRealtimeMs, getMediaStartMs(mediaLoadData));
             }
+
+            if (isSubtitleFile(mediaLoadData)) {
+                VideoStarts.onSubtitleLoadStarted(loadEventInfo.elapsedRealtimeMs);
+            }
         }
 
         @Override
         public void onLoadCompleted(EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
+            LoadErrors.onLoadCompleted(loadEventInfo.uri);
+
             // Muxed (e.g. the URL list's) has the audio too
             if (mediaLoadData.dataType == C.DATA_TYPE_MEDIA
                     && (mediaLoadData.trackType == C.TRACK_TYPE_AUDIO || mediaLoadData.trackType == C.TRACK_TYPE_DEFAULT)) {
@@ -504,6 +527,13 @@ public class ExoPlayerController implements Player.EventListener {
                         loadEventInfo.elapsedRealtimeMs, loadEventInfo.bytesLoaded,
                         segmentStartMs >= 0 ? segmentStartMs : getMediaStartMs(mediaLoadData), segmentStartMs >= 0);
             }
+
+            if (mediaLoadData.dataType == C.DATA_TYPE_MANIFEST) {
+                VideoStarts.onManifestLoaded(loadEventInfo.elapsedRealtimeMs - loadEventInfo.loadDurationMs,
+                        loadEventInfo.elapsedRealtimeMs, loadEventInfo.bytesLoaded, getHost(loadEventInfo));
+            }
+
+            onSubtitleLoadEnded(loadEventInfo, mediaLoadData, false, false);
         }
 
         /**
@@ -517,6 +547,8 @@ public class ExoPlayerController implements Player.EventListener {
                         mediaLoadData.trackType == C.TRACK_TYPE_AUDIO, loadEventInfo.elapsedRealtimeMs - loadEventInfo.loadDurationMs,
                         loadEventInfo.elapsedRealtimeMs, loadEventInfo.bytesLoaded);
             }
+
+            onSubtitleLoadEnded(loadEventInfo, mediaLoadData, true, false);
         }
 
         /**
@@ -527,11 +559,31 @@ public class ExoPlayerController implements Player.EventListener {
                                 boolean wasCanceled) {
             LoadErrors.onLoadError(loadEventInfo.elapsedRealtimeMs - loadEventInfo.loadDurationMs, loadEventInfo.elapsedRealtimeMs,
                     mediaLoadData.dataType, mediaLoadData.trackType, error, loadEventInfo.uri);
+            onSubtitleLoadEnded(loadEventInfo, mediaLoadData, false, true);
 
             // Its fix is made ready now, not once the buffer has played out (see ErrorFixerController#onSabrRefused)
             if (error != null && error.getCause() instanceof SabrProtocolError && ((SabrProtocolError) error.getCause()).isFinal()) {
                 mEventListener.onSabrRefused((SabrProtocolError) error.getCause());
             }
+        }
+
+        private boolean isSubtitleFile(MediaLoadData mediaLoadData) {
+            return mediaLoadData.dataType == C.DATA_TYPE_MEDIA && mediaLoadData.trackType == C.TRACK_TYPE_TEXT;
+        }
+
+        /**
+         * A subtitle file's load ended: how, for the start it's in (see VideoStarts#onSubtitleLoadEnded)
+         */
+        private void onSubtitleLoadEnded(LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, boolean isCancelled, boolean isFailed) {
+            if (isSubtitleFile(mediaLoadData)) {
+                VideoStarts.onSubtitleLoadEnded(loadEventInfo.elapsedRealtimeMs - loadEventInfo.loadDurationMs,
+                        loadEventInfo.elapsedRealtimeMs, loadEventInfo.bytesLoaded, getHost(loadEventInfo), isCancelled, isFailed);
+            }
+        }
+
+        @Nullable
+        private String getHost(LoadEventInfo loadEventInfo) {
+            return loadEventInfo.uri != null ? loadEventInfo.uri.getHost() : null;
         }
 
         /**
@@ -785,6 +837,7 @@ public class ExoPlayerController implements Player.EventListener {
             // Not shown, the video isn't checked
             sample.hasVideo = mPlayer.getVideoFormat() != null && mHasSurface;
             sample.hasVideoFormat = mPlayer.getVideoFormat() != null;
+            sample.frameRate = mPlayer.getVideoFormat() != null ? mPlayer.getVideoFormat().frameRate : Format.NO_VALUE;
             sample.hasSurface = mHasSurface;
             sample.isViewInFront = Plays.isViewInFront();
             sample.hasAudio = mPlayer.getAudioFormat() != null;
@@ -1004,6 +1057,23 @@ public class ExoPlayerController implements Player.EventListener {
                 || PlaybackHealth.KIND_FRAME_DROPS.equals(kind);
     }
 
+    /**
+     * How long before a picture kind's report (see #isPictureKind) what it's of began: the playback thread's holds told with it are from
+     * there on. As far as they're kept (see PlaybackThreadHolds#SECONDS_KEPT).
+     */
+    private long getHoldsWindowMs(String kind, PlaybackHealth.Sample sample) {
+        switch (kind) {
+            case PlaybackHealth.KIND_FRAME_DROPS:
+                return mHealth.getDropsWindowMs(sample.nowMs);
+            case PlaybackHealth.KIND_CLOCK_CRAWL:
+                return Math.max(0, mHealth.getCrawlMs()) + HOLDS_BEFORE_MS;
+            case PlaybackHealth.KIND_NO_VIDEO:
+                return Math.max(0, sample.playedMs) + HOLDS_BEFORE_MS;
+            default:
+                return Math.max(0, mHealth.getFreezeMs(kind)) + HOLDS_BEFORE_MS;
+        }
+    }
+
     private void recordHealthFailure(String kind, PlaybackHealth.Sample sample) {
         PlayerFailure failure = PlayerFailure.create(mContext, kind)
                 .video(getVideo())
@@ -1046,9 +1116,10 @@ public class ExoPlayerController implements Player.EventListener {
         addSamplingDetails(failure, sample);
 
         // And the playback thread's, with the collections that ran, over the drops' window: a renderer that stood still while a chunk
-        // landed on its thread, or the collector, isn't a decoder that can't keep up (8GM3WZN2)
-        if (PlaybackHealth.KIND_FRAME_DROPS.equals(kind)) {
-            PlaybackThreadHolds.addDetails(failure, mHealth.getDropsWindowMs(sample.nowMs));
+        // landed on its thread, or the collector, isn't a decoder that can't keep up (8GM3WZN2). Of a picture that stood still too: a
+        // held thread stops it as well as a stuck decoder does (F3J3SVVA #17, #20 couldn't tell).
+        if (isPictureKind(kind)) {
+            PlaybackThreadHolds.addDetails(failure, getHoldsWindowMs(kind, sample));
         }
 
         // The clock crawled: how long, how far it moved meanwhile and the frames shown (see PlaybackHealth#KIND_CLOCK_CRAWL)
@@ -1129,8 +1200,10 @@ public class ExoPlayerController implements Player.EventListener {
 
             if (newPictures >= 0 && sample.refreshRate > 0) {
                 failure.detail("newPicturesPerSecond", Math.round(newPictures * 10) / 10d);
-                failure.detail("refreshRate", Math.round(sample.refreshRate * 100) / 100d);
             }
+
+            // Of every drops' record: 60 fps shown on a 50 or 30 Hz screen drops whatever the decoder does, and E4BHS0RP's didn't say
+            failure.detail("refreshRate", sample.refreshRate > 0 ? Math.round(sample.refreshRate * 100) / 100d : null);
 
             // The device held in the drops' window, its main thread or all of it: the drops are its catch-up, not the codec's (see
             // ErrorFixerController#onHealthFailure, FrameDropCodecs). A82ZMX0Z #9-#12 and #15, MGVXCBXR #2-#3 and the Proeletronic
@@ -1539,13 +1612,13 @@ public class ExoPlayerController implements Player.EventListener {
 
     public void openMerged(MediaItemFormatInfo formatInfo, String hlsPlaylistUrl) {
         MediaSource dashMediaSource = buildSource(() -> mMediaSourceFactory.fromDashFormatInfo(formatInfo));
-        MediaSource hlsMediaSource = buildSource(() -> mMediaSourceFactory.fromHlsPlaylist(hlsPlaylistUrl));
+        MediaSource hlsMediaSource = buildSource(() -> mMediaSourceFactory.fromMergedHlsPlaylist(hlsPlaylistUrl));
         openMediaSource(new MergingMediaSource(dashMediaSource, hlsMediaSource));
     }
 
     public void openMerged(InputStream dashManifest, String hlsPlaylistUrl) {
         MediaSource dashMediaSource = buildSource(() -> mMediaSourceFactory.fromDashManifest(dashManifest));
-        MediaSource hlsMediaSource = buildSource(() -> mMediaSourceFactory.fromHlsPlaylist(hlsPlaylistUrl));
+        MediaSource hlsMediaSource = buildSource(() -> mMediaSourceFactory.fromMergedHlsPlaylist(hlsPlaylistUrl));
         openMediaSource(new MergingMediaSource(dashMediaSource, hlsMediaSource));
     }
 
@@ -1580,6 +1653,11 @@ public class ExoPlayerController implements Player.EventListener {
         Video video = getVideo();
         // Each controller's part, of those that take long (see PlaybackPresenter#onSourceChanged)
         VideoStarts.timeOpenStep(VideoStarts.STAGE_SOURCE_CHANGED, null, () -> mEventListener.onSourceChanged(video));
+        // Not a card's preview's: it may open one meanwhile
+        if (!mIsEmbed) {
+            HlsMergeTimes.onOpened(mContext, video != null ? video.videoId : null, mediaSource instanceof MergingMediaSource,
+                    DeviceCapabilities.getNetworkTransport(mContext));
+        }
         // The engine its factory was built with: the settings may give another by now (see ExoMediaSourceFactory#getBuiltEngine)
         VideoStarts.onPrepare(mMediaSourceFactory.getBuiltEngine());
         FormatAttempts.onPrepare();
@@ -1641,7 +1719,9 @@ public class ExoPlayerController implements Player.EventListener {
         }
 
         PlayerCommands.onSeek(PlayerCommands.SOURCE_APP, positionMs);
-        VideoStarts.onSeek(positionMs);
+        Video video = getVideo();
+        long liveEndMs = video != null && video.isLive ? video.getLiveDurationMs() : -1;
+        VideoStarts.onSeek(positionMs, -1, liveEndMs > 0 ? liveEndMs : -1);
         mPlacedStartMs = positionMs;
         mIsPlacedStartPending = true;
         mIsAudioLoadedSinceResume = false;
@@ -2532,11 +2612,17 @@ public class ExoPlayerController implements Player.EventListener {
         // Manage audio focus. E.g. use Spotify when audio is disabled. (NOT NEEDED!!!)
         //MediaTrack audioTrack = mTrackSelectorManager.getAudioTrack();
         //ExoPlayerInitializer.enableAudioFocus(mPlayer, audioTrack != null && !audioTrack.isEmpty());
+
+        updateAudioKeepAlive();
     }
 
     private void notifyOnVideoLoad() {
         if (mOnSourceChanged) {
             mOnSourceChanged = false;
+
+            if (!mIsEmbed) {
+                HlsMergeTimes.onPrepared(mContext);
+            }
 
             mEventListener.onVideoLoaded(getVideo());
 
@@ -2548,6 +2634,17 @@ public class ExoPlayerController implements Player.EventListener {
             // Attempt to read from field 'java.util.TreeMap$Node java.util.TreeMap$Node.left' on a null object reference
             //mTrackSelectorManager.fixTracksSelection();
         }
+    }
+
+    private void updateAudioKeepAlive() {
+        if (mPlayer != null) {
+            updateAudioKeepAlive(mPlayer.getPlayWhenReady(), mPlayer.getPlaybackState());
+        }
+    }
+
+    private void updateAudioKeepAlive(boolean playWhenReady, int playbackState) {
+        AudioKeepAlive.onPlayerState(this, Player.STATE_READY == playbackState && playWhenReady && mPlayer != null
+                && mPlayer.getAudioFormat() != null);
     }
 
     @Override
@@ -2568,6 +2665,8 @@ public class ExoPlayerController implements Player.EventListener {
         }
 
         PlayerCommands.onState(playbackState, getPositionMs());
+        // Its sound keeps the output awake while it plays: the silence pauses (see AudioKeepAlive)
+        updateAudioKeepAlive(playWhenReady, playbackState);
         // Before the start may finish below (see VideoStarts#onPlaying)
         VideoStarts.onPlayerState(Player.STATE_READY == playbackState, playWhenReady);
 
@@ -2898,6 +2997,7 @@ public class ExoPlayerController implements Player.EventListener {
         mRangeMuter.setPlayer(null);
         // The release resets the renderers, whatever the foreground mode (see #resetPlayerState)
         FormatAttempts.onDecodersReleased();
+        AudioKeepAlive.onPlayerState(this, false);
 
         if (mPlayer == null) {
             return;
@@ -2909,6 +3009,7 @@ public class ExoPlayerController implements Player.EventListener {
         try {
             if (!mIsEmbed) {
                 PlaybackThreadHolds.stop();
+                HlsMergeTimes.onReleased(mContext);
             }
 
             mPlayer.removeListener(this);

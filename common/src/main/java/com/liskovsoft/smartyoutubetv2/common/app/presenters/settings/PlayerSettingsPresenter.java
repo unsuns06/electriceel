@@ -3,6 +3,7 @@ package com.liskovsoft.smartyoutubetv2.common.app.presenters.settings;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.util.Pair;
+import android.view.View;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.sharedutils.locale.LocaleUtility;
@@ -15,6 +16,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.base.BasePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.service.SidebarService;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.AudioKeepAlive;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.TunnelingFallback;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorUtil;
 import com.liskovsoft.smartyoutubetv2.common.misc.Skins;
@@ -114,10 +116,10 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * The Auto-hide UI card of the Player settings, in General (was in the General panel)
+     * The Auto-hide options card of the Player settings, in General (was in the General panel)
      */
     public void showUIAutoHide() {
-        AppDialogPresenter.instance(getContext()).showPanel(getContext().getString(R.string.player_ui_hide_behavior),
+        AppDialogPresenter.instance(getContext()).showPanel(getContext().getString(R.string.settings_auto_hide_options),
                 this::appendUIAutoHideRows, mOnFinish);
     }
 
@@ -567,11 +569,19 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 option -> mPlayerTweaksData.setAudioSyncFixEnabled(option.isSelected()),
                 mPlayerTweaksData.isAudioSyncFixEnabled()));
 
+        options.add(UiOptionItem.from(getContext().getString(R.string.keep_audio_alive),
+                getContext().getString(R.string.keep_audio_alive_desc),
+                option -> {
+                    mPlayerTweaksData.setKeepAudioAliveEnabled(option.isSelected());
+                    AudioKeepAlive.onSettingChanged();
+                },
+                mPlayerTweaksData.isKeepAudioAliveEnabled()));
+
         options.add(UiOptionItem.from(getContext().getString(R.string.unlock_high_bitrate_audio_formats),
                 option -> mPlayerTweaksData.setUnsafeAudioFormatsEnabled(option.isSelected()),
                 mPlayerTweaksData.isUnsafeAudioFormatsEnabled()));
 
-        settingsPresenter.appendToggleCategory(getContext().getString(R.string.settings_audio), options);
+        settingsPresenter.appendToggleCategory(getContext().getString(R.string.settings_audio_options), options);
     }
 
     private void appendOKButtonCategory(SettingsRows settingsPresenter) {
@@ -803,6 +813,8 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
     private void appendPlayerButtonsOrderRows(SettingsRows dialog) {
         int player = Skins.getTraits().hasModernPlayer() ? PlayerButtons.PLAYER_MODERN : PlayerButtons.PLAYER_CLASSIC;
         List<Long> order = mPlayerTweaksData.getPlayerButtonsOrder(player);
+        // The sides of the modern player are mirrored (see ModernControlBar)
+        boolean isRtl = getContext().getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
 
         for (PlayerButtons.Row row : PlayerButtons.getRows(player)) {
             List<OptionItem> options = new ArrayList<>();
@@ -819,7 +831,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 continue;
             }
 
-            dialog.appendReorderCategory(getContext().getString(row.titleResId), options, items -> {
+            dialog.appendReorderCategory(getContext().getString(row.getTitleResId(isRtl)), options, items -> {
                 List<Long> buttons = new ArrayList<>();
 
                 for (OptionItem item : items) {

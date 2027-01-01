@@ -85,14 +85,28 @@ public class ViewUtil {
 
         for (TextView textView : textViews) {
             textView.setEllipsize(TruncateAt.END);
-            // Line below cause broken grid layout on Android 4 and older
-            textView.setHorizontallyScrolling(false);
-
-            applyMarqueeRtlParams(textView, false);
+            // The still text back in place of the scrolling one
+            textView.invalidate();
         }
     }
 
     /**
+     * The text in exactly this many lines, cut with "…" past them: the view keeps its height whatever the text. 0: as many as it takes.
+     */
+    public static void setFixedLines(TextView view, int lines) {
+        view.setMinLines(lines);
+        view.setMaxLines(lines > 0 ? lines : Integer.MAX_VALUE);
+        view.setEllipsize(lines > 0 ? TruncateAt.END : null);
+
+        // The lines of a font with higher ones (e.g. Georgian) as high as the empty ones
+        if (VERSION.SDK_INT >= 28) {
+            view.setFallbackLineSpacing(lines == 0);
+        }
+    }
+
+    /**
+     * Only for {@link MarqueeTextViewCompat}: it scrolls a text of either direction itself, from where the still text has it. Its own
+     * directions aren't changed for that: a title in another one than the app's language would jump to the other side of its card.<br/>
      * <a href="https://stackoverflow.com/questions/3332924/textview-marquee-not-working">More info</a>
      */
     public static void enableMarquee(TextView... textViews) {
@@ -104,12 +118,9 @@ public class ViewUtil {
             if (ViewUtil.isTruncated(textView)) { // multiline scroll fix
                 textView.setEllipsize(TruncateAt.MARQUEE);
                 textView.setMarqueeRepeatLimit(-1);
-                textView.setHorizontallyScrolling(true);
 
                 // App dialog title fix.
                 //textView.setSelected(true);
-
-                applyMarqueeRtlParams(textView, true);
             }
         }
     }
@@ -281,7 +292,11 @@ public class ViewUtil {
         }
     }
 
-    public static void enableLeftDialog(Context context, View rootView) {
+    /**
+     * The dialog on the left of the screen or on the right, in every language (it's at the end otherwise)
+     */
+    @SuppressLint("RtlHardcoded")
+    public static void placeDialog(Context context, View rootView, boolean left) {
         if (context == null || rootView == null || VERSION.SDK_INT <= 19) {
             return;
         }
@@ -290,8 +305,25 @@ public class ViewUtil {
         View mainContainer = rootView.findViewById(R.id.settings_preference_fragment_container);
 
         if (mainContainer instanceof FrameLayout) {
-            ((FrameLayout.LayoutParams) mainContainer.getLayoutParams()).gravity = Gravity.START;
+            ((FrameLayout.LayoutParams) mainContainer.getLayoutParams()).gravity = left ? Gravity.LEFT : Gravity.RIGHT;
         }
+    }
+
+    /**
+     * The bottom of a group in its parent, 0 when nothing of it shows (its padding alone has a height too)
+     */
+    public static int getShownBottom(@Nullable ViewGroup group) {
+        if (group == null || group.getVisibility() != View.VISIBLE) {
+            return 0;
+        }
+
+        for (int i = 0; i < group.getChildCount(); i++) {
+            if (group.getChildAt(i).getVisibility() == View.VISIBLE) {
+                return group.getBottom();
+            }
+        }
+
+        return 0;
     }
 
     public static void makeMonochrome(ImageView iconView) {

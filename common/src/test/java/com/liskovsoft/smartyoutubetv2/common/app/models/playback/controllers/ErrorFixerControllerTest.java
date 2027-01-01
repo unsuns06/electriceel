@@ -49,6 +49,8 @@ import com.liskovsoft.smartyoutubetv2.common.diagnostics.RendererWaits;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.VideoBuffer;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.VideoDecoderState;
 import com.liskovsoft.smartyoutubetv2.common.diagnostics.VideoStarts;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.AudioKeepAlive;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.AudioKeepAliveTest;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameDropCodecs;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.FrameThinning;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.other.SoundCodecs;
@@ -3229,6 +3231,68 @@ public class ErrorFixerControllerTest {
     }
 
     /**
+     * An SDR video stays in SDR as it's lowered and goes back up: the HDR formats have the same codec name and more bits, so they come
+     * first. One in HDR stays in HDR.
+     */
+    @Test
+    public void aVideoKeepsItsDynamicRangeAsItsLoweredAndRaised() throws Exception {
+        List<FormatItem> formats = Arrays.asList(
+                videoFormat("vp9.2", "video/x-vnd.on2.vp9", 20_000_000, 3840, 2160), BITRATES.get(0),
+                videoFormat("vp9.2", "video/x-vnd.on2.vp9", 9_500_000, 2560, 1440), BITRATES.get(1),
+                videoFormat("vp9.2", "video/x-vnd.on2.vp9", 4_500_000, 1920, 1080), BITRATES.get(2),
+                videoFormat("vp9.2", "video/x-vnd.on2.vp9", 2_200_000, 1280, 720), BITRATES.get(3));
+
+        for (int range = 0; range < 2; range++) {
+            FormatItem[] playing = {formats.get(range)};
+            TestController controller = new TestController(video(range == 0 ? "0N4ujc0HJus" : "jNQXAC9IVRw"), null,
+                    playingPlayerStub(formats, playing));
+
+            try {
+                playingAt(18_000_000, 2_500);
+                controller.onPlay();
+                stallAgain(controller);
+                assertEquals(formats.get(6 + range), playing[0]);
+
+                for (int step = 2; step >= 0; step--) {
+                    org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMinutes(3));
+                    loadsLatelyAt(18_000_000, 40_000);
+                    controller.checkRaise();
+                    assertEquals(formats.get(step * 2 + range), playing[0]);
+                }
+            } finally {
+                getPlayerData().setTempVideoFormat(null);
+                FormatAttempts.end(RuntimeEnvironment.getApplication());
+            }
+        }
+    }
+
+    /**
+     * The last step is to the very format it was lowered from, not the first one of its size and codec
+     */
+    @Test
+    public void aLoweredVideoIsRaisedToTheFormatItWasLoweredFrom() throws Exception {
+        FormatItem best = videoFormat("vp09.00.51.08", "video/x-vnd.on2.vp9", 18_000_000, 3840, 2160, 60);
+        List<FormatItem> formats = Arrays.asList(videoFormat("vp09.00.51.08", "video/x-vnd.on2.vp9", 12_000_000, 3840, 2160, 30), best,
+                BITRATES.get(3));
+        FormatItem[] playing = {best};
+        TestController controller = new TestController(video("0N4ujc0HJus"), null, playingPlayerStub(formats, playing));
+
+        try {
+            playingAt(18_000_000, 2_500);
+            controller.onPlay();
+            stallAgain(controller);
+            assertEquals(720, playing[0].getHeight());
+
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMinutes(3));
+            loadsLatelyAt(18_000_000, 40_000);
+            controller.checkRaise();
+            assertEquals(best, playing[0]);
+        } finally {
+            FormatAttempts.end(RuntimeEnvironment.getApplication());
+        }
+    }
+
+    /**
      * Not to a size upscaled by YouTube's servers, unless the video was lowered from an upscaled one
      */
     @Test
@@ -5118,8 +5182,8 @@ public class ErrorFixerControllerTest {
 
     /**
      * The device refuses every AudioTrack, and the sound is AAC already: nothing left to fall back to (FARAJV5R #17–#35: 40 engine
-     * restarts a minute for 10 minutes). Refused again with no track of the app's open, it's the device's: each restart waits twice as
-     * long, from 2 s up to 30 s, and the user is told once to restart the device.
+     * restarts a minute for 10 minutes). Refused again with no track of the app's open, it's the device's: the engine isn't restarted, a
+     * track is checked for after a wait twice as long each time, from 2 s up to 30 s, and the user is told once to restart the device.
      */
     @Test
     public void aRefusedAudioTrackLoopWaitsLongerEachTime() throws Exception {
@@ -5131,10 +5195,10 @@ public class ErrorFixerControllerTest {
         }
 
         assertEquals(Collections.singletonList(1_000), controller.mReloads);
-        assertEquals(Arrays.asList(2_000, 4_000, 8_000, 16_000, 30_000, 30_000, 30_000), controller.mRestarts);
+        assertEquals(Collections.emptyList(), controller.mRestarts);
         List<JSONObject> events = mLog.readAll();
         assertEquals(Arrays.asList("audio_reload", "reload_video"), getActions(events.get(0)));
-        assertEquals(Arrays.asList("audio_fallback:none", "device_audio_refused", "restart_engine_30s"),
+        assertEquals(Arrays.asList("audio_fallback:none", "device_audio_refused", "audio_check_30s"),
                 getActions(events.get(events.size() - 1)));
         // To restart the device, once
         assertEquals(1, ShadowToast.shownToastCount());
@@ -5193,8 +5257,16 @@ public class ErrorFixerControllerTest {
                     new AudioSink.InitializationException(0, 44_100, 12, 56_720));
         }
 
-        assertEquals(Arrays.asList(2_000, 4_000), first.mRestarts);
-        assertEquals(Arrays.asList(2_000, 4_000), controller.mRestarts);
+        List<String> checks = new ArrayList<>();
+
+        for (JSONObject event : mLog.readAll()) {
+            List<String> actions = getActions(event);
+            checks.add(event.getString("videoId") + " " + actions.get(actions.size() - 1));
+        }
+
+        // The second and the third refusal of each are one line, its last check's
+        assertEquals(Arrays.asList("QQQQmXXTm1g reload_video", "iadNU7fJx6w reload_video", "QQQQmXXTm1g audio_check_4s",
+                "iadNU7fJx6w audio_check_4s"), checks);
     }
 
     /**
@@ -7298,15 +7370,48 @@ public class ErrorFixerControllerTest {
                     new AudioSink.InitializationException(0, 44_100, 12, 56_720));
 
             JSONObject event = mLog.readAll().get(0);
-            assertEquals(Arrays.asList("device_audio_refused", "restart_engine_2s"), getActions(event));
+            assertEquals(Arrays.asList("device_audio_refused", "audio_check_2s"), getActions(event));
             assertEquals("boot", event.getJSONObject("details").getString("deviceAudioRefusal"));
             assertEquals(Collections.emptyList(), controller.mReloads);
-            assertEquals(Collections.singletonList(2_000), controller.mRestarts);
+            assertEquals(Collections.emptyList(), controller.mRestarts);
             // To restart the device, once
             assertEquals(1, ShadowToast.shownToastCount());
             assertEquals(RuntimeEnvironment.getApplication().getString(R.string.msg_device_refuses_audio),
                     ShadowToast.getTextOfLatestToast());
         } finally {
+            audioTracksSinceBoot("resetForTesting");
+        }
+    }
+
+    /**
+     * The same with the app's own silence held (see AudioKeepAlive): it may be what there was no room beside. Reloaded without it
+     * first; refused again, it's the device's.
+     */
+    @Test
+    public void anAudioTrackRefusedBesideTheSilenceIsReloadedWithoutItFirst() throws Exception {
+        audioTracksSinceBoot("resetForTesting");
+        AudioTracksSinceBoot.init(RuntimeEnvironment.getApplication());
+        AudioKeepAliveTest.holdSilence();
+
+        try {
+            audioTracksSinceBoot("onFailed");
+            audioTracksSinceBoot("onFailed");
+            TestController controller = new TestController(video("QQQQmXXTm1g"));
+
+            controller.onEngineError(PlayerEventListener.ERROR_TYPE_RENDERER, PlayerEventListener.RENDERER_INDEX_AUDIO,
+                    new AudioSink.InitializationException(0, 44_100, 12, 56_720));
+
+            assertFalse(AudioKeepAlive.isPlaying());
+            assertEquals(Arrays.asList("audio_reload", "reload_video"), getActions(mLog.readAll().get(0)));
+            assertEquals(0, ShadowToast.shownToastCount());
+
+            controller.onEngineError(PlayerEventListener.ERROR_TYPE_RENDERER, PlayerEventListener.RENDERER_INDEX_AUDIO,
+                    new AudioSink.InitializationException(0, 44_100, 12, 56_720));
+
+            assertTrue(getActions(mLog.readAll().get(1)).toString(), getActions(mLog.readAll().get(1)).contains("device_audio_refused"));
+            assertEquals(1, ShadowToast.shownToastCount());
+        } finally {
+            AudioKeepAliveTest.letGoSilence();
             audioTracksSinceBoot("resetForTesting");
         }
     }

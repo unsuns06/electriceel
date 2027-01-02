@@ -9,6 +9,7 @@ import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.sharedutils.locale.LocaleUtility;
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences;
 import com.liskovsoft.smartyoutubetv2.common.R;
+import com.liskovsoft.smartyoutubetv2.common.app.models.data.SettingsPanel;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.SettingsRows;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionCategory;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
@@ -22,6 +23,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorUti
 import com.liskovsoft.smartyoutubetv2.common.misc.Skins;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoCategoryManager;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AutoChaptersData;
+import com.liskovsoft.smartyoutubetv2.common.prefs.AutoDubsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.EndScreenData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.InfoCardData;
@@ -36,8 +38,10 @@ import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 
+import java.text.Collator;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class PlayerSettingsPresenter extends BasePresenter<Void> {
@@ -206,14 +210,32 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * The rows of the panel showAudio shows (see SettingsPanel)
+     * The rows of the panel showAudio shows (see SettingsPanel), alphabetical as the cards are (see SettingsCardsPresenter)
      */
     public void appendAudioRows(SettingsRows settingsPresenter) {
-        appendAudioFormatsCategory(settingsPresenter);
-        appendAudioLanguageCategory(settingsPresenter);
-        appendAudioDelayCategory(settingsPresenter);
-        appendMasterVolumeCategory(settingsPresenter);
-        appendAudioOptionsCategory(settingsPresenter);
+        List<OptionCategory> categories = SettingsPanel.collect(rows -> {
+            appendAudioFormatsCategory(rows);
+            appendAudioLanguageCategory(rows);
+            appendAudioDelayCategory(rows);
+            appendMasterVolumeCategory(rows);
+            appendAudioOptionsCategory(rows);
+        });
+
+        Collator collator = createTitleCollator();
+        Collections.sort(categories, (row1, row2) -> collator.compare(row1.title.toString(), row2.title.toString()));
+
+        for (OptionCategory category : categories) {
+            settingsPresenter.appendCategory(category);
+        }
+    }
+
+    /**
+     * Compares titles in the language of the app
+     */
+    private static Collator createTitleCollator() {
+        Collator collator = Collator.getInstance();
+        collator.setStrength(Collator.SECONDARY);
+        return collator;
     }
 
     /**
@@ -551,6 +573,13 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
     private void appendAudioOptionsCategory(SettingsRows settingsPresenter) {
         List<OptionItem> options = new ArrayList<>();
 
+        // Taken by the next video
+        AutoDubsData autoDubsData = AutoDubsData.instance(getContext());
+        options.add(UiOptionItem.from(getContext().getString(R.string.prevent_auto_dubs),
+                getContext().getString(R.string.prevent_auto_dubs_desc),
+                option -> autoDubsData.setPreventEnabled(option.isSelected()),
+                autoDubsData.isPreventEnabled()));
+
         options.add(UiOptionItem.from(getContext().getString(R.string.player_audio_focus),
                 option -> mPlayerTweaksData.setAudioFocusEnabled(option.isSelected()),
                 mPlayerTweaksData.isAudioFocusEnabled()));
@@ -577,9 +606,23 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 },
                 mPlayerTweaksData.isKeepAudioAliveEnabled()));
 
+        options.add(UiOptionItem.from(getContext().getString(R.string.audio_prefer_drc),
+                getContext().getString(R.string.audio_prefer_drc_desc),
+                option -> mPlayerData.setDrcPreferred(option.isSelected()),
+                mPlayerData.isDrcPreferred()));
+
+        options.add(UiOptionItem.from(getContext().getString(R.string.audio_prefer_voice_boost),
+                getContext().getString(R.string.audio_prefer_voice_boost_desc),
+                option -> mPlayerData.setVoiceBoostPreferred(option.isSelected()),
+                mPlayerData.isVoiceBoostPreferred()));
+
         options.add(UiOptionItem.from(getContext().getString(R.string.unlock_high_bitrate_audio_formats),
                 option -> mPlayerTweaksData.setUnsafeAudioFormatsEnabled(option.isSelected()),
                 mPlayerTweaksData.isUnsafeAudioFormatsEnabled()));
+
+        // Alphabetical, as the rows of the panel
+        Collator collator = createTitleCollator();
+        Collections.sort(options, (option1, option2) -> collator.compare(option1.getTitle().toString(), option2.getTitle().toString()));
 
         settingsPresenter.appendToggleCategory(getContext().getString(R.string.settings_audio_options), options);
     }

@@ -225,6 +225,8 @@
     <string name="msg_live_no_media">%s нема ништа за пуштање овог преноса уживо. Покушава се други клијент…</string>
     <string name="msg_live_head_switch">Сервер преноса уживо није одговорио: %s. Покушава се други клијент…</string>
     <string name="msg_live_head_wait">Пренос уживо тренутно не шаље видео. Чекам…</string>
+    <string name="msg_live_ad_break">У преносу уживо је рекламна пауза. Чекам да се заврши…</string>
+    <string name="msg_live_ad_break_dash">Укључите \"%s\" да би се репродукција наставила током рекламних пауза</string>
     <string name="msg_live_no_rewind">Овај пренос уживо не може да се премота уназад</string>
     <string name="msg_subtitles_original_for_video">Преведени титлови се нису учитали: %s. За овај видео се приказују оригинални.</string>
     <string name="msg_subtitles_off_for_video">Титлови се нису учитали, па су за овај видео искључени.</string>
@@ -399,6 +401,7 @@
     <string name="msg_too_slow_for_format">Веза (%s) је преспора за изабрани квалитет. Изаберите нижи да бисте га пустили.</string>
     <string name="msg_too_slow_for_minimum">Смањите најмању резолуцију: веза (%1$s) је преспора за %2$s.</string>
     <string name="msg_playing_below_minimum">Пушта се у %3$s: веза (%1$s) је преспора за %2$s.</string>
+    <string name="msg_size_beyond_decoder">Пушта се у %2$s: овај уређај не може да декодира %1$s.</string>
     <string name="msg_no_webview_sign_in">Пријавите се за гледање у целости: нема Android System WebView.</string>
     <string name="msg_no_webview">Потребан је Android System WebView: инсталирајте га или омогућите.</string>
     <string name="msg_device_sound_failing">Поново покрените уређај: звук отказује и ускоро може да престане.</string>
@@ -563,7 +566,7 @@
     <string name="collaborations_mark">Означи</string>
     <string name="collaborations_mark_desc">Сарадње остају у фидовима са ознаком \"Collab\"</string>
     <string name="collaborations_hide">Сакриј</string>
-    <string name="collaborations_desc">Видео чији је канал приказан као \"X and Y\", где су X и Y називи канала. Сваки назив се једном проверава претрагом канала без пријаве. Само на енглеском.</string>
+    <string name="collaborations_desc">Видео чији је канал приказан као \"X и Y\", где су X и Y називи канала. Сваки назив се једном проверава претрагом канала без пријаве.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Сарадници</string>
     <string name="watch_later">Гледај касније</string>
@@ -1086,6 +1089,8 @@
     <string name="client_order">Редослед YouTube клијената</string>
     <string name="client_signed_in">%s (пријављен, најбољи за премијум)</string>
     <string name="player_client">YouTube клијент</string>
+    <string name="prefer_dash_live_streams">Дај предност DASH-у за преносе уживо</string>
+    <string name="prefer_dash_live_streams_desc">Репродукује преносе уживо преко DASH-а уместо SABR-а када га неки YouTube клијент има. Могу да се премотају и они које SABR не може. Клијенти са DASH-ом отказују чешће од TV-а.</string>
     <string name="cronet_desc">Кронет је Хромиум мрежни стек. Кронет може смањити кашњење и побољшати перформансе мреже, што може помоћи са проблемима баферовања.</string>
     <string name="unlock_all_formats">Откључај све видео формате</string>
     <string name="unlock_all_formats_desc">На неким уређајима фирмвер нетачно пријављује да одређени формати нису подржани, иако јесу.\n(нпр. 1080п паметни телевизори често пријављују да 4к није подржан).</string>
@@ -1101,7 +1106,13 @@
     <string name="sony_frame_drop_fix">Сређује пад кадрова #1</string>
     <string name="sony_frame_drop_fix_desc">Сређује сецкање на Сони телевизорима и неким другим уређајима. Напомена: могући проблеми са синхронизацијом звука.</string>
     <string name="audio_language">Језик звука</string>
+    <string name="prevent_auto_dubs">Спречи аутоматску синхронизацију</string>
+    <string name="prevent_auto_dubs_desc">Када на језику звука постоји само аутоматска синхронизација YouTube-а, уместо ње се пушта изворни звук. Синхронизације аутора се и даље пуштају.</string>
     <string name="audio_voice_boost">Појачање гласа</string>
+    <string name="audio_prefer_drc">Дај предност DRC-у</string>
+    <string name="audio_prefer_drc_desc">Приближава јачину гласних и тихих звукова. Само за видео снимке који га имају.</string>
+    <string name="audio_prefer_voice_boost">Дај предност појачању гласа</string>
+    <string name="audio_prefer_voice_boost_desc">Говор је гласнији од музике и других звукова. Само за видео снимке који га имају. Упозорење: ако је укључен и DRC, уместо њега се користи појачање гласа.</string>
     <string name="video_ai_upscaled">Увећано помоћу ВИ</string>
     <string name="old_home_look">Стари излед одељка Почетна</string>
     <string name="old_channel_look">Стари изглед странице Канал</string>
@@ -1291,6 +1302,7 @@
     <string name="color_scheme_dark_blue_oled">Црна / Тамно сива (ОЛЕД)</string>
     <string name="color_scheme_black">Црна / Црвена</string>
     <string name="color_scheme_black_monochrome">Црна</string>
+    <string name="color_scheme_graphite">Графит</string>
     <string name="color_scheme_electric_blue_desc">Тегет и тамно плава, плави нагласак</string>
     <string name="color_scheme_red_desc">Тамно сива и црвена, црвени нагласак</string>
     <string name="color_scheme_dark_grey_desc">Црна и тамно сива, црвени нагласак</string>
@@ -1299,6 +1311,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Тамно сива и сива, сиви нагласак</string>
     <string name="color_scheme_black_desc">Црна и црвена, црвени нагласак</string>
     <string name="color_scheme_black_monochrome_desc">Потпуно црна, светло сиви нагласак</string>
+    <string name="color_scheme_graphite_desc">Потпуно тамно сива, црвени нагласак</string>
     <string name="color_scheme_dark_grey_oled_desc">Црна и тамно сива, црвени нагласак, без логотипа</string>
     <string name="color_scheme_teal_oled_desc">Црна и тиркизна, тиркизни нагласак, без логотипа</string>
     <string name="color_scheme_dark_blue_oled_desc">Црна и тамно сива, аквамарин нагласак, без логотипа</string>

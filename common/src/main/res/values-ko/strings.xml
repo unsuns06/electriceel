@@ -222,6 +222,8 @@
   <string name="msg_live_no_media">%s에서 이 실시간 스트림을 재생할 수 있는 항목이 없습니다. 다른 클라이언트를 시도하는 중…</string>
   <string name="msg_live_head_switch">실시간 스트림 서버가 응답하지 않았습니다: %s. 다른 클라이언트를 시도하는 중…</string>
   <string name="msg_live_head_wait">실시간 스트림이 지금 영상을 보내지 않습니다. 기다리는 중…</string>
+  <string name="msg_live_ad_break">실시간 스트림이 광고 시간입니다. 끝나기를 기다리는 중…</string>
+  <string name="msg_live_ad_break_dash">광고 시간에도 계속 재생하려면 \"%s\"을(를) 켜세요</string>
   <string name="msg_live_no_rewind">이 실시간 스트림은 되감을 수 없습니다</string>
   <string name="msg_subtitles_original_for_video">번역된 자막을 불러오지 못했습니다: %s. 이 동영상에서는 원래 자막을 표시합니다.</string>
   <string name="msg_subtitles_off_for_video">자막을 불러오지 못해 이 동영상에서는 자막이 꺼져 있습니다.</string>
@@ -392,6 +394,7 @@
   <string name="msg_too_slow_for_format">연결(%s)이 선택한 화질에 비해 너무 느립니다. 재생하려면 더 낮은 화질을 선택하세요.</string>
   <string name="msg_too_slow_for_minimum">최소 해상도를 낮추세요. 연결(%1$s)이 %2$s에 비해 너무 느립니다.</string>
   <string name="msg_playing_below_minimum">%3$s로 재생 중: 연결(%1$s)이 %2$s에 비해 너무 느립니다.</string>
+  <string name="msg_size_beyond_decoder">%2$s로 재생 중: 이 기기는 %1$s를 디코딩할 수 없습니다.</string>
   <string name="msg_no_webview_sign_in">끝까지 보려면 로그인하세요. 기기에 Android System WebView가 없습니다.</string>
   <string name="msg_no_webview">Android System WebView를 설치하거나 켜세요. 없으면 동영상이 중지됩니다.</string>
   <string name="msg_device_sound_failing">기기를 다시 시작하세요. 소리에 문제가 있어 곧 끊길 수 있습니다.</string>
@@ -662,7 +665,7 @@
   <string name="collaborations_mark">표시</string>
   <string name="collaborations_mark_desc">콜라보는 \"Collab\" 라벨과 함께 피드에 남습니다</string>
   <string name="collaborations_hide">숨기기</string>
-  <string name="collaborations_desc">채널이 \"X and Y\"로 표시되고 X와 Y가 모두 채널 이름인 동영상. 각 이름은 로그아웃 상태의 채널 검색으로 한 번 확인합니다. 영어만 지원.</string>
+  <string name="collaborations_desc">채널이 \"X 및 Y\"로 표시되고 X와 Y가 모두 채널 이름인 동영상. 각 이름은 로그아웃 상태의 채널 검색으로 한 번 확인합니다.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">공동 작업자</string>
   <string name="watch_later">나중에 볼 동영상</string>
@@ -1050,6 +1053,8 @@
   <string name="client_order">YouTube 클라이언트 순서</string>
   <string name="client_signed_in">%s (로그인됨, 프리미엄에 가장 적합)</string>
   <string name="player_client">YouTube 클라이언트</string>
+  <string name="prefer_dash_live_streams">실시간 스트림에 DASH 우선 사용</string>
+  <string name="prefer_dash_live_streams_desc">YouTube 클라이언트에 DASH가 있으면 실시간 스트림을 SABR 대신 DASH로 재생합니다. SABR로 되감을 수 없는 스트림도 되감을 수 있습니다. DASH가 있는 클라이언트는 TV보다 자주 실패합니다.</string>
   <string name="cronet_desc">Cronet은 Chromium 네트워크 스택입니다. Cronet은 대기 시간을 줄이고 네트워킹 성능을 향상시켜 버퍼링 문제를 해결할 수 있습니다.</string>
   <string name="unlock_all_formats">모든 비디오 형식 잠금 해제</string>
   <string name="unlock_all_formats_desc">일부 장치에서 펌웨어는 일부 형식이 지원되지 않더라도 잘못 보고합니다.\n(예: 1080p 스마트 TV는 4k를 지원하지 않는 것으로 보고하는 경향이 있습니다).</string>
@@ -1065,7 +1070,13 @@
   <string name="sony_frame_drop_fix">프레임 드랍 수정 #1</string>
   <string name="sony_frame_drop_fix_desc">소니 TV 및 일부 다른 장치의 지연을 수정합니다. 참고: 오디오 동기화에 문제가 있을 수 있습니다.</string>
   <string name="audio_language">오디오 언어</string>
+  <string name="prevent_auto_dubs">자동 더빙 방지</string>
+  <string name="prevent_auto_dubs_desc">오디오 언어로 된 더빙이 YouTube 자동 더빙뿐이면 대신 원본 오디오를 재생합니다. 크리에이터가 직접 추가한 더빙은 그대로 재생됩니다.</string>
     <string name="audio_voice_boost">음성 강화</string>
+    <string name="audio_prefer_drc">DRC 선호</string>
+    <string name="audio_prefer_drc_desc">큰 소리와 작은 소리의 음량 차이를 줄입니다. 지원하는 동영상에만 적용됩니다.</string>
+    <string name="audio_prefer_voice_boost">음성 강화 선호</string>
+    <string name="audio_prefer_voice_boost_desc">말소리를 음악이나 다른 소리보다 크게 합니다. 지원하는 동영상에만 적용됩니다. 주의: DRC도 켜져 있으면 DRC 대신 음성 강화가 사용됩니다.</string>
     <string name="video_ai_upscaled">AI 업스케일</string>
   <string name="old_home_look">홈 섹션의 이전 모습</string>
   <string name="old_channel_look">체널 페이지의 이전 모습</string>
@@ -1278,6 +1289,7 @@
   <string name="color_scheme_dark_blue_oled">검정색 / 어두운 회색 (OLED)</string>
   <string name="color_scheme_black">검정색 / 빨간색</string>
   <string name="color_scheme_black_monochrome">검정색</string>
+  <string name="color_scheme_graphite">그래파이트</string>
   <string name="color_scheme_electric_blue_desc">네이비, 진한 파란색, 파란색 강조</string>
   <string name="color_scheme_red_desc">어두운 회색, 빨간색, 빨간색 강조</string>
   <string name="color_scheme_dark_grey_desc">검정색, 어두운 회색, 빨간색 강조</string>
@@ -1286,6 +1298,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">어두운 회색, 회색, 회색 강조</string>
   <string name="color_scheme_black_desc">검정색, 빨간색, 빨간색 강조</string>
   <string name="color_scheme_black_monochrome_desc">전체 검정색, 밝은 회색 강조</string>
+  <string name="color_scheme_graphite_desc">전체 어두운 회색, 빨간색 강조</string>
   <string name="color_scheme_dark_grey_oled_desc">검정색, 어두운 회색, 빨간색 강조, 로고 없음</string>
   <string name="color_scheme_teal_oled_desc">검정색, 청록색, 청록색 강조, 로고 없음</string>
   <string name="color_scheme_dark_blue_oled_desc">검정색, 어두운 회색, 아쿠아색 강조, 로고 없음</string>

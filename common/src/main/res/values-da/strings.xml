@@ -341,6 +341,7 @@
   <string name="msg_too_slow_for_format">Forbindelsen (%s) er for langsom til den valgte kvalitet. Vælg en lavere for at afspille den.</string>
   <string name="msg_too_slow_for_minimum">Sænk den mindste opløsning: for langsomt til %2$s (%1$s).</string>
   <string name="msg_playing_below_minimum">Afspilles i %3$s: forbindelsen (%1$s) er for langsom til %2$s.</string>
+  <string name="msg_size_beyond_decoder">Afspilles i %2$s: denne enhed kan ikke afkode %1$s.</string>
   <string name="msg_no_webview_sign_in">Log ind for at se hele videoer: Android System WebView mangler.</string>
   <string name="msg_no_webview">Installer eller aktivér Android System WebView: uden det stopper videoer.</string>
   <string name="msg_device_sound_failing">Genstart enheden: dens lyd svigter og kan snart forsvinde.</string>
@@ -508,6 +509,8 @@
   <string name="msg_live_no_media">%s har intet at afspille denne livestream med. Prøver en anden klient…</string>
   <string name="msg_live_head_switch">Livestreamens server svarede ikke: %s. Prøver en anden klient…</string>
   <string name="msg_live_head_wait">Livestreamen sender ikke video lige nu. Venter…</string>
+  <string name="msg_live_ad_break">Livestreamen holder reklamepause. Venter på, at den slutter…</string>
+  <string name="msg_live_ad_break_dash">Slå \"%s\" til for at fortsætte afspilningen under reklamepauser</string>
   <string name="msg_live_no_rewind">Denne livestream kan ikke spoles tilbage</string>
   <string name="msg_subtitles_original_for_video">De oversatte undertekster blev ikke indlæst: %s. De originale vises for denne video.</string>
   <string name="msg_subtitles_off_for_video">Underteksterne blev ikke indlæst, så de er slået fra for denne video.</string>
@@ -637,7 +640,7 @@
   <string name="collaborations_mark">Markér</string>
   <string name="collaborations_mark_desc">Samarbejder bliver i feedsene med etiketten \"Collab\"</string>
   <string name="collaborations_hide">Skjul</string>
-  <string name="collaborations_desc">En video, hvis kanal vises som \"X and Y\", hvor X og Y begge er kanalnavne. Hvert navn slås op én gang med en kanalsøgning uden login. Kun engelsk.</string>
+  <string name="collaborations_desc">En video, hvis kanal vises som \"X og Y\", hvor X og Y begge er kanalnavne. Hvert navn slås op én gang med en kanalsøgning uden login.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">Samarbejdspartnere</string>
   <string name="watch_later">Se senere</string>
@@ -787,7 +790,13 @@
   <string name="hide_shorts_everywhere">Skjul shorts overalt</string>
   <string name="old_home_look">Det gamle udseende af Hjem-sektionen</string>
   <string name="audio_language">Lydsprog</string>
+  <string name="prevent_auto_dubs">Undgå automatisk dubbing</string>
+  <string name="prevent_auto_dubs_desc">Når YouTubes automatiske dubbing er den eneste på lydsproget, afspilles den originale lyd i stedet. Skaberens egen dubbing afspilles stadig.</string>
     <string name="audio_voice_boost">Stemmeforstærkning</string>
+    <string name="audio_prefer_drc">Foretræk DRC</string>
+    <string name="audio_prefer_drc_desc">Bringer høje og lave lyde tættere på hinanden i lydstyrke. Kun for videoer, der har det.</string>
+    <string name="audio_prefer_voice_boost">Foretræk stemmeforstærkning</string>
+    <string name="audio_prefer_voice_boost_desc">Gør tale højere end musik og andre lyde. Kun for videoer, der har det. Advarsel: Hvis DRC også er slået til, bruges stemmeforstærkning i stedet for DRC.</string>
     <string name="video_ai_upscaled">AI-opskaleret</string>
   <string name="sony_frame_drop_fix_desc">Retter lag på Sony TV og visse andre enheder. Bemærk: Mulige problemer med lydsynkronisering.</string>
   <string name="sony_frame_drop_fix">Rettelse #1 til tab af frames</string>
@@ -1090,6 +1099,8 @@
   <string name="client_order">Rækkefølge af YouTube-klienter</string>
   <string name="client_signed_in">%s (logget ind, bedst til premium)</string>
   <string name="player_client">YouTube-klient</string>
+  <string name="prefer_dash_live_streams">Foretræk DASH til livestreams</string>
+  <string name="prefer_dash_live_streams_desc">Afspiller livestreams via DASH i stedet for SABR, når en YouTube-klient har det. Man kan spole tilbage i dem, SABR ikke kan. Klienterne med DASH fejler oftere end TV.</string>
   <string name="cronet_desc">Cronet er Chromium-netværksstakken. Den kan reducere forsinkelsen og øge netværkets ydeevne, hvilket kan hjælpe med bufferproblemer.</string>
   <string name="unlock_all_formats">Lås op for alle videoformater</string>
   <string name="unlock_all_formats_desc">På nogle enheder rapporterer firmwaren forkert nogle formater som ikke-understøttede, selv hvis de er.\n(F.eks. har 1080p smart-TV\'er en tendens til at rapportere 4K som ikke-understøttet.)</string>
@@ -1281,6 +1292,7 @@
   <string name="color_scheme_dark_blue_oled">Sort / Mørkegrå (OLED)</string>
   <string name="color_scheme_black">Sort / Rød</string>
   <string name="color_scheme_black_monochrome">Sort</string>
+  <string name="color_scheme_graphite">Grafit</string>
   <string name="color_scheme_electric_blue_desc">Marineblå og mørkeblå, blå accent</string>
   <string name="color_scheme_red_desc">Mørkegrå og rød, rød accent</string>
   <string name="color_scheme_dark_grey_desc">Sort og mørkegrå, rød accent</string>
@@ -1289,6 +1301,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">Mørkegrå og grå, grå accent</string>
   <string name="color_scheme_black_desc">Sort og rød, rød accent</string>
   <string name="color_scheme_black_monochrome_desc">Helt sort, lysegrå accent</string>
+  <string name="color_scheme_graphite_desc">Helt mørkegrå, rød accent</string>
   <string name="color_scheme_dark_grey_oled_desc">Sort og mørkegrå, rød accent, uden logo</string>
   <string name="color_scheme_teal_oled_desc">Sort og blågrøn, blågrøn accent, uden logo</string>
   <string name="color_scheme_dark_blue_oled_desc">Sort og mørkegrå, akvablå accent, uden logo</string>

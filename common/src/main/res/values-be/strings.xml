@@ -228,6 +228,8 @@
     <string name="msg_live_no_media">У %s няма нічога для прайгравання гэтай трансляцыі. Спрабуем іншы кліент…</string>
     <string name="msg_live_head_switch">Сервер трансляцыі не адказаў: %s. Спрабуем іншы кліент…</string>
     <string name="msg_live_head_wait">Трансляцыя зараз не перадае відэа. Чаканне…</string>
+    <string name="msg_live_ad_break">У трансляцыі рэкламная паўза. Чаканне яе заканчэння…</string>
+    <string name="msg_live_ad_break_dash">Уключыце \"%s\", каб прайграванне не спынялася падчас рэкламных паўз</string>
     <string name="msg_live_no_rewind">Гэтую трансляцыю нельга пераматаць назад</string>
     <string name="msg_subtitles_original_for_video">Перакладзеныя субцітры не загрузіліся: %s. Для гэтага відэа паказаны арыгінальныя.</string>
     <string name="msg_subtitles_off_for_video">Субцітры не загрузіліся, таму для гэтага відэа яны адключаны.</string>
@@ -404,6 +406,7 @@
     <string name="msg_too_slow_for_format">Злучэнне (%s) занадта павольнае для выбранай якасці. Выберыце ніжэйшую якасць, каб прайграць відэа.</string>
     <string name="msg_too_slow_for_minimum">Павольна для %2$s (%1$s): панізьце мін. раздзяляльнасць.</string>
     <string name="msg_playing_below_minimum">Якасць %3$s: злучэнне (%1$s) занадта павольнае для %2$s.</string>
+    <string name="msg_size_beyond_decoder">Якасць %2$s: гэта прылада не можа дэкадаваць %1$s.</string>
     <string name="msg_no_webview_sign_in">Увайдзіце, каб глядзець цалкам: няма Android System WebView.</string>
     <string name="msg_no_webview">Патрэбен Android System WebView: усталюйце або ўключыце яго.</string>
     <string name="msg_device_sound_failing">Перазапусціце прыладу: гук дае збоі і можа хутка знікнуць.</string>
@@ -686,7 +689,7 @@
     <string name="collaborations_mark">Пазначаць</string>
     <string name="collaborations_mark_desc">Калабарацыі застаюцца ў стужках з меткай «Калаб»</string>
     <string name="collaborations_hide">Хаваць</string>
-    <string name="collaborations_desc">Відэа, канал якога паказаны як «X and Y», дзе X і Y — назвы каналаў. Кожная назва правяраецца адзін раз пошукам каналаў без уваходу ва ўліковы запіс. Толькі на англійскай мове.</string>
+    <string name="collaborations_desc">Відэа, канал якога паказаны як «X і Y», дзе X і Y — назвы каналаў. Кожная назва правяраецца адзін раз пошукам каналаў без уваходу ва ўліковы запіс.</string>
     <string name="collaboration_mark">Калаб</string>
     <string name="collaborators">Суаўтары</string>
     <string name="watch_later">Глядзець пазней</string>
@@ -1110,6 +1113,8 @@
     <string name="client_order">Парадак кліентаў YouTube</string>
     <string name="client_signed_in">%s (з уваходам ва ўліковы запіс, найлепшы для Premium)</string>
     <string name="player_client">Кліент YouTube</string>
+    <string name="prefer_dash_live_streams">Аддаваць перавагу DASH для трансляцый</string>
+    <string name="prefer_dash_live_streams_desc">Прайгравае трансляцыі праз DASH, а не SABR, калі ён ёсць у кліента YouTube. Працуе перамотка назад там, дзе SABR яе не дае. Кліенты з DASH збояць часцей за TV.</string>
     <string name="cronet_desc">Cronet — гэта сеткавы стэк Chromium. Cronet можа паменшыць затрымку і павысіць прадукцыйнасць сеткі, што можа дапамагчы вырашыць праблемы з буферызацыяй.</string>
     <string name="unlock_all_formats">Разблакіраваць усе фарматы відэа</string>
     <string name="unlock_all_formats_desc">На некаторых прыладах прашыўка памылкова паведамляе, што некаторыя фарматы не падтрымліваюцца, нават калі гэта не так.\n(напрыклад, смарт-тэлевізары з раздзяляльнасцю 1080p звычайна паведамляюць, што фармат 4K не падтрымліваецца).</string>
@@ -1125,7 +1130,13 @@
     <string name="sony_frame_drop_fix">Выпраўленне прапускання кадраў №1</string>
     <string name="sony_frame_drop_fix_desc">Выпраўляе затарможванні на тэлевізарах Sony і некаторых іншых прыладах. Заўвага: магчымыя праблемы з сінхранізацыяй аўдыя.</string>
     <string name="audio_language">Мова аўдыя</string>
+    <string name="prevent_auto_dubs">Забараніць аўтадубляж</string>
+    <string name="prevent_auto_dubs_desc">Калі на мове аўдыя ёсць толькі аўтаматычны дубляж YouTube, замест яго прайграецца арыгінальнае аўдыя. Дубляж ад аўтара прайграецца як звычайна.</string>
     <string name="audio_voice_boost">Узмацненне голасу</string>
+    <string name="audio_prefer_drc">Аддаваць перавагу DRC</string>
+    <string name="audio_prefer_drc_desc">Збліжае гучнасць гучных і ціхіх гукаў. Толькі для відэа, дзе гэта ёсць.</string>
+    <string name="audio_prefer_voice_boost">Аддаваць перавагу ўзмацненню голасу</string>
+    <string name="audio_prefer_voice_boost_desc">Робіць гаворку гучнейшай за музыку і іншыя гукі. Толькі для відэа, дзе гэта ёсць. Увага: калі DRC таксама ўключаны, замест яго выкарыстоўваецца ўзмацненне голасу.</string>
     <string name="video_ai_upscaled">Павялічана ШІ</string>
     <string name="old_home_look">Стары выгляд галоўнага раздзела</string>
     <string name="old_channel_look">Стары выгляд старонкі канала</string>
@@ -1178,6 +1189,7 @@
     <string name="color_scheme_dark_blue_oled">Чорны / Цёмна-шэры (OLED)</string>
     <string name="color_scheme_black">Чорны / Чырвоны</string>
     <string name="color_scheme_black_monochrome">Чорны</string>
+    <string name="color_scheme_graphite">Графіт</string>
     <string name="color_scheme_electric_blue_desc">Чорна-сіні і цёмна-сіні, сіні акцэнт</string>
     <string name="color_scheme_red_desc">Цёмна-шэры і чырвоны, чырвоны акцэнт</string>
     <string name="color_scheme_dark_grey_desc">Чорны і цёмна-шэры, чырвоны акцэнт</string>
@@ -1186,6 +1198,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Цёмна-шэры і шэры, шэры акцэнт</string>
     <string name="color_scheme_black_desc">Чорны і чырвоны, чырвоны акцэнт</string>
     <string name="color_scheme_black_monochrome_desc">Цалкам чорны, светла-шэры акцэнт</string>
+    <string name="color_scheme_graphite_desc">Цалкам цёмна-шэры, чырвоны акцэнт</string>
     <string name="color_scheme_dark_grey_oled_desc">Чорны і цёмна-шэры, чырвоны акцэнт, без лагатыпа</string>
     <string name="color_scheme_teal_oled_desc">Чорны і бірузовы, бірузовы акцэнт, без лагатыпа</string>
     <string name="color_scheme_dark_blue_oled_desc">Чорны і цёмна-шэры, аквамарынавы акцэнт, без лагатыпа</string>

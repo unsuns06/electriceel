@@ -225,6 +225,8 @@
   <string name="msg_live_no_media">%s tidak punya apa pun untuk memutar live stream ini. Mencoba klien lain…</string>
   <string name="msg_live_head_switch">Server live stream tidak menjawab: %s. Mencoba klien lain…</string>
   <string name="msg_live_head_wait">Siaran langsung sedang tidak mengirim video. Menunggu…</string>
+  <string name="msg_live_ad_break">Siaran langsung sedang jeda iklan. Menunggu sampai selesai…</string>
+  <string name="msg_live_ad_break_dash">Aktifkan \"%s\" agar pemutaran tetap berjalan saat jeda iklan</string>
   <string name="msg_live_no_rewind">Siaran langsung ini tidak bisa diputar mundur</string>
   <string name="msg_subtitles_original_for_video">Subtitle terjemahan tidak termuat: %s. Subtitle asli ditampilkan untuk video ini.</string>
   <string name="msg_subtitles_off_for_video">Subtitle tidak termuat, jadi dimatikan untuk video ini.</string>
@@ -394,6 +396,7 @@
   <string name="msg_too_slow_for_format">Koneksi (%s) terlalu lambat untuk kualitas yang dipilih. Pilih yang lebih rendah untuk memutarnya.</string>
   <string name="msg_too_slow_for_minimum">Turunkan resolusi minimum: terlalu lambat untuk %2$s (%1$s).</string>
   <string name="msg_playing_below_minimum">Diputar pada %3$s: koneksi (%1$s) terlalu lambat untuk %2$s.</string>
+  <string name="msg_size_beyond_decoder">Diputar pada %2$s: perangkat ini tidak dapat mendekode %1$s.</string>
   <string name="msg_no_webview_sign_in">Masuk untuk menonton sampai selesai: tidak ada Android System WebView.</string>
   <string name="msg_no_webview">Instal atau aktifkan Android System WebView: tanpanya, video berhenti.</string>
   <string name="msg_device_sound_failing">Mulai ulang perangkat: suaranya bermasalah dan bisa berhenti.</string>
@@ -662,7 +665,7 @@
   <string name="collaborations_mark">Tandai</string>
   <string name="collaborations_mark_desc">Kolaborasi tetap ada di feed dengan label \"Collab\"</string>
   <string name="collaborations_hide">Sembunyikan</string>
-  <string name="collaborations_desc">Video yang channel-nya ditampilkan sebagai \"X and Y\", dengan X dan Y sama-sama nama channel. Setiap nama dicek sekali dengan pencarian channel tanpa login. Khusus bahasa Inggris.</string>
+  <string name="collaborations_desc">Video yang channel-nya ditampilkan sebagai \"X dan Y\", dengan X dan Y sama-sama nama channel. Setiap nama dicek sekali dengan pencarian channel tanpa login.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">Kolaborator</string>
   <string name="watch_later">Tonton nanti</string>
@@ -1048,6 +1051,8 @@
   <string name="client_order">Urutan klien YouTube</string>
   <string name="client_signed_in">%s (masuk, terbaik untuk premium)</string>
   <string name="player_client">Klien YouTube</string>
+  <string name="prefer_dash_live_streams">Utamakan DASH untuk siaran langsung</string>
+  <string name="prefer_dash_live_streams_desc">Memutar siaran langsung lewat DASH, bukan SABR, jika klien YouTube memilikinya. Siaran yang tidak bisa dimundurkan SABR jadi bisa. Klien dengan DASH lebih sering gagal daripada TV.</string>
   <string name="cronet_desc">Cronet adalah tumpukan jaringan Chromium. Cronet dapat mengurangi latensi dan meningkatkan kinerja jaringan, yang dapat membantu mengatasi masalah buffering.</string>
   <string name="unlock_all_formats">Membuka semua format video</string>
   <string name="unlock_all_formats_desc">Pada beberapa perangkat, firmware salah melaporkan beberapa format sebagai format yang tidak didukung, meskipun sebenarnya format tersebut didukung.\n(misalnya, smart TV 1080p cenderung melaporkan 4k sebagai tidak didukung).</string>
@@ -1063,7 +1068,13 @@
   <string name="sony_frame_drop_fix">Perbaikan frame drop #1</string>
   <string name="sony_frame_drop_fix_desc">Memperbaiki lag pada TV Sony dan beberapa perangkat lain. Catatan: kemungkinan masalah dengan sinkronisasi suara.</string>
   <string name="audio_language">Bahasa suara</string>
+  <string name="prevent_auto_dubs">Cegah sulih suara otomatis</string>
+  <string name="prevent_auto_dubs_desc">Jika hanya ada sulih suara otomatis YouTube dalam bahasa suara, audio asli yang diputar. Sulih suara dari kreator tetap diputar.</string>
     <string name="audio_voice_boost">Penguat suara</string>
+    <string name="audio_prefer_drc">Utamakan DRC</string>
+    <string name="audio_prefer_drc_desc">Mendekatkan volume suara keras dan pelan. Hanya untuk video yang memilikinya.</string>
+    <string name="audio_prefer_voice_boost">Utamakan penguat suara</string>
+    <string name="audio_prefer_voice_boost_desc">Membuat ucapan lebih keras daripada musik dan suara lain. Hanya untuk video yang memilikinya. Peringatan: jika DRC juga aktif, penguat suara digunakan sebagai pengganti DRC.</string>
     <string name="video_ai_upscaled">Ditingkatkan AI</string>
   <string name="old_home_look">Tampilan lama bagian Beranda</string>
   <string name="old_channel_look">tampilan lama halaman Channel</string>
@@ -1269,6 +1280,7 @@
   <string name="color_scheme_dark_blue_oled">Hitam / Abu-abu gelap (OLED)</string>
   <string name="color_scheme_black">Hitam / Merah</string>
   <string name="color_scheme_black_monochrome">Hitam</string>
+  <string name="color_scheme_graphite">Grafit</string>
   <string name="color_scheme_electric_blue_desc">Biru navy dan biru tua, aksen biru</string>
   <string name="color_scheme_red_desc">Abu-abu gelap dan merah, aksen merah</string>
   <string name="color_scheme_dark_grey_desc">Hitam dan abu-abu gelap, aksen merah</string>
@@ -1277,6 +1289,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">Abu-abu gelap dan abu-abu, aksen abu-abu</string>
   <string name="color_scheme_black_desc">Hitam dan merah, aksen merah</string>
   <string name="color_scheme_black_monochrome_desc">Serba hitam, aksen abu-abu muda</string>
+  <string name="color_scheme_graphite_desc">Serba abu-abu gelap, aksen merah</string>
   <string name="color_scheme_dark_grey_oled_desc">Hitam dan abu-abu gelap, aksen merah, tanpa logo</string>
   <string name="color_scheme_teal_oled_desc">Hitam dan hijau kebiruan, aksen hijau kebiruan, tanpa logo</string>
   <string name="color_scheme_dark_blue_oled_desc">Hitam dan abu-abu gelap, aksen akua, tanpa logo</string>

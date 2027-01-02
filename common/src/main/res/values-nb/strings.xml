@@ -436,6 +436,8 @@
     <string name="msg_live_no_media">%s har ingenting å spille av denne direktesendingen med. Prøver en annen klient…</string>
     <string name="msg_live_head_switch">Direktesendingens server svarte ikke: %s. Prøver en annen klient…</string>
     <string name="msg_live_head_wait">Direktesendingen sender ikke video akkurat nå. Venter…</string>
+    <string name="msg_live_ad_break">Direktesendingen har reklamepause. Venter på at den skal ta slutt…</string>
+    <string name="msg_live_ad_break_dash">Slå på \"%s\" for å fortsette avspillingen under reklamepauser</string>
     <string name="msg_live_no_rewind">Denne direktesendingen kan ikke spoles tilbake</string>
     <string name="msg_subtitles_original_for_video">De oversatte undertekstene ble ikke lastet inn: %s. De originale vises for denne videoen.</string>
     <string name="msg_subtitles_off_for_video">Undertekstene ble ikke lastet inn, så de er slått av for denne videoen.</string>
@@ -477,6 +479,7 @@
     <string name="msg_too_slow_for_format">Tilkoblingen (%s) er for treg for den valgte kvaliteten. Velg en lavere for å spille den av.</string>
     <string name="msg_too_slow_for_minimum">Tilkoblingen (%1$s) er for treg for %2$s: senk den laveste oppløsningen.</string>
     <string name="msg_playing_below_minimum">Spilles av i %3$s: tilkoblingen (%1$s) er for treg for %2$s.</string>
+    <string name="msg_size_beyond_decoder">Spilles av i %2$s: denne enheten kan ikke dekode %1$s.</string>
     <string name="msg_no_webview_sign_in">Logg på for å se hele videoer: Android System WebView mangler.</string>
     <string name="msg_no_webview">Installer eller slå på Android System WebView: uten det stopper videoer.</string>
     <string name="msg_device_sound_failing">Start enheten på nytt: lyden svikter og kan snart forsvinne.</string>
@@ -686,7 +689,7 @@
     <string name="collaborations_mark">Merk</string>
     <string name="collaborations_mark_desc">Samarbeid blir værende i feedene med etiketten \"Collab\"</string>
     <string name="collaborations_hide">Skjul</string>
-    <string name="collaborations_desc">En video der kanalen vises som \"X and Y\", der X og Y begge er kanalnavn. Hvert navn slås opp én gang med et kanalsøk uten pålogging. Bare engelsk.</string>
+    <string name="collaborations_desc">En video der kanalen vises som \"X og Y\", der X og Y begge er kanalnavn. Hvert navn slås opp én gang med et kanalsøk uten pålogging.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Samarbeidspartnere</string>
     <string name="watch_later">Se senere</string>
@@ -1077,6 +1080,8 @@
     <string name="client_order">Rekkefølge for YouTube-klienter</string>
     <string name="client_signed_in">%s (pålogget, best for Premium)</string>
     <string name="player_client">YouTube-klient</string>
+    <string name="prefer_dash_live_streams">Foretrekk DASH for direktesendinger</string>
+    <string name="prefer_dash_live_streams_desc">Spiller direktesendinger over DASH i stedet for SABR når en YouTube-klient har det. Du kan spole tilbake i dem SABR ikke kan. Klientene som har DASH, feiler oftere enn TV.</string>
     <string name="cronet_desc">Cronet er nettverksstabelen til Chromium. Cronet kan redusere ventetiden og øke nettverksytelsen, noe som kan hjelpe med bufferproblemer.</string>
     <string name="unlock_all_formats">Lås opp alle videoformater</string>
     <string name="unlock_all_formats_desc">På noen enheter rapporterer fastvaren feilaktig at noen formater ikke støttes, selv om de er det.\n(f.eks. har 1080p smart-TVer en tendens til å rapportere 4k som ikke støttet).</string>
@@ -1092,7 +1097,13 @@
     <string name="sony_frame_drop_fix">Fiks for tapte bilder #1</string>
     <string name="sony_frame_drop_fix_desc">Fikser hakking på Sony TV og noen andre enheter. Merk: mulige problemer med lydsynkronisering.</string>
     <string name="audio_language">Lydspråk</string>
+    <string name="prevent_auto_dubs">Unngå automatisk dubbing</string>
+    <string name="prevent_auto_dubs_desc">Når YouTubes automatiske dubbing er den eneste på lydspråket, spilles originallyden i stedet. Skaperens egen dubbing spilles fortsatt.</string>
     <string name="audio_voice_boost">Stemmeforsterkning</string>
+    <string name="audio_prefer_drc">Foretrekk DRC</string>
+    <string name="audio_prefer_drc_desc">Bringer høye og lave lyder nærmere hverandre i volum. Bare for videoer som har det.</string>
+    <string name="audio_prefer_voice_boost">Foretrekk stemmeforsterkning</string>
+    <string name="audio_prefer_voice_boost_desc">Gjør tale høyere enn musikk og andre lyder. Bare for videoer som har det. Advarsel: Hvis DRC også er på, brukes stemmeforsterkning i stedet for DRC.</string>
     <string name="video_ai_upscaled">KI-oppskalert</string>
     <string name="old_home_look">Gammelt utseende for Hjem-seksjonen</string>
     <string name="old_channel_look">Gammelt utseende for Kanalsiden</string>
@@ -1280,6 +1291,7 @@
     <string name="color_scheme_dark_blue_oled">Svart / Mørkegrå (OLED)</string>
     <string name="color_scheme_black">Svart / Rød</string>
     <string name="color_scheme_black_monochrome">Svart</string>
+    <string name="color_scheme_graphite">Grafitt</string>
     <string name="color_scheme_electric_blue_desc">Marineblå og mørkeblå, blå aksent</string>
     <string name="color_scheme_red_desc">Mørkegrå og rød, rød aksent</string>
     <string name="color_scheme_dark_grey_desc">Svart og mørkegrå, rød aksent</string>
@@ -1288,6 +1300,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Mørkegrå og grå, grå aksent</string>
     <string name="color_scheme_black_desc">Svart og rød, rød aksent</string>
     <string name="color_scheme_black_monochrome_desc">Helt svart, lysegrå aksent</string>
+    <string name="color_scheme_graphite_desc">Helt mørkegrå, rød aksent</string>
     <string name="color_scheme_dark_grey_oled_desc">Svart og mørkegrå, rød aksent, uten logo</string>
     <string name="color_scheme_teal_oled_desc">Svart og blågrønn, blågrønn aksent, uten logo</string>
     <string name="color_scheme_dark_blue_oled_desc">Svart og mørkegrå, akvablå aksent, uten logo</string>

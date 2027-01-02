@@ -227,6 +227,8 @@
     <string name="msg_live_no_media">%s nav nekā, ar ko atskaņot šo tiešraidi. Tiek mēģināts cits klients…</string>
     <string name="msg_live_head_switch">Tiešraides serveris neatbildēja: %s. Tiek mēģināts cits klients…</string>
     <string name="msg_live_head_wait">Tiešraide pašlaik nesūta video. Gaida…</string>
+    <string name="msg_live_ad_break">Tiešraidē ir reklāmas pauze. Gaida tās beigas…</string>
+    <string name="msg_live_ad_break_dash">Ieslēdziet \"%s\", lai atskaņošana turpinātos arī reklāmas paužu laikā</string>
     <string name="msg_live_no_rewind">Šo tiešraidi nevar attīt atpakaļ</string>
     <string name="msg_subtitles_original_for_video">Tulkotie subtitri netika ielādēti: %s. Šim video tiek rādīti oriģinālie.</string>
     <string name="msg_subtitles_off_for_video">Subtitri netika ielādēti, tāpēc šim video tie ir izslēgti.</string>
@@ -401,6 +403,7 @@
     <string name="msg_too_slow_for_format">Savienojums (%s) ir pārāk lēns izvēlētajai kvalitātei. Izvēlieties zemāku, lai to atskaņotu.</string>
     <string name="msg_too_slow_for_minimum">Par lēnu %2$s kvalitātei (%1$s): samaziniet minimālo izšķirtspēju.</string>
     <string name="msg_playing_below_minimum">Kvalitāte: %3$s. Savienojums (%1$s) ir pārāk lēns %2$s kvalitātei.</string>
+    <string name="msg_size_beyond_decoder">Kvalitāte: %2$s. Šī ierīce nevar dekodēt %1$s kvalitāti.</string>
     <string name="msg_no_webview_sign_in">Pierakstieties, lai skatītos pilnībā: nav Android System WebView.</string>
     <string name="msg_no_webview">Instalējiet vai iespējojiet Android System WebView: bez tā video apstājas.</string>
     <string name="msg_device_sound_failing">Restartējiet ierīci: tās skaņa ir traucēta un drīz var pazust.</string>
@@ -675,7 +678,7 @@
     <string name="collaborations_mark">Atzīmēt</string>
     <string name="collaborations_mark_desc">Sadarbības paliek plūsmās ar atzīmi \"Collab\"</string>
     <string name="collaborations_hide">Paslēpt</string>
-    <string name="collaborations_desc">Video, kura kanāls parādīts kā \"X and Y\", kur X un Y ir kanālu nosaukumi. Katru nosaukumu vienreiz pārbauda ar kanālu meklēšanu bez pierakstīšanās. Tikai angļu valodā.</string>
+    <string name="collaborations_desc">Video, kura kanāls parādīts kā \"X un Y\", kur X un Y ir kanālu nosaukumi. Katru nosaukumu vienreiz pārbauda ar kanālu meklēšanu bez pierakstīšanās.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Sadarbības partneri</string>
     <string name="watch_later">Skatīties vēlāk</string>
@@ -1115,6 +1118,10 @@
     <string name="added_to_home_rows">Pievienots sadaļai Sākums</string>
     <string name="removed_from_home_rows">Noņemts no sadaļas Sākums</string>
     <string name="audio_voice_boost">Balss pastiprināšana</string>
+    <string name="audio_prefer_drc">Dot priekšroku DRC</string>
+    <string name="audio_prefer_drc_desc">Tuvina skaļu un klusu skaņu skaļumu. Tikai video, kuriem tas ir.</string>
+    <string name="audio_prefer_voice_boost">Dot priekšroku balss pastiprināšanai</string>
+    <string name="audio_prefer_voice_boost_desc">Padara runu skaļāku par mūziku un citām skaņām. Tikai video, kuriem tā ir. Brīdinājums: ja ir ieslēgts arī DRC, tā vietā tiek izmantota balss pastiprināšana.</string>
     <string name="video_ai_upscaled">Palielināts ar MI</string>
     <string name="disable_history">Atspējot vēsturi</string>
     <string name="enable_history">Iespējot vēsturi</string>
@@ -1177,6 +1184,8 @@
     <string name="sony_frame_drop_fix">Kadru zuduma labojums #1</string>
     <string name="sony_frame_drop_fix_desc">Novērš aizkavēšanos Sony televizoros un dažās citās ierīcēs. Piezīme: iespējamas problēmas ar audio sinhronizāciju.</string>
     <string name="audio_language">Audio valoda</string>
+    <string name="prevent_auto_dubs">Novērst automātisko dublējumu</string>
+    <string name="prevent_auto_dubs_desc">Ja audio valodā ir tikai YouTube automātiskais dublējums, tā vietā tiek atskaņots oriģinālais audio. Autora dublējumi joprojām tiek atskaņoti.</string>
     <string name="old_home_look">Vecais sākuma sadaļas izskats</string>
     <string name="old_channel_look">Vecais kanāla lapas izskats</string>
     <string name="hide_shorts_everywhere">Paslēpt Shorts visur</string>
@@ -1228,6 +1237,7 @@
     <string name="color_scheme_dark_blue_oled">Melna / Tumši pelēka (OLED)</string>
     <string name="color_scheme_black">Melna / Sarkana</string>
     <string name="color_scheme_black_monochrome">Melna</string>
+    <string name="color_scheme_graphite">Grafīts</string>
     <string name="color_scheme_electric_blue_desc">Jūras zila un tumši zila, zils akcents</string>
     <string name="color_scheme_red_desc">Tumši pelēka un sarkana, sarkans akcents</string>
     <string name="color_scheme_dark_grey_desc">Melna un tumši pelēka, sarkans akcents</string>
@@ -1236,6 +1246,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Tumši pelēka un pelēka, pelēks akcents</string>
     <string name="color_scheme_black_desc">Melna un sarkana, sarkans akcents</string>
     <string name="color_scheme_black_monochrome_desc">Pilnībā melna, gaiši pelēks akcents</string>
+    <string name="color_scheme_graphite_desc">Pilnībā tumši pelēka, sarkans akcents</string>
     <string name="color_scheme_dark_grey_oled_desc">Melna un tumši pelēka, sarkans akcents, bez logotipa</string>
     <string name="color_scheme_teal_oled_desc">Melna un zilganzaļa, zilganzaļš akcents, bez logotipa</string>
     <string name="color_scheme_dark_blue_oled_desc">Melna un tumši pelēka, akvamarīna akcents, bez logotipa</string>
@@ -1591,6 +1602,8 @@
     <string name="client_order">YouTube klientu secība</string>
     <string name="client_signed_in">%s (pierakstījies, labākais Premium lietotājiem)</string>
     <string name="player_client">YouTube klients</string>
+    <string name="prefer_dash_live_streams">Tiešraidēm dot priekšroku DASH</string>
+    <string name="prefer_dash_live_streams_desc">Atskaņo tiešraides ar DASH, nevis SABR, ja kādam YouTube klientam tas ir. Var attīt atpakaļ arī tās, kuras SABR nevar. Klienti ar DASH kļūdās biežāk nekā TV.</string>
     <string name="modern_who_is_watching">Kurš skatās?</string>
     <string name="modern_add_account">Pievienot kontu</string>
     <string name="modern_watch_as_guest">Skatīties kā viesim</string>

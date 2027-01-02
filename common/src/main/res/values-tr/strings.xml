@@ -228,6 +228,8 @@
     <string name="msg_live_no_media">%s bu canlı yayını oynatacak bir şey bulamadı. Başka bir istemci deneniyor…</string>
     <string name="msg_live_head_switch">Canlı yayının sunucusu yanıt vermedi: %s. Başka bir istemci deneniyor…</string>
     <string name="msg_live_head_wait">Canlı yayın şu anda video göndermiyor. Bekleniyor…</string>
+    <string name="msg_live_ad_break">Canlı yayında reklam arası var. Bitmesi bekleniyor…</string>
+    <string name="msg_live_ad_break_dash">Reklam aralarında oynatmanın sürmesi için \"%s\" seçeneğini açın</string>
     <string name="msg_live_no_rewind">Bu canlı yayın geri sarılamaz</string>
     <string name="msg_subtitles_original_for_video">Çevrilmiş altyazılar yüklenmedi: %s. Bu videoda orijinal altyazılar gösteriliyor.</string>
     <string name="msg_subtitles_off_for_video">Altyazılar yüklenmedi, bu yüzden bu videoda kapalı.</string>
@@ -400,6 +402,7 @@
     <string name="msg_too_slow_for_format">Bağlantı (%s) seçilen kalite için çok yavaş. Oynatmak için daha düşük bir kalite seçin.</string>
     <string name="msg_too_slow_for_minimum">En düşük çözünürlüğü azaltın: bağlantı (%1$s) %2$s için çok yavaş.</string>
     <string name="msg_playing_below_minimum">%3$s oynatılıyor: bağlantı (%1$s) %2$s için çok yavaş.</string>
+    <string name="msg_size_beyond_decoder">%2$s oynatılıyor: bu cihaz %1$s görüntünün kodunu çözemiyor.</string>
     <string name="msg_no_webview_sign_in">Tamamını izlemek için oturum açın: Android System WebView yok.</string>
     <string name="msg_no_webview">Android System WebView yükleyin veya etkinleştirin: onsuz videolar durur.</string>
     <string name="msg_device_sound_failing">Cihazı yeniden başlatın: sesi arızalanıyor ve yakında kesilebilir.</string>
@@ -673,7 +676,7 @@
     <string name="collaborations_mark">İşaretle</string>
     <string name="collaborations_mark_desc">İş birlikleri akışlarda \"Collab\" etiketiyle kalır</string>
     <string name="collaborations_hide">Gizle</string>
-    <string name="collaborations_desc">Kanalı \"X and Y\" olarak görünen, X ve Y\'nin ikisinin de kanal adı olduğu video. Her ad, oturum açmadan yapılan bir kanal aramasıyla bir kez denetlenir. Yalnızca İngilizce.</string>
+    <string name="collaborations_desc">Kanalı \"X ve Y\" olarak görünen, X ve Y\'nin ikisinin de kanal adı olduğu video. Her ad, oturum açmadan yapılan bir kanal aramasıyla bir kez denetlenir.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Ortak çalışanlar</string>
     <string name="watch_later">Daha sonra izle</string>
@@ -1085,6 +1088,8 @@
     <string name="client_order">YouTube istemci sırası</string>
     <string name="client_signed_in">%s (oturum açık, Premium için en iyisi)</string>
     <string name="player_client">YouTube istemcisi</string>
+    <string name="prefer_dash_live_streams">Canlı yayınlarda DASH\'i tercih et</string>
+    <string name="prefer_dash_live_streams_desc">Bir YouTube istemcisinde varsa canlı yayınları SABR yerine DASH ile oynatır. SABR\'ın geri saramadığı yayınlar da geri sarılabilir. DASH sunan istemciler TV\'den daha sık hata verir.</string>
     <string name="cronet_desc">Cronet, Chromium ağ motoru. Cronet, ara belleğe alma sorunlarına yardımcı olabilecek gecikmeyi azaltabilir ve ağ performansını artırabilir.</string>
     <string name="unlock_all_formats">Tüm video biçimlerinin kilidini aç</string>
     <string name="unlock_all_formats_desc">Bazı cihazlarda aygıt yazılımı, desteklense bile bazı biçimlerin desteklenmediğini hatalı bir şekilde bildirir.\n(ör. 1080p akıllı TV\'ler genellikle 4k\'yı desteklenmiyor olarak bildirir).</string>
@@ -1100,7 +1105,13 @@
     <string name="sony_frame_drop_fix">Kare bırakma düzeltmesi #1</string>
     <string name="sony_frame_drop_fix_desc">Sony TV ve diğer bazı cihazlardaki gecikmeleri düzeltir. Not: Ses senkronizasyonu ile ilgili olası sorunlar olabilir.</string>
     <string name="audio_language">Ses dili</string>
+    <string name="prevent_auto_dubs">Otomatik dublajı engelle</string>
+    <string name="prevent_auto_dubs_desc">Ses dilinde yalnızca YouTube\'un otomatik dublajı varsa bunun yerine orijinal ses çalınır. İçerik üreticisinin kendi dublajları yine çalınır.</string>
     <string name="audio_voice_boost">Konuşma güçlendirme</string>
+    <string name="audio_prefer_drc">DRC\'yi tercih et</string>
+    <string name="audio_prefer_drc_desc">Yüksek ve alçak seslerin düzeyini birbirine yaklaştırır. Yalnızca bu sesi olan videolar için.</string>
+    <string name="audio_prefer_voice_boost">Konuşma güçlendirmeyi tercih et</string>
+    <string name="audio_prefer_voice_boost_desc">Konuşmayı müzikten ve diğer seslerden daha yüksek yapar. Yalnızca bu sesi olan videolar için. Uyarı: DRC de açıksa, onun yerine konuşma güçlendirme kullanılır.</string>
     <string name="video_ai_upscaled">YZ ile yükseltilmiş</string>
     <string name="old_home_look">Ana Sayfa bölümünün eski görünümü</string>
     <string name="old_channel_look">Kanal sayfasının eski görünümü</string>
@@ -1153,6 +1164,7 @@
     <string name="color_scheme_dark_blue_oled">Siyah / Koyu gri (OLED)</string>
     <string name="color_scheme_black">Siyah / Kırmızı</string>
     <string name="color_scheme_black_monochrome">Siyah</string>
+    <string name="color_scheme_graphite">Grafit</string>
     <string name="color_scheme_electric_blue_desc">Lacivert ve koyu mavi, mavi vurgu</string>
     <string name="color_scheme_red_desc">Koyu gri ve kırmızı, kırmızı vurgu</string>
     <string name="color_scheme_dark_grey_desc">Siyah ve koyu gri, kırmızı vurgu</string>
@@ -1161,6 +1173,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Koyu gri ve gri, gri vurgu</string>
     <string name="color_scheme_black_desc">Siyah ve kırmızı, kırmızı vurgu</string>
     <string name="color_scheme_black_monochrome_desc">Tamamen siyah, açık gri vurgu</string>
+    <string name="color_scheme_graphite_desc">Tamamen koyu gri, kırmızı vurgu</string>
     <string name="color_scheme_dark_grey_oled_desc">Siyah ve koyu gri, kırmızı vurgu, logosuz</string>
     <string name="color_scheme_teal_oled_desc">Siyah ve turkuaz, turkuaz vurgu, logosuz</string>
     <string name="color_scheme_dark_blue_oled_desc">Siyah ve koyu gri, camgöbeği vurgu, logosuz</string>

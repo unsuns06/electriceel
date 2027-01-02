@@ -227,6 +227,8 @@
     <string name="msg_live_no_media">%s-ը չունի ոչինչ այս ուղիղ հեռարձակումը նվագարկելու համար։ Փորձվում է մեկ այլ սպասառու…</string>
     <string name="msg_live_head_switch">Ուղիղ հեռարձակման սերվերը չպատասխանեց՝ %s։ Փորձվում է մեկ այլ սպասառու…</string>
     <string name="msg_live_head_wait">Ուղիղ եթերը հիմա տեսանյութ չի ուղարկում։ Սպասում…</string>
+    <string name="msg_live_ad_break">Ուղիղ եթերում գովազդային ընդմիջում է։ Սպասում ենք դրա ավարտին…</string>
+    <string name="msg_live_ad_break_dash">Միացրեք \"%s\"-ը, որպեսզի նվագարկումը շարունակվի գովազդային ընդմիջումների ժամանակ</string>
     <string name="msg_live_no_rewind">Այս ուղիղ եթերը հնարավոր չէ ետ տալ</string>
     <string name="msg_subtitles_original_for_video">Թարգմանված ենթագրերը չբեռնվեցին: %s։ Այս տեսանյութի համար ցուցադրվում են բնօրինակները։</string>
     <string name="msg_subtitles_off_for_video">Ենթագրերը չբեռնվեցին, ուստի այս տեսանյութի համար անջատված են։</string>
@@ -399,6 +401,7 @@
     <string name="msg_too_slow_for_format">Կապը (%s) չափազանց դանդաղ է ընտրված որակի համար։ Ընտրեք ավելի ցածրը՝ այն նվագարկելու համար։</string>
     <string name="msg_too_slow_for_minimum">Դանդաղ կապ (%1$s)․ իջեցրեք նվազ. կետայնությունը (%2$s)։</string>
     <string name="msg_playing_below_minimum">Որակը՝ %3$s։ Կապը (%1$s) շատ դանդաղ է %2$s-ի համար։</string>
+    <string name="msg_size_beyond_decoder">Որակը՝ %2$s։ Այս սարքը չի կարող ապակոդավորել %1$s։</string>
     <string name="msg_no_webview_sign_in">Մուտք գործեք լրիվ դիտելու համար․ չկա Android System WebView։</string>
     <string name="msg_no_webview">Տեղադրեք Android System WebView․ տեսանյութը կանգնում է։</string>
     <string name="msg_device_sound_failing">Վերագործարկեք սարքը․ ձայնը շուտով կարող է կորել։</string>
@@ -672,7 +675,7 @@
     <string name="collaborations_mark">Նշել</string>
     <string name="collaborations_mark_desc">Համագործակցությունները մնում են լրահոսերում \"Collab\" պիտակով</string>
     <string name="collaborations_hide">Թաքցնել</string>
-    <string name="collaborations_desc">Տեսանյութ, որի ալիքը ցուցադրվում է \"X and Y\" ձևով, որտեղ X-ը և Y-ը ալիքների անուններ են։ Յուրաքանչյուր անուն ստուգվում է մեկ անգամ՝ առանց մուտքի որոնմամբ։ Միայն անգլերեն։</string>
+    <string name="collaborations_desc">Տեսանյութ, որի ալիքը ցուցադրվում է \"X և Y\" ձևով, որտեղ X-ը և Y-ը ալիքների անուններ են։ Յուրաքանչյուր անուն ստուգվում է մեկ անգամ՝ առանց մուտքի որոնմամբ։</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Համագործակիցներ</string>
     <string name="watch_later">Դիտել ավելի ուշ</string>
@@ -1106,6 +1109,10 @@
     <string name="added_to_home_rows">Ավելացվեց Գլխավոր էջին</string>
     <string name="removed_from_home_rows">Հեռացվեց Գլխավոր էջից</string>
     <string name="audio_voice_boost">Ձայնի ուժեղացում</string>
+    <string name="audio_prefer_drc">Նախընտրել DRC-ն</string>
+    <string name="audio_prefer_drc_desc">Մոտեցնում է բարձր և ցածր ձայների ուժգնությունը։ Միայն այն տեսանյութերի համար, որոնք ունեն այն։</string>
+    <string name="audio_prefer_voice_boost">Նախընտրել ձայնի ուժեղացումը</string>
+    <string name="audio_prefer_voice_boost_desc">Խոսքը դարձնում է ավելի բարձր, քան երաժշտությունը և մյուս ձայները։ Միայն այն տեսանյութերի համար, որոնք ունեն այն։ Զգուշացում. եթե DRC-ն նույնպես միացված է, դրա փոխարեն օգտագործվում է ձայնի ուժեղացումը։</string>
     <string name="video_ai_upscaled">Մեծացված AI-ով</string>
     <string name="disable_history">Անջատել պատմությունը</string>
     <string name="enable_history">Միացնել պատմությունը</string>
@@ -1168,6 +1175,8 @@
     <string name="sony_frame_drop_fix">Կադրերի կորստի ուղղում #1</string>
     <string name="sony_frame_drop_fix_desc">Ուղղում է կախումները Sony հեռուստացույցներում և որոշ այլ սարքերում։ Նշում. հնարավոր են ձայնի համաժամացման խնդիրներ։</string>
     <string name="audio_language">Ձայնի լեզու</string>
+    <string name="prevent_auto_dubs">Կանխել ավտոմատ կրկնօրինակումը</string>
+    <string name="prevent_auto_dubs_desc">Եթե ձայնի լեզվով կա միայն YouTube-ի ավտոմատ կրկնօրինակումը, դրա փոխարեն նվագարկվում է բնօրինակ ձայնը։ Հեղինակի կրկնօրինակումները շարունակում են նվագարկվել։</string>
     <string name="old_home_look">Գլխավոր բաժնի հին տեսքը</string>
     <string name="old_channel_look">Ալիքի էջի հին տեսքը</string>
     <string name="hide_shorts_everywhere">Թաքցնել Shorts-ը ամենուր</string>
@@ -1219,6 +1228,7 @@
     <string name="color_scheme_dark_blue_oled">Սև / Մուգ մոխրագույն (OLED)</string>
     <string name="color_scheme_black">Սև / Կարմիր</string>
     <string name="color_scheme_black_monochrome">Սև</string>
+    <string name="color_scheme_graphite">Գրաֆիտ</string>
     <string name="color_scheme_electric_blue_desc">Ծովային կապույտ և մուգ կապույտ, կապույտ ընդգծում</string>
     <string name="color_scheme_red_desc">Մուգ մոխրագույն և կարմիր, կարմիր ընդգծում</string>
     <string name="color_scheme_dark_grey_desc">Սև և մուգ մոխրագույն, կարմիր ընդգծում</string>
@@ -1227,6 +1237,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Մուգ մոխրագույն և մոխրագույն, մոխրագույն ընդգծում</string>
     <string name="color_scheme_black_desc">Սև և կարմիր, կարմիր ընդգծում</string>
     <string name="color_scheme_black_monochrome_desc">Ամբողջովին սև, բաց մոխրագույն ընդգծում</string>
+    <string name="color_scheme_graphite_desc">Ամբողջովին մուգ մոխրագույն, կարմիր ընդգծում</string>
     <string name="color_scheme_dark_grey_oled_desc">Սև և մուգ մոխրագույն, կարմիր ընդգծում, առանց լոգոյի</string>
     <string name="color_scheme_teal_oled_desc">Սև և փիրուզագույն, փիրուզագույն ընդգծում, առանց լոգոյի</string>
     <string name="color_scheme_dark_blue_oled_desc">Սև և մուգ մոխրագույն, ակվամարին ընդգծում, առանց լոգոյի</string>
@@ -1567,6 +1578,8 @@
     <string name="client_order">YouTube կլիենտների հերթականություն</string>
     <string name="client_signed_in">%s (մուտք գործած, լավագույնը Premium-ի համար)</string>
     <string name="player_client">YouTube կլիենտ</string>
+    <string name="prefer_dash_live_streams">Նախընտրել DASH-ը ուղիղ եթերների համար</string>
+    <string name="prefer_dash_live_streams_desc">Ուղիղ եթերները նվագարկում է DASH-ով, ոչ թե SABR-ով, եթե YouTube-ի հաճախորդն այն ունի։ Հետ են տրվում նաև SABR-ի չկարողացածները։ DASH-ով հաճախորդները TV-ից հաճախ են ձախողվում։</string>
     <string name="modern_who_is_watching">Ո՞վ է դիտում</string>
     <string name="modern_add_account">Ավելացնել հաշիվ</string>
     <string name="modern_watch_as_guest">Դիտել որպես հյուր</string>

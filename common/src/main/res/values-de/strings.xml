@@ -228,6 +228,8 @@
     <string name="msg_live_no_media">%s hat nichts, um diesen Livestream abzuspielen. Ein anderer Client wird versucht…</string>
     <string name="msg_live_head_switch">Der Server des Livestreams hat nicht geantwortet: %s. Ein anderer Client wird versucht…</string>
     <string name="msg_live_head_wait">Der Livestream sendet gerade kein Video. Es wird darauf gewartet…</string>
+    <string name="msg_live_ad_break">Im Livestream läuft eine Werbepause. Es wird auf ihr Ende gewartet…</string>
+    <string name="msg_live_ad_break_dash">Schalten Sie \"%s\" ein, damit die Wiedergabe in Werbepausen weiterläuft</string>
     <string name="msg_live_no_rewind">Dieser Livestream kann nicht zurückgespult werden</string>
     <string name="msg_subtitles_original_for_video">Die übersetzten Untertitel wurden nicht geladen: %s. Für dieses Video werden die Originaluntertitel angezeigt.</string>
     <string name="msg_subtitles_off_for_video">Die Untertitel wurden nicht geladen, daher sind sie für dieses Video aus.</string>
@@ -400,6 +402,7 @@
     <string name="msg_too_slow_for_format">Die Verbindung (%s) ist zu langsam für die gewählte Qualität. Wählen Sie eine niedrigere, um es abzuspielen.</string>
     <string name="msg_too_slow_for_minimum">Mindestauflösung senken: Verbindung zu langsam für %2$s (%1$s).</string>
     <string name="msg_playing_below_minimum">Wiedergabe in %3$s: Die Verbindung (%1$s) ist zu langsam für %2$s.</string>
+    <string name="msg_size_beyond_decoder">Wiedergabe in %2$s: Dieses Gerät kann %1$s nicht decodieren.</string>
     <string name="msg_no_webview_sign_in">Zum vollständigen Ansehen anmelden: Android System WebView fehlt.</string>
     <string name="msg_no_webview">Android System WebView installieren oder aktivieren: Ohne stoppen Videos.</string>
     <string name="msg_device_sound_failing">Gerät neu starten: Sein Ton ist gestört und könnte bald ausfallen.</string>
@@ -672,7 +675,7 @@
     <string name="collaborations_mark">Markieren</string>
     <string name="collaborations_mark_desc">Kollaborationen bleiben mit der Markierung \"Collab\" in den Feeds</string>
     <string name="collaborations_hide">Ausblenden</string>
-    <string name="collaborations_desc">Ein Video, dessen Kanal als \"X and Y\" angezeigt wird, wobei X und Y beide Kanalnamen sind. Jeder Name wird einmal mit einer abgemeldeten Kanalsuche nachgeschlagen. Nur Englisch.</string>
+    <string name="collaborations_desc">Ein Video, dessen Kanal als \"X und Y\" angezeigt wird, wobei X und Y beide Kanalnamen sind. Jeder Name wird einmal mit einer abgemeldeten Kanalsuche nachgeschlagen.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Mitwirkende</string>
     <string name="watch_later">Später ansehen</string>
@@ -1079,6 +1082,8 @@
     <string name="client_order">Reihenfolge der YouTube-Clients</string>
     <string name="client_signed_in">%s (angemeldet, am besten für Premium)</string>
     <string name="player_client">YouTube-Client</string>
+    <string name="prefer_dash_live_streams">DASH für Livestreams bevorzugen</string>
+    <string name="prefer_dash_live_streams_desc">Spielt Livestreams über DASH statt SABR ab, wenn ein YouTube-Client es hat. Zurückspulen geht auch da, wo SABR es nicht kann. Clients mit DASH fallen öfter aus als TV.</string>
     <string name="cronet_desc">Cronet ist die Netzwerk-Engine von Chromium. Cronet kann die Latenz verringern und die Netzwerkleistung erhöhen, was bei Pufferproblemen helfen kann.</string>
     <string name="unlock_all_formats">Alle Video-Formate freischalten</string>
     <string name="unlock_all_formats_desc">Bei einigen Geräten meldet die Firmware fälschlicherweise, dass einige Formate nicht unterstützt werden, auch wenn sie es sind.\n(z.B. melden 1080p-Smart-TVs oft, dass 4k nicht unterstützt wird).</string>
@@ -1094,7 +1099,13 @@
     <string name="sony_frame_drop_fix">Frame-Drop-Fix #1</string>
     <string name="sony_frame_drop_fix_desc">Behebt Verzögerungen/Lags auf Sony-TV und einigen anderen Geräten. Hinweis: Mögliche Probleme mit der Audio-Synchronisation.</string>
     <string name="audio_language">Audio-Sprache</string>
+    <string name="prevent_auto_dubs">Automatische Synchronisation verhindern</string>
+    <string name="prevent_auto_dubs_desc">Gibt es in der Audio-Sprache nur die automatische Synchronisation von YouTube, wird stattdessen der Originalton abgespielt. Synchronfassungen des Creators werden weiterhin abgespielt.</string>
     <string name="audio_voice_boost">Stimmverstärkung</string>
+    <string name="audio_prefer_drc">DRC bevorzugen</string>
+    <string name="audio_prefer_drc_desc">Gleicht die Lautstärke lauter und leiser Töne an. Nur bei Videos, die es haben.</string>
+    <string name="audio_prefer_voice_boost">Stimmverstärkung bevorzugen</string>
+    <string name="audio_prefer_voice_boost_desc">Macht Sprache lauter als Musik und andere Töne. Nur bei Videos, die sie haben. Achtung: Ist auch DRC eingeschaltet, wird die Stimmverstärkung statt DRC verwendet.</string>
     <string name="video_ai_upscaled">KI-hochskaliert</string>
     <string name="old_home_look">Altes Aussehen der Startseite</string>
     <string name="old_channel_look">Altes Aussehen der Kanalseite</string>
@@ -1430,6 +1441,7 @@
     <string name="color_scheme_dark_blue_oled">Schwarz / Dunkelgrau (OLED)</string>
     <string name="color_scheme_black">Schwarz / Rot</string>
     <string name="color_scheme_black_monochrome">Schwarz</string>
+    <string name="color_scheme_graphite">Graphit</string>
     <string name="color_scheme_electric_blue_desc">Marineblau und Dunkelblau, blauer Akzent</string>
     <string name="color_scheme_red_desc">Dunkelgrau und Rot, roter Akzent</string>
     <string name="color_scheme_dark_grey_desc">Schwarz und Dunkelgrau, roter Akzent</string>
@@ -1438,6 +1450,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Dunkelgrau und Grau, grauer Akzent</string>
     <string name="color_scheme_black_desc">Schwarz und Rot, roter Akzent</string>
     <string name="color_scheme_black_monochrome_desc">Ganz schwarz, hellgrauer Akzent</string>
+    <string name="color_scheme_graphite_desc">Ganz dunkelgrau, roter Akzent</string>
     <string name="color_scheme_dark_grey_oled_desc">Schwarz und Dunkelgrau, roter Akzent, ohne Logo</string>
     <string name="color_scheme_teal_oled_desc">Schwarz und Blaugrün, blaugrüner Akzent, ohne Logo</string>
     <string name="color_scheme_dark_blue_oled_desc">Schwarz und Dunkelgrau, aquablauer Akzent, ohne Logo</string>

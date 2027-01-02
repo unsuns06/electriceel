@@ -216,6 +216,8 @@
     <string name="msg_live_no_media">%s neturi kuo paleisti šios tiesioginės transliacijos. Bandomas kitas klientas…</string>
     <string name="msg_live_head_switch">Tiesioginės transliacijos serveris neatsakė: %s. Bandomas kitas klientas…</string>
     <string name="msg_live_head_wait">Tiesioginė transliacija dabar nesiunčia vaizdo. Laukiama…</string>
+    <string name="msg_live_ad_break">Tiesioginėje transliacijoje reklamos pertrauka. Laukiama jos pabaigos…</string>
+    <string name="msg_live_ad_break_dash">Įjunkite \"%s\", kad atkūrimas tęstųsi ir per reklamos pertraukas</string>
     <string name="msg_live_no_rewind">Šios tiesioginės transliacijos negalima atsukti atgal</string>
     <string name="msg_subtitles_original_for_video">Išversti subtitrai neįsikėlė: %s. Šiam vaizdo įrašui rodomi originalūs.</string>
     <string name="msg_subtitles_off_for_video">Subtitrai neįsikėlė, todėl šiam vaizdo įrašui jie išjungti.</string>
@@ -392,6 +394,7 @@
     <string name="msg_too_slow_for_format">Ryšys (%s) per lėtas pasirinktai kokybei. Pasirinkite žemesnę, kad jį atkurtumėte.</string>
     <string name="msg_too_slow_for_minimum">Lėtas ryšys (%1$s): mažinkite mažiausią skiriamąją gebą (%2$s).</string>
     <string name="msg_playing_below_minimum">Atkuriama %3$s kokybe: ryšys (%1$s) per lėtas %2$s kokybei.</string>
+    <string name="msg_size_beyond_decoder">Atkuriama %2$s kokybe: šis įrenginys negali dekoduoti %1$s kokybės.</string>
     <string name="msg_no_webview_sign_in">Prisijunkite, kad žiūrėtumėte iki galo: nėra „Android System WebView“.</string>
     <string name="msg_no_webview">Įdiekite arba įjunkite „Android System WebView“: be jo vaizdo įrašai sustoja.</string>
     <string name="msg_device_sound_failing">Paleiskite įrenginį iš naujo: garsas stringa ir gali dingti.</string>
@@ -644,7 +647,7 @@
     <string name="collaborations_mark">Žymėti</string>
     <string name="collaborations_mark_desc">Bendradarbiavimai lieka srautuose su žyma \"Collab\"</string>
     <string name="collaborations_hide">Slėpti</string>
-    <string name="collaborations_desc">Vaizdo įrašas, kurio kanalas rodomas kaip \"X and Y\", kur X ir Y abu yra kanalų pavadinimai. Kiekvienas pavadinimas patikrinamas vieną kartą kanalų paieška neprisijungus. Tik anglų kalba.</string>
+    <string name="collaborations_desc">Vaizdo įrašas, kurio kanalas rodomas kaip \"X ir Y\", kur X ir Y abu yra kanalų pavadinimai. Kiekvienas pavadinimas patikrinamas vieną kartą kanalų paieška neprisijungus.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Bendradarbiai</string>
     <string name="watch_later">Žiūrėti vėliau</string>
@@ -1124,6 +1127,10 @@
     <string name="added_to_home_rows">Pridėta į Pagrindinį</string>
     <string name="removed_from_home_rows">Pašalinta iš Pagrindinio</string>
     <string name="audio_voice_boost">Balso stiprinimas</string>
+    <string name="audio_prefer_drc">Teikti pirmenybę DRC</string>
+    <string name="audio_prefer_drc_desc">Suvienodina garsių ir tylių garsų garsumą. Tik vaizdo įrašams, kurie jį turi.</string>
+    <string name="audio_prefer_voice_boost">Teikti pirmenybę balso stiprinimui</string>
+    <string name="audio_prefer_voice_boost_desc">Kalba tampa garsesnė už muziką ir kitus garsus. Tik vaizdo įrašams, kurie jį turi. Įspėjimas: jei įjungtas ir DRC, vietoj jo naudojamas balso stiprinimas.</string>
     <string name="video_ai_upscaled">Padidinta DI</string>
     <string name="disable_history">Išjungti istoriją</string>
     <string name="enable_history">Įjungti istoriją</string>
@@ -1186,6 +1193,8 @@
     <string name="sony_frame_drop_fix">Kadrų praradimo pataisa Nr. 1</string>
     <string name="sony_frame_drop_fix_desc">Ištaiso strigimus „Sony“ televizoriuose ir kai kuriuose kituose įrenginiuose. Pastaba: galimos garso sinchronizavimo problemos.</string>
     <string name="audio_language">Garso kalba</string>
+    <string name="prevent_auto_dubs">Neleisti automatinio dubliavimo</string>
+    <string name="prevent_auto_dubs_desc">Kai garso kalba yra tik automatinis „YouTube“ dubliavimas, vietoj jo leidžiamas originalus garsas. Kūrėjo dubliavimas leidžiamas kaip įprasta.</string>
     <string name="old_home_look">Senas skilties Pradžia vaizdas</string>
     <string name="old_channel_look">Senas kanalo puslapio vaizdas</string>
     <string name="hide_shorts_everywhere">Slėpti Shorts visur</string>
@@ -1237,6 +1246,7 @@
     <string name="color_scheme_dark_blue_oled">Juoda / Tamsiai pilka (OLED)</string>
     <string name="color_scheme_black">Juoda / Raudona</string>
     <string name="color_scheme_black_monochrome">Juoda</string>
+    <string name="color_scheme_graphite">Grafitas</string>
     <string name="color_scheme_electric_blue_desc">Jūrinė mėlyna ir tamsiai mėlyna, mėlynas akcentas</string>
     <string name="color_scheme_red_desc">Tamsiai pilka ir raudona, raudonas akcentas</string>
     <string name="color_scheme_dark_grey_desc">Juoda ir tamsiai pilka, raudonas akcentas</string>
@@ -1245,6 +1255,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Tamsiai pilka ir pilka, pilkas akcentas</string>
     <string name="color_scheme_black_desc">Juoda ir raudona, raudonas akcentas</string>
     <string name="color_scheme_black_monochrome_desc">Visiškai juoda, šviesiai pilkas akcentas</string>
+    <string name="color_scheme_graphite_desc">Visiškai tamsiai pilka, raudonas akcentas</string>
     <string name="color_scheme_dark_grey_oled_desc">Juoda ir tamsiai pilka, raudonas akcentas, be logotipo</string>
     <string name="color_scheme_teal_oled_desc">Juoda ir žalsvai mėlyna, žalsvai mėlynas akcentas, be logotipo</string>
     <string name="color_scheme_dark_blue_oled_desc">Juoda ir tamsiai pilka, akvamarininis akcentas, be logotipo</string>
@@ -1615,6 +1626,8 @@
     <string name="client_order">YouTube klientų tvarka</string>
     <string name="client_signed_in">%s (prisijungta, geriausias Premium naudotojams)</string>
     <string name="player_client">„YouTube“ klientas</string>
+    <string name="prefer_dash_live_streams">Tiesioginėms transliacijoms teikti pirmenybę DASH</string>
+    <string name="prefer_dash_live_streams_desc">Tiesiogines transliacijas leidžia per DASH, o ne SABR, kai jį turi „YouTube“ klientas. Atsukti atgal galima ir tas, kurių SABR negali. Klientai su DASH stringa dažniau nei TV.</string>
     <string name="modern_who_is_watching">Kas žiūri?</string>
     <string name="modern_add_account">Pridėti paskyrą</string>
     <string name="modern_watch_as_guest">Žiūrėti kaip svečiui</string>

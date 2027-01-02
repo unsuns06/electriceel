@@ -339,6 +339,29 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
+     * The Watch later card of the User interface settings: what the app does to the account's Watch later playlist (#91)
+     */
+    public void showWatchLater() {
+        AppDialogPresenter.instance(getContext()).showPanel(getContext().getString(R.string.watch_later),
+                this::appendWatchLaterRows, null);
+    }
+
+    /**
+     * The rows of the panel showWatchLater shows (see SettingsPanel): a list, as Misc's. A panel of a single switch alone shows
+     * nothing: its one category is opened as a list right away (see AppDialogFragment#show).
+     */
+    public void appendWatchLaterRows(SettingsRows rows) {
+        List<OptionItem> options = new ArrayList<>();
+
+        options.add(UiOptionItem.from(getContext().getString(R.string.remove_watched_videos_automatically),
+                getContext().getString(R.string.remove_watched_videos_automatically_desc),
+                option -> mGeneralData.setRemoveWatchedFromWatchLaterEnabled(option.isSelected()),
+                mGeneralData.isRemoveWatchedFromWatchLaterEnabled()));
+
+        rows.appendToggleCategory(getContext().getString(R.string.watch_later), options);
+    }
+
+    /**
      * The Sidebar card of the User interface settings (was the Boot to section and Set-up sections cards of General): its
      * sections, their order and the one booted to
      */
@@ -1098,8 +1121,8 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
         boolean isClassic = skinId == MainUIData.SKIN_CLASSIC;
 
         for (ColorScheme colorScheme : colorSchemes) {
-            // The classic skin has no gradients: shows them as Dark Grey, so only the one picked stays in its list
-            if (isClassic && colorScheme.isGradient() && !colorScheme.equals(mMainUIData.getColorScheme())) {
+            // The classic skin has no gradients, nor Graphite: shows them as Black / Dark Grey, so only the one picked is listed
+            if (isClassic && colorScheme.isModernOnly() && !colorScheme.equals(mMainUIData.getColorScheme())) {
                 continue;
             }
 

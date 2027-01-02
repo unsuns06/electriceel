@@ -43,6 +43,7 @@ import com.google.android.exoplayer2.source.sabr.parser.exceptions.SabrStreamErr
 import com.google.android.exoplayer2.source.sabr.parser.models.AudioSelector;
 import com.google.android.exoplayer2.source.sabr.parser.models.CaptionSelector;
 import com.google.android.exoplayer2.source.sabr.parser.models.FormatSelector;
+import com.google.android.exoplayer2.source.sabr.parser.models.SabrAdBreak;
 import com.google.android.exoplayer2.source.sabr.parser.models.VideoSelector;
 import com.google.android.exoplayer2.source.sabr.protos.misc.FormatId;
 import com.google.android.exoplayer2.source.sabr.protos.videostreaming.FormatInitializationMetadata;
@@ -941,7 +942,7 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
             }
         }
         noteLiveSeekEnd(chunk);
-        noteAnswerWithoutMedia(chunk);
+        noteAnswerWithoutMedia(chunk, responseError);
         maybeEndTrack(chunk, responseError);
         maybeWaitForMedia(chunk, responseError);
     }
@@ -991,8 +992,14 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
      * nothing of it was left, with 9.4 s of video ahead: 7.7 s of silence and a still picture. Loaded up to where its media ends, it's
      * asked for at once. A few in a row only: a server with nothing to give isn't asked in a loop. Not since a seek, where the media's
      * times aren't known, nor a live stream's (see maybeWaitForLiveSegment).
+     * <p>
+     * One ended early, with its segment not whole, isn't counted: its server gives, and the segment is asked for again either way. The
+     * fourth in a row, each ended for crawling on a 3 Mbps line (see CrawlCutDataSource), counted a 4K segment of 7 s as loaded with 1 s of
+     * it there: the player saw 6 s buffered, and stalled five times in 1.3 s, a frame shown between them.
+     *
+     * @param responseError what ended its response early, null for one that came whole
      */
-    private void noteAnswerWithoutMedia(Chunk chunk) {
+    private void noteAnswerWithoutMedia(Chunk chunk, @Nullable IOException responseError) {
         SabrStream sabrStream = this.sabrStream;
 
         if (sabrStream == null || manifest.isLive() || !(chunk instanceof MediaChunk) || chunk instanceof SingleSampleMediaChunk
@@ -1013,7 +1020,8 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
             return;
         }
 
-        if (chunk.startTimeUs != C.TIME_UNSET && sabrStream.hasSegmentStartTime(iTag) && ++emptyAnswers <= MAX_EMPTY_ANSWERS) {
+        if (chunk.startTimeUs != C.TIME_UNSET && sabrStream.hasSegmentStartTime(iTag)
+                && (responseError != null || ++emptyAnswers <= MAX_EMPTY_ANSWERS)) {
             Log.d(TAG, "An answer with no media: asked again from " + C.usToMs(chunk.startTimeUs) + " ms, track=" + trackType);
             ((MediaChunk) chunk).setWithoutMedia();
         }
@@ -1417,6 +1425,7 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
      * One that was held for LATE_INIT_ANSWER_MS or more first isn't that hold, which is told at once: the server tried to get the video and
      * couldn't. The stream goes to its next server, with no wait. D05JQFRW #3: one server answered a video's init three times without its
      * segment, after 7.0, 9.6 and 7.1 s, was asked again after the 2 and 4 s it asked for, and the video never played (#2, #8 the same).
+     * Not a live stream's that tells an ad break (see getHoldingAdBreak): every server of it holds the stream.
      *
      * @return whether the stream left the server for its answer
      */
@@ -1434,8 +1443,10 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
         }
 
         long nowMs = SystemClock.elapsedRealtime();
+        SabrAdBreak adBreak = getHoldingAdBreak();
 
-        if (initRequestMs != C.TIME_UNSET && nowMs - initRequestMs >= LATE_INIT_ANSWER_MS && ValidatedNetwork.isAvailable()
+        if (adBreak == null && initRequestMs != C.TIME_UNSET && nowMs - initRequestMs >= LATE_INIT_ANSWER_MS
+                && ValidatedNetwork.isAvailable()
                 && manifest.maybeUseNextCdn(chunk.dataSpec.uri.toString(), HostFailure.CONNECTION)) {
             Log.w(TAG, "No init segment after " + (nowMs - initRequestMs) + " ms: asking an alternate media network");
             onVodNetworkLeft();
@@ -1445,6 +1456,18 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
         long waitMs = Math.min(backoffMs, MAX_INIT_WAIT_MS);
         nextInitLoadTimeMs = nowMs + waitMs;
         Log.d(TAG, "No init segment: the next init request waits " + waitMs + " ms");
+
+        // A live stream opened in an ad break, or after one at a place in it, never gets past its inits
+        if (adBreak != null) {
+            tellAdHold(adBreak, waitMs);
+        } else if (manifest.isLive()) {
+            LiveHeadWaitListener listener = liveHeadWaitListener;
+
+            if (listener != null) {
+                tellLiveHead(listener);
+                listener.onLiveInitWait(trackType, waitMs);
+            }
+        }
 
         return false;
     }
@@ -1488,7 +1511,8 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
      * A live stream's request for the segment after its newest is answered with no media while that segment doesn't exist (at once,
      * or after the server held it a few seconds). Asked again at once, the same: requests in a loop, tens a second (seen 2026-11-15,
      * the audio track's, until the app reloaded the stream). The next one waits the backoff the server asks for (see
-     * NextRequestPolicy), else a quarter of a segment.
+     * NextRequestPolicy), else a quarter of a segment. So does one for a segment its server holds back for an ad break (see
+     * getHoldingAdBreak), which is told as such.
      *
      * @param responseError what ended its response early, null for one that came whole
      */
@@ -1518,15 +1542,58 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
                 : Math.max(MIN_LIVE_WAIT_MS, manifest.liveSegmentTargetDurationSec * 1_000L / 4);
         nextLiveLoadTimeMs = SystemClock.elapsedRealtime() + waitMs;
         Log.d(TAG, "No new live segment: the next request waits " + waitMs + " ms");
+        SabrAdBreak adBreak = getHoldingAdBreak();
+
+        if (adBreak != null) {
+            tellAdHold(adBreak, waitMs); // the segment is there
+            return;
+        }
 
         LiveHeadWaitListener listener = liveHeadWaitListener;
 
         if (listener != null) {
-            long headTimeMs = sabrStream.getLiveHeadTimeMs();
-            long offsetMs = representationHolders.length > 0 ? representationHolders[0].representation.presentationTimeOffsetUs / 1_000 : 0;
-            listener.onLiveHead(headTimeMs >= offsetMs ? headTimeMs - offsetMs : -1);
+            tellLiveHead(listener);
             listener.onLiveHeadWait(trackType, waitMs);
         }
+    }
+
+    private void tellLiveHead(LiveHeadWaitListener listener) {
+        long headTimeMs = sabrStream != null ? sabrStream.getLiveHeadTimeMs() : -1;
+        long offsetMs = representationHolders.length > 0 ? representationHolders[0].representation.presentationTimeOffsetUs / 1_000 : 0;
+        listener.onLiveHead(headTimeMs >= offsetMs ? headTimeMs - offsetMs : -1);
+    }
+
+    /**
+     * Of a response that came with no media: the ad break the server holds the live stream for (see SabrAdBreak), null for none. The
+     * segment asked for is at the head or behind it, so it exists: one after the head may only not be made yet, and is asked for again.
+     */
+    @Nullable
+    private SabrAdBreak getHoldingAdBreak() {
+        SabrStream sabrStream = this.sabrStream;
+        SabrAdBreak adBreak = manifest.isLive() && sabrStream != null ? sabrStream.getResponseAdBreak() : null;
+
+        return adBreak != null && isHeldForAdBreak(adBreak.sequenceNumber, sabrStream.getLiveHeadSequenceNumber()) ? adBreak : null;
+    }
+
+    /**
+     * @param sequenceNumber of the segment asked for, which is in the break, -1 when not told
+     * @param headSequenceNumber -1 when not told
+     */
+    /* package */ static boolean isHeldForAdBreak(long sequenceNumber, long headSequenceNumber) {
+        return sequenceNumber >= 0 && sequenceNumber <= headSequenceNumber;
+    }
+
+    private void tellAdHold(SabrAdBreak adBreak, long waitMs) {
+        LiveHeadWaitListener listener = liveHeadWaitListener;
+
+        if (listener == null || sabrStream == null) {
+            return;
+        }
+
+        long offsetMs = representationHolders.length > 0 ? representationHolders[0].representation.presentationTimeOffsetUs / 1_000 : 0;
+        tellLiveHead(listener);
+        listener.onLiveAdHold(new LiveAdHold(sabrStream.getVideoId(), trackType, waitMs, adBreak.id, adBreak.durationMs,
+                adBreak.endMs >= offsetMs ? adBreak.endMs - offsetMs : -1));
     }
 
     /**
@@ -1571,6 +1638,60 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
          * @param positionMs -1 when the server hasn't said
          */
         default void onLiveHead(long positionMs) {
+        }
+
+        /**
+         * Told instead of a wait for the head: the segment asked for is there, and the server holds it back for an ad break (see
+         * SabrAdBreak)
+         */
+        default void onLiveAdHold(LiveAdHold hold) {
+        }
+
+        /**
+         * Told of a request for the init segment: answered with none, for no ad break, and the next one waits (see maybeWaitForInit).
+         * The stream gets no media till it has it, wherever its head is.
+         */
+        default void onLiveInitWait(int trackType, long waitMs) {
+        }
+    }
+
+    /**
+     * A live stream's request answered with no media for the broadcaster's ad break (see LiveHeadWaitListener#onLiveAdHold)
+     */
+    public static final class LiveAdHold {
+        @Nullable
+        public final String videoId;
+        /**
+         * The chunk source's, e.g. C#TRACK_TYPE_VIDEO
+         */
+        public final int trackType;
+        /**
+         * How long the next request waits
+         */
+        public final long waitMs;
+        /**
+         * The same for every hold of a break, null when it has none
+         */
+        @Nullable
+        public final String breakId;
+        /**
+         * Of the whole break, -1 when not told
+         */
+        public final long durationMs;
+        /**
+         * Where the first segment after the break begins, on the player's timeline, -1 when not known. From there on the server sends
+         * media again; asked for a place before it, it holds the stream after the break too.
+         */
+        public final long endPositionMs;
+
+        public LiveAdHold(@Nullable String videoId, int trackType, long waitMs, @Nullable String breakId, long durationMs,
+                          long endPositionMs) {
+            this.videoId = videoId;
+            this.trackType = trackType;
+            this.waitMs = waitMs;
+            this.breakId = breakId;
+            this.durationMs = durationMs;
+            this.endPositionMs = endPositionMs;
         }
     }
 
@@ -2662,11 +2783,21 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
     /**
      * Of a video's media request made with LOW_BUFFER_US or less of its track ahead (see DataSpec#FLAG_LOW_BUFFER): a dropped TLS
      * handshake takes 4 s to fail, and three in a row outlast it. Not a live stream's: its buffer is always this small, and its server
-     * may hold a request at its head.
+     * may hold a request at its head (see #getLiveMediaFlag).
      */
     @DataSpec.Flags
     /* package */ static int getLowBufferFlag(boolean isLive, long bufferedAheadUs) {
         return !isLive && bufferedAheadUs != C.TIME_UNSET && bufferedAheadUs <= LOW_BUFFER_US ? DataSpec.FLAG_LOW_BUFFER : 0;
+    }
+
+    /**
+     * Of a live stream's media request: its server may hold it at its head, but not while its connection isn't made yet (see
+     * DataSpec#FLAG_LIVE_MEDIA). N71QMDHZ #1: neither track got anything for 19.5 s on a line that drops TLS handshakes, the stream's end
+     * 18.6 s ahead by then, and no request was sent again.
+     */
+    @DataSpec.Flags
+    /* package */ static int getLiveMediaFlag(boolean isLive) {
+        return isLive ? DataSpec.FLAG_LIVE_MEDIA : 0;
     }
 
     private static boolean isNotFound(Exception error) {
@@ -2970,7 +3101,8 @@ public class DefaultSabrChunkSource implements SabrChunkSource {
         // live stream's that is behind its head (see getMediaRequestFlags), and one nearer it once it has begun to come.
         int flags = getMediaRequestFlags(manifest.isLive(), isSeek, liveLastSequenceNumber, sabrStream.getLiveHeadSequenceNumber())
                 | (isSeek ? getLiveSeekFlag(manifest, seekTimeUs + presentationTimeOffsetUs, sabrStream.getLiveHeadTimeMs()) : 0)
-                | getLowBufferFlag(manifest.isLive(), bufferedAheadUs);
+                | getLowBufferFlag(manifest.isLive(), bufferedAheadUs)
+                | getLiveMediaFlag(manifest.isLive());
         flags |= getWholeSegmentFlag(manifest.isLive(), manifest.liveSegmentTargetDurationSec, flags);
 
         DataSpec dataSpec = new DataSpec(

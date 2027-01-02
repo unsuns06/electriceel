@@ -60,11 +60,13 @@ public class AppPrefs extends SharedPreferencesBase implements AccountChangeList
      * The settings each account has its own of (see getProfileData): a new kind of them goes here too, to be copied
      */
     private static final String[] PROFILE_DATA_KEYS = {
-            MainUIData.MAIN_UI_DATA, GeneralData.GENERAL_DATA, PlayerData.VIDEO_PLAYER_DATA, PlayerData.AFR_KEEP_MODE_DATA, PlayerData.AFR_SKIP_RATES_DATA, PlayerTweaksData.VIDEO_PLAYER_TWEAKS_DATA,
+            MainUIData.MAIN_UI_DATA, GeneralData.GENERAL_DATA, PlayerData.VIDEO_PLAYER_DATA, PlayerData.AFR_KEEP_MODE_DATA, PlayerData.AFR_SKIP_RATES_DATA, PlayerData.AUDIO_COPIES_DATA,
+            PlayerTweaksData.VIDEO_PLAYER_TWEAKS_DATA,
             PlayerTweaksData.PLAYER_BUTTONS_ADDED_DATA, PlayerTweaksData.PLAYER_BUTTONS2_DATA, PlayerTweaksData.PLAYER_BUTTONS2_ADDED_DATA,
             PlayerTweaksData.PLAYER_BUTTONS_ORDER_DATA, PlayerTweaksData.PLAYER_ENGINE_DATA, PlayerTweaksData.PLAYER_PLACES_DATA,
             PlayerTweaksData.KEEP_AUDIO_ALIVE_DATA,
             PlayerClockData.class.getSimpleName(), MostReplayedData.class.getSimpleName(), AutoChaptersData.class.getSimpleName(),
+            AutoDubsData.class.getSimpleName(),
             LocaleData.LOCALE_DATA, BlockedChannelData.BLOCKED_CHANNEL_DATA, KeywordFilterData.KEYWORD_FILTER_DATA, FilterExclusionData.FILTER_EXCLUSION_DATA,
             CollaborationsData.class.getSimpleName(), TopChannelsData.class.getSimpleName(), ExploreTopicsData.class.getSimpleName(),
             ShowsData.class.getSimpleName(), StreamedData.class.getSimpleName(), WatchLaterData.class.getSimpleName(), MusicAutoplayData.class.getSimpleName(),
@@ -797,6 +799,11 @@ public class AppPrefs extends SharedPreferencesBase implements AccountChangeList
         mListeners.forEach(ProfileChangeListener::onProfileChanged);
     }
 
+    /**
+     * Kept weakly: the listener is the owner itself (e.g. DataSaverBase), or a field that's read outside the constructor too (e.g. by
+     * removeListener, see MotherActivity). R8 removes a field only the constructor reads, and the listener is collected: in the releases
+     * alone, not in a debug build nor in the tests.
+     */
     public void addListener(ProfileChangeListener listener) {
         if (!mListeners.contains(listener)) {
             if (listener instanceof GeneralData) {

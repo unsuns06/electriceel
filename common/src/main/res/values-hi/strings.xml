@@ -211,6 +211,8 @@
   <string name="msg_live_no_media">%s के पास इस लाइव स्ट्रीम को चलाने के लिए कुछ नहीं है। दूसरा क्लाइंट आज़माया जा रहा है…</string>
   <string name="msg_live_head_switch">लाइव स्ट्रीम के सर्वर ने जवाब नहीं दिया: %s। दूसरा क्लाइंट आज़माया जा रहा है…</string>
   <string name="msg_live_head_wait">लाइव स्ट्रीम अभी वीडियो नहीं भेज रही। इंतज़ार किया जा रहा है…</string>
+  <string name="msg_live_ad_break">लाइव स्ट्रीम में विज्ञापन ब्रेक चल रहा है। इसके खत्म होने का इंतज़ार किया जा रहा है…</string>
+  <string name="msg_live_ad_break_dash">विज्ञापन ब्रेक के दौरान भी प्लेबैक जारी रखने के लिए \"%s\" चालू करें</string>
   <string name="msg_live_no_rewind">इस लाइव स्ट्रीम को पीछे नहीं किया जा सकता</string>
   <string name="msg_subtitles_original_for_video">अनुवादित उपशीर्षक लोड नहीं हुए: %s। इस वीडियो के लिए मूल उपशीर्षक दिखाए जा रहे हैं।</string>
   <string name="msg_subtitles_off_for_video">उपशीर्षक लोड नहीं हुए, इसलिए इस वीडियो के लिए वे बंद हैं।</string>
@@ -382,6 +384,7 @@
   <string name="msg_too_slow_for_format">कनेक्शन (%s) चुनी गई गुणवत्ता के लिए बहुत धीमा है। इसे चलाने के लिए कम गुणवत्ता चुनें।</string>
   <string name="msg_too_slow_for_minimum">न्यूनतम रेज़ोल्यूशन कम करें: कनेक्शन (%1$s) %2$s के लिए बहुत धीमा है।</string>
   <string name="msg_playing_below_minimum">%3$s पर चल रहा है: कनेक्शन (%1$s) %2$s के लिए बहुत धीमा है।</string>
+  <string name="msg_size_beyond_decoder">%2$s पर चल रहा है: यह डिवाइस %1$s को डिकोड नहीं कर सकता।</string>
   <string name="msg_no_webview_sign_in">पूरा देखने के लिए साइन इन करें: डिवाइस में Android System WebView नहीं है।</string>
   <string name="msg_no_webview">Android System WebView इंस्टॉल या चालू करें: इसके बिना वीडियो रुक जाते हैं।</string>
   <string name="msg_device_sound_failing">डिवाइस को रीस्टार्ट करें: आवाज़ में गड़बड़ी है और यह जल्द बंद हो सकती है।</string>
@@ -636,7 +639,7 @@
   <string name="collaborations_mark">चिह्नित करें</string>
   <string name="collaborations_mark_desc">सहयोग \"Collab\" लेबल के साथ फ़ीड में बने रहते हैं</string>
   <string name="collaborations_hide">छिपाएँ</string>
-  <string name="collaborations_desc">ऐसा वीडियो जिसका चैनल \"X and Y\" के रूप में दिखता है, जहाँ X और Y दोनों चैनल के नाम हैं। हर नाम को साइन इन किए बिना चैनल खोज से एक बार जाँचा जाता है। केवल अंग्रेज़ी।</string>
+  <string name="collaborations_desc">ऐसा वीडियो जिसका चैनल \"X और Y\" के रूप में दिखता है, जहाँ X और Y दोनों चैनल के नाम हैं। हर नाम को साइन इन किए बिना चैनल खोज से एक बार जाँचा जाता है।</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">सहयोगी</string>
   <string name="watch_later">बाद में देखें</string>
@@ -1036,6 +1039,8 @@
   <string name="client_order">YouTube क्लाइंट का क्रम</string>
   <string name="client_signed_in">%s (साइन इन, Premium के लिए सबसे अच्छा)</string>
   <string name="player_client">YouTube क्लाइंट</string>
+  <string name="prefer_dash_live_streams">लाइव स्ट्रीम के लिए DASH को प्राथमिकता दें</string>
+  <string name="prefer_dash_live_streams_desc">जब किसी YouTube क्लाइंट में DASH हो, तो लाइव स्ट्रीम SABR के बजाय DASH से चलाता है। जिन्हें SABR पीछे नहीं कर सकता, वे भी पीछे होती हैं। DASH वाले क्लाइंट TV से ज़्यादा बार विफल होते हैं।</string>
   <string name="cronet_desc">क्रोनेट क्रोमियम नेटवर्क स्टैक है। क्रोनेट विलंबता को कम कर सकता है और नेटवर्किंग प्रदर्शन को बढ़ा सकता है, जो बफरिंग समस्याओं में मदद कर सकता है।</string>
   <string name="unlock_all_formats">सभी वीडियो प्रारूप अनलॉक करें</string>
   <string name="unlock_all_formats_desc">कुछ डिवाइस पर फ़र्मवेयर कुछ प्रारूपों को असमर्थित के रूप में रिपोर्ट करता है, भले ही वे समर्थित हों।\n(उदाहरण के लिए, 1080p स्मार्ट टीवी 4k को असमर्थित दर्शाता हैं)।</string>
@@ -1066,7 +1071,13 @@
   <string name="hide_shorts_everywhere">शॉर्ट्स को हर जगह छुपाएं</string>
   <string name="old_home_look">होम अनुभाग का पुराना स्वरुप</string>
   <string name="audio_language">ऑडियो भाषा</string>
+  <string name="prevent_auto_dubs">स्वचालित डबिंग रोकें</string>
+  <string name="prevent_auto_dubs_desc">जब ऑडियो भाषा में सिर्फ़ YouTube की स्वचालित डबिंग हो, तो उसकी जगह मूल ऑडियो चलता है। क्रिएटर की अपनी डबिंग फिर भी चलती है।</string>
     <string name="audio_voice_boost">आवाज़ बूस्ट</string>
+    <string name="audio_prefer_drc">DRC को प्राथमिकता दें</string>
+    <string name="audio_prefer_drc_desc">तेज़ और धीमी आवाज़ों के वॉल्यूम का अंतर घटाता है। केवल उन वीडियो के लिए जिनमें यह है।</string>
+    <string name="audio_prefer_voice_boost">आवाज़ बूस्ट को प्राथमिकता दें</string>
+    <string name="audio_prefer_voice_boost_desc">बोली को संगीत और बाकी आवाज़ों से तेज़ करता है। केवल उन वीडियो के लिए जिनमें यह है। चेतावनी: अगर DRC भी चालू है, तो उसकी जगह आवाज़ बूस्ट का इस्तेमाल होता है।</string>
     <string name="video_ai_upscaled">AI से अपस्केल</string>
   <string name="content_block_exclude_channel">इस चैनल को SponsorBlock से बाहर करें</string>
   <string name="content_block_stop_excluding_channel">इस चैनल को SponsorBlock में जोड़े</string>
@@ -1153,6 +1164,7 @@
   <string name="color_scheme_dark_blue_oled">काला / गहरा स्लेटी (ओएलईडी)</string>
   <string name="color_scheme_black">काला / लाल</string>
   <string name="color_scheme_black_monochrome">काला</string>
+  <string name="color_scheme_graphite">ग्रेफ़ाइट</string>
   <string name="color_scheme_electric_blue_desc">नेवी ब्लू और गहरा नीला, नीला एक्सेंट</string>
   <string name="color_scheme_red_desc">गहरा स्लेटी और लाल, लाल एक्सेंट</string>
   <string name="color_scheme_dark_grey_desc">काला और गहरा स्लेटी, लाल एक्सेंट</string>
@@ -1161,6 +1173,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">गहरा स्लेटी और स्लेटी, स्लेटी एक्सेंट</string>
   <string name="color_scheme_black_desc">काला और लाल, लाल एक्सेंट</string>
   <string name="color_scheme_black_monochrome_desc">पूरा काला, हल्का स्लेटी एक्सेंट</string>
+  <string name="color_scheme_graphite_desc">पूरा गहरा स्लेटी, लाल एक्सेंट</string>
   <string name="color_scheme_dark_grey_oled_desc">काला और गहरा स्लेटी, लाल एक्सेंट, लोगो नहीं</string>
   <string name="color_scheme_teal_oled_desc">काला और टील, टील एक्सेंट, लोगो नहीं</string>
   <string name="color_scheme_dark_blue_oled_desc">काला और गहरा स्लेटी, एक्वा एक्सेंट, लोगो नहीं</string>

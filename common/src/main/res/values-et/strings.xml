@@ -206,6 +206,8 @@
   <string name="msg_live_no_media">Kliendil %s pole midagi, millega seda otseülekannet esitada. Proovitakse teist klienti…</string>
   <string name="msg_live_head_switch">Otseülekande server ei vastanud: %s. Proovitakse teist klienti…</string>
   <string name="msg_live_head_wait">Otseülekanne ei saada praegu videot. Ootan…</string>
+  <string name="msg_live_ad_break">Otseülekandes on reklaamipaus. Ootan selle lõppu…</string>
+  <string name="msg_live_ad_break_dash">Lülita sisse \"%s\", et taasesitus jätkuks ka reklaamipauside ajal</string>
   <string name="msg_live_no_rewind">Seda otseülekannet ei saa tagasi kerida</string>
   <string name="msg_subtitles_original_for_video">Tõlgitud subtiitrid ei laadinud: %s. Selle video jaoks kuvatakse originaalsed.</string>
   <string name="msg_subtitles_off_for_video">Subtiitrid ei laadinud, seega on need selle video jaoks väljas.</string>
@@ -377,6 +379,7 @@
   <string name="msg_too_slow_for_format">Ühendus (%s) on valitud kvaliteedi jaoks liiga aeglane. Selle esitamiseks vali madalam.</string>
   <string name="msg_too_slow_for_minimum">Langeta väikseimat resolutsiooni: %2$s jaoks liiga aeglane (%1$s).</string>
   <string name="msg_playing_below_minimum">Esitus: %3$s. Ühendus (%1$s) on %2$s jaoks liiga aeglane.</string>
+  <string name="msg_size_beyond_decoder">Esitus: %2$s. See seade ei suuda dekodeerida kvaliteeti %1$s.</string>
   <string name="msg_no_webview_sign_in">Täies pikkuses vaatamiseks logi sisse: Android System WebView puudub.</string>
   <string name="msg_no_webview">Installi või luba Android System WebView: ilma selleta videod peatuvad.</string>
   <string name="msg_device_sound_failing">Taaskäivita seade: selle heli tõrgub ja võib peagi kaduda.</string>
@@ -661,7 +664,7 @@
   <string name="collaborations_mark">Märgista</string>
   <string name="collaborations_mark_desc">Koostööd jäävad voogudesse märgisega \"Collab\"</string>
   <string name="collaborations_hide">Peida</string>
-  <string name="collaborations_desc">Video, mille kanal on kuvatud kujul \"X and Y\", kus X ja Y on mõlemad kanalite nimed. Iga nime kontrollitakse üks kord sisselogimata kanaliotsinguga. Ainult inglise keeles.</string>
+  <string name="collaborations_desc">Video, mille kanal on kuvatud kujul \"X ja Y\", kus X ja Y on mõlemad kanalite nimed. Iga nime kontrollitakse üks kord sisselogimata kanaliotsinguga.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">Kaastöötajad</string>
   <string name="watch_later">Vaata hiljem</string>
@@ -1048,6 +1051,8 @@
   <string name="client_order">YouTube klientide järjekord</string>
   <string name="client_signed_in">%s (sisse logitud, parim Premiumi jaoks)</string>
   <string name="player_client">YouTube\'i klient</string>
+  <string name="prefer_dash_live_streams">Eelista otseülekannetes DASH-i</string>
+  <string name="prefer_dash_live_streams_desc">Esitab otseülekandeid SABR-i asemel DASH-iga, kui mõnel YouTube\'i kliendil see on. Tagasi saab kerida ka neid, mida SABR ei saa. DASH-iga kliendid tõrguvad sagedamini kui TV.</string>
   <string name="cronet_desc">Cronet on Chromiumi võrgutarkvara. Võib aidata puhverdusprobleemide korral.</string>
   <string name="unlock_all_formats">Lase kasutada kõiki videovorminguid</string>
   <string name="unlock_all_formats_desc">Mõnes seadmes teatab operatsioonisüsteem valesti, et mõni videovorming pole toetatud, kuigi tegelikkuses on.\n(näiteks 1080p nutitelerid teatavad tihti, et 4K ei toetata).</string>
@@ -1063,7 +1068,13 @@
   <string name="sony_frame_drop_fix">Kaadrikao parandus #1</string>
   <string name="sony_frame_drop_fix_desc">Paranda viivitused Sony teleris ja mõnes muus seadmes. Märkus: võimalikud probleemid heli sünkroonimisega.</string>
   <string name="audio_language">Heli keel</string>
+  <string name="prevent_auto_dubs">Väldi automaatset dubleerimist</string>
+  <string name="prevent_auto_dubs_desc">Kui heli keeles on ainult YouTube\'i automaatne dubleering, esitatakse selle asemel originaalheli. Autori enda dubleeringud esitatakse endiselt.</string>
     <string name="audio_voice_boost">Hääle võimendus</string>
+    <string name="audio_prefer_drc">Eelista DRC-d</string>
+    <string name="audio_prefer_drc_desc">Ühtlustab valjude ja vaiksete helide tugevust. Ainult videotel, millel see on.</string>
+    <string name="audio_prefer_voice_boost">Eelista hääle võimendust</string>
+    <string name="audio_prefer_voice_boost_desc">Muudab kõne muusikast ja muudest helidest valjemaks. Ainult videotel, millel see on. Hoiatus: kui ka DRC on sisse lülitatud, kasutatakse selle asemel hääle võimendust.</string>
     <string name="video_ai_upscaled">TI-ga suurendatud</string>
   <string name="old_home_look">Kodu jaotise vana välimus</string>
   <string name="hide_shorts_everywhere">Peida lühivideod kõikjalt</string>
@@ -1171,6 +1182,7 @@
   <string name="color_scheme_dark_blue_oled">Must / Tumehall (OLED)</string>
   <string name="color_scheme_black">Must / Punane</string>
   <string name="color_scheme_black_monochrome">Must</string>
+  <string name="color_scheme_graphite">Grafiit</string>
   <string name="color_scheme_electric_blue_desc">Mereväesinine ja tumesinine, sinine rõhuvärv</string>
   <string name="color_scheme_red_desc">Tumehall ja punane, punane rõhuvärv</string>
   <string name="color_scheme_dark_grey_desc">Must ja tumehall, punane rõhuvärv</string>
@@ -1179,6 +1191,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">Tumehall ja hall, hall rõhuvärv</string>
   <string name="color_scheme_black_desc">Must ja punane, punane rõhuvärv</string>
   <string name="color_scheme_black_monochrome_desc">Üleni must, helehall rõhuvärv</string>
+  <string name="color_scheme_graphite_desc">Üleni tumehall, punane rõhuvärv</string>
   <string name="color_scheme_dark_grey_oled_desc">Must ja tumehall, punane rõhuvärv, ilma logota</string>
   <string name="color_scheme_teal_oled_desc">Must ja türkiissinine, türkiissinine rõhuvärv, ilma logota</string>
   <string name="color_scheme_dark_blue_oled_desc">Must ja tumehall, akvamariinsinine rõhuvärv, ilma logota</string>

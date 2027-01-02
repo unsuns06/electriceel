@@ -218,6 +218,8 @@
   <string name="msg_live_no_media">%s no té res per reproduir aquesta emissió en directe. S\'està provant un altre client…</string>
   <string name="msg_live_head_switch">El servidor de l\'emissió en directe no ha respost: %s. S\'està provant un altre client…</string>
   <string name="msg_live_head_wait">L\'emissió en directe no envia vídeo ara mateix. Esperant…</string>
+  <string name="msg_live_ad_break">L\'emissió en directe està en una pausa publicitària. Esperant que acabi…</string>
+  <string name="msg_live_ad_break_dash">Activeu \"%s\" per continuar la reproducció durant les pauses publicitàries</string>
   <string name="msg_live_no_rewind">Aquesta emissió en directe no es pot rebobinar</string>
   <string name="msg_subtitles_original_for_video">Els subtítols traduïts no s\'han carregat: %s. Es mostren els originals en aquest vídeo.</string>
   <string name="msg_subtitles_off_for_video">Els subtítols no s\'han carregat, així que estan desactivats en aquest vídeo.</string>
@@ -390,6 +392,7 @@
   <string name="msg_too_slow_for_format">La connexió (%s) és massa lenta per a la qualitat triada. Tria\'n una de més baixa per reproduir-lo.</string>
   <string name="msg_too_slow_for_minimum">Abaixa la resolució mínima: connexió massa lenta per a %2$s (%1$s).</string>
   <string name="msg_playing_below_minimum">Es reprodueix a %3$s: la connexió (%1$s) és massa lenta per a %2$s.</string>
+  <string name="msg_size_beyond_decoder">Es reprodueix a %2$s: aquest dispositiu no pot descodificar %1$s.</string>
   <string name="msg_no_webview_sign_in">Inicia la sessió per veure\'ls sencers: falta Android System WebView.</string>
   <string name="msg_no_webview">Instal·la o activa Android System WebView: sense ell, els vídeos s\'aturen.</string>
   <string name="msg_device_sound_failing">Reinicia el dispositiu: el so falla i pot aturar-se aviat.</string>
@@ -642,7 +645,7 @@
   <string name="collaborations_mark">Marca</string>
   <string name="collaborations_mark_desc">Les col·laboracions es queden als feeds amb l\'etiqueta \"Collab\"</string>
   <string name="collaborations_hide">Amaga</string>
-  <string name="collaborations_desc">Un vídeo el canal del qual apareix com a \"X and Y\", on X i Y són noms de canal. Cada nom es comprova una vegada amb una cerca de canals sense sessió. Només en anglès.</string>
+  <string name="collaborations_desc">Un vídeo el canal del qual apareix com a \"X i Y\", on X i Y són noms de canal. Cada nom es comprova una vegada amb una cerca de canals sense sessió.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">Col·laboradors</string>
   <string name="watch_later">Mira-ho més tard</string>
@@ -988,6 +991,8 @@
   <string name="client_order">Ordre dels clients de YouTube</string>
   <string name="client_signed_in">%s (amb sessió iniciada, el millor per a Premium)</string>
   <string name="player_client">Client de YouTube</string>
+  <string name="prefer_dash_live_streams">Prefereix DASH per a les emissions en directe</string>
+  <string name="prefer_dash_live_streams_desc">Reprodueix les emissions en directe per DASH en lloc de SABR quan un client de YouTube en té. Es poden rebobinar les que SABR no pot. Els clients amb DASH fallen més sovint que TV.</string>
   <string name="open_comments">Obrir comentaris</string>
   <string name="place_comments_left">Col·loca el comentaris a l\'esquerra</string>
   <string name="search_exit_shortcut">Sortiu de l\'cerca</string>
@@ -1100,6 +1105,8 @@
   <string name="sony_frame_drop_fix">Correcció de pèrdua de fotogrames n.º 1</string>
   <string name="sony_frame_drop_fix_desc">Soluciona les alentiments en televisors Sony i alguns altres dispositius. Nota: possibles problemes de sincronització d\'àudio.</string>
   <string name="audio_language">Idioma de l\'àudio</string>
+  <string name="prevent_auto_dubs">Evita el doblatge automàtic</string>
+  <string name="prevent_auto_dubs_desc">Quan el doblatge automàtic de YouTube és l\'únic en l\'idioma de l\'àudio, es reprodueix l\'àudio original. Els doblatges del creador es continuen reproduint.</string>
   <string name="old_home_look">Aspecte antic de la secció Inici</string>
   <string name="old_channel_look">Aspecte antic de la pàgina del canal</string>
   <string name="hide_shorts_everywhere">Amaga els Shorts a tot arreu</string>
@@ -1151,6 +1158,7 @@
   <string name="color_scheme_dark_blue_oled">Negre / Gris fosc (OLED)</string>
   <string name="color_scheme_black">Negre / Vermell</string>
   <string name="color_scheme_black_monochrome">Negre</string>
+  <string name="color_scheme_graphite">Grafit</string>
   <string name="color_scheme_electric_blue_desc">Blau marí i blau fosc, èmfasi blau</string>
   <string name="color_scheme_red_desc">Gris fosc i vermell, èmfasi vermell</string>
   <string name="color_scheme_dark_grey_desc">Negre i gris fosc, èmfasi vermell</string>
@@ -1159,6 +1167,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">Gris fosc i gris, èmfasi gris</string>
   <string name="color_scheme_black_desc">Negre i vermell, èmfasi vermell</string>
   <string name="color_scheme_black_monochrome_desc">Tot negre, èmfasi gris clar</string>
+  <string name="color_scheme_graphite_desc">Tot gris fosc, èmfasi vermell</string>
   <string name="color_scheme_dark_grey_oled_desc">Negre i gris fosc, èmfasi vermell, sense logotip</string>
   <string name="color_scheme_teal_oled_desc">Negre i verd blavós, èmfasi verd blavós, sense logotip</string>
   <string name="color_scheme_dark_blue_oled_desc">Negre i gris fosc, èmfasi aiguamarina, sense logotip</string>
@@ -1567,6 +1576,10 @@
     <string name="added_to_home_rows">Afegit a Inici</string>
     <string name="removed_from_home_rows">Eliminat d\'Inici</string>
     <string name="audio_voice_boost">Realç de la veu</string>
+    <string name="audio_prefer_drc">Prefereix DRC</string>
+    <string name="audio_prefer_drc_desc">Acosta el volum dels sons forts i dels fluixos. Només per als vídeos que en tenen.</string>
+    <string name="audio_prefer_voice_boost">Prefereix el realç de la veu</string>
+    <string name="audio_prefer_voice_boost_desc">Fa que la parla soni més forta que la música i els altres sons. Només per als vídeos que en tenen. Atenció: si DRC també està activat, al seu lloc s\'utilitza el realç de la veu.</string>
     <string name="video_ai_upscaled">Ampliat amb IA</string>
     <string name="modern_who_is_watching">Qui està mirant?</string>
     <string name="modern_add_account">Afegeix un compte</string>

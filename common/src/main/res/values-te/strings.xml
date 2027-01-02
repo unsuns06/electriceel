@@ -204,6 +204,8 @@
     <string name="msg_live_no_media">ఈ లైవ్ స్ట్రీమ్‌ను ప్లే చేయడానికి %s వద్ద ఏమీ లేదు. మరో క్లయింట్‌ను ప్రయత్నిస్తోంది…</string>
     <string name="msg_live_head_switch">లైవ్ స్ట్రీమ్ సర్వర్ స్పందించలేదు: %s. మరో క్లయింట్‌ను ప్రయత్నిస్తోంది…</string>
     <string name="msg_live_head_wait">లైవ్ స్ట్రీమ్ ఇప్పుడు వీడియో పంపడం లేదు. వేచి ఉంది…</string>
+    <string name="msg_live_ad_break">లైవ్ స్ట్రీమ్‌లో ప్రకటనల విరామం నడుస్తోంది. అది ముగిసే వరకు వేచి ఉంది…</string>
+    <string name="msg_live_ad_break_dash">ప్రకటనల విరామాల సమయంలో కూడా ప్లేబ్యాక్ కొనసాగడానికి \"%s\"ను ఆన్ చేయండి</string>
     <string name="msg_live_no_rewind">ఈ లైవ్ స్ట్రీమ్‌ను వెనక్కి తిప్పలేరు</string>
     <string name="msg_subtitles_original_for_video">అనువదించిన ఉపశీర్షికలు లోడ్ కాలేదు: %s. ఈ వీడియోకు అసలు ఉపశీర్షికలు చూపబడుతున్నాయి.</string>
     <string name="msg_subtitles_off_for_video">ఉపశీర్షికలు లోడ్ కాలేదు, కాబట్టి ఈ వీడియోకు అవి ఆఫ్‌లో ఉన్నాయి.</string>
@@ -444,6 +446,7 @@
     <string name="msg_too_slow_for_format">కనెక్షన్ (%s) ఎంచుకున్న నాణ్యతకు చాలా నెమ్మదిగా ఉంది. ప్లే చేయడానికి తక్కువది ఎంచుకోండి.</string>
     <string name="msg_too_slow_for_minimum">కనిష్ఠ రిజల్యూషన్ తగ్గించండి: కనెక్షన్ (%1$s) %2$s కు చాలా నెమ్మదిగా ఉంది.</string>
     <string name="msg_playing_below_minimum">%3$s లో ప్లే అవుతోంది: కనెక్షన్ (%1$s) %2$s కు చాలా నెమ్మదిగా ఉంది.</string>
+    <string name="msg_size_beyond_decoder">%2$s లో ప్లే అవుతోంది: ఈ పరికరం %1$s ను డీకోడ్ చేయలేదు.</string>
     <string name="msg_no_webview_sign_in">పూర్తిగా చూడటానికి సైన్ ఇన్ చేయండి: Android System WebView లేదు.</string>
     <string name="msg_no_webview">Android System WebView ఇన్‌స్టాల్ చేయండి: లేకుంటే వీడియోలు ఆగిపోతాయి.</string>
     <string name="msg_device_sound_failing">పరికరాన్ని రీస్టార్ట్ చేయండి: సౌండ్‌లో సమస్య ఉంది, త్వరలో ఆగిపోవచ్చు.</string>
@@ -674,7 +677,7 @@
     <string name="collaborations_mark">గుర్తించు</string>
     <string name="collaborations_mark_desc">సహకారాలు \"Collab\" లేబుల్‌తో ఫీడ్‌లలో ఉంటాయి</string>
     <string name="collaborations_hide">దాచు</string>
-    <string name="collaborations_desc">ఛానెల్ \"X and Y\"గా చూపబడే వీడియో, ఇక్కడ X మరియు Y రెండూ ఛానెల్ పేర్లు. ప్రతి పేరు సైన్ ఇన్ చేయని ఛానెల్ శోధనతో ఒకసారి తనిఖీ చేయబడుతుంది. ఇంగ్లీష్ మాత్రమే.</string>
+    <string name="collaborations_desc">ఛానెల్ \"X, Y\"గా చూపబడే వీడియో, ఇక్కడ X మరియు Y రెండూ ఛానెల్ పేర్లు. ప్రతి పేరు సైన్ ఇన్ చేయని ఛానెల్ శోధనతో ఒకసారి తనిఖీ చేయబడుతుంది.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">సహకారులు</string>
     <string name="watch_later">తర్వాత చూడండి</string>
@@ -1110,6 +1113,10 @@
     <string name="added_to_home_rows">హోమ్‌కు జోడించబడింది</string>
     <string name="removed_from_home_rows">హోమ్ నుండి తీసివేయబడింది</string>
     <string name="audio_voice_boost">వాయిస్ బూస్ట్</string>
+    <string name="audio_prefer_drc">DRC కు ప్రాధాన్యత ఇవ్వండి</string>
+    <string name="audio_prefer_drc_desc">పెద్ద మరియు చిన్న శబ్దాల వాల్యూమ్ తేడాను తగ్గిస్తుంది. ఇది ఉన్న వీడియోలకు మాత్రమే.</string>
+    <string name="audio_prefer_voice_boost">వాయిస్ బూస్ట్‌కు ప్రాధాన్యత ఇవ్వండి</string>
+    <string name="audio_prefer_voice_boost_desc">మాటలను సంగీతం మరియు ఇతర శబ్దాల కంటే బిగ్గరగా చేస్తుంది. ఇది ఉన్న వీడియోలకు మాత్రమే. హెచ్చరిక: DRC కూడా ఆన్‌లో ఉంటే, దానికి బదులుగా వాయిస్ బూస్ట్ ఉపయోగించబడుతుంది.</string>
     <string name="video_ai_upscaled">AI అప్‌స్కేల్</string>
     <string name="disable_history">చరిత్రను నిలిపివేయండి</string>
     <string name="enable_history">చరిత్రను ప్రారంభించండి</string>
@@ -1172,6 +1179,8 @@
     <string name="sony_frame_drop_fix">ఫ్రేమ్ డ్రాప్ పరిష్కారం #1</string>
     <string name="sony_frame_drop_fix_desc">Sony టీవీ మరియు కొన్ని ఇతర పరికరాల్లో లాగ్‌లను పరిష్కరిస్తుంది. గమనిక: ఆడియో సమకాలీకరణతో సమస్యలు ఉండవచ్చు.</string>
     <string name="audio_language">ఆడియో భాష</string>
+    <string name="prevent_auto_dubs">స్వయంచాలక డబ్బింగ్‌ను నిరోధించు</string>
+    <string name="prevent_auto_dubs_desc">ఆడియో భాషలో YouTube స్వయంచాలక డబ్బింగ్ మాత్రమే ఉన్నప్పుడు, దానికి బదులుగా అసలు ఆడియో ప్లే అవుతుంది. సృష్టికర్త సొంత డబ్బింగ్‌లు ఎప్పటిలాగే ప్లే అవుతాయి.</string>
     <string name="old_home_look">హోమ్ విభాగం యొక్క పాత రూపం</string>
     <string name="old_channel_look">ఛానెల్ పేజీ యొక్క పాత రూపం</string>
     <string name="hide_shorts_everywhere">షార్ట్స్‌ను ప్రతిచోటా దాచండి</string>
@@ -1223,6 +1232,7 @@
     <string name="color_scheme_dark_blue_oled">నలుపు / ముదురు బూడిద (OLED)</string>
     <string name="color_scheme_black">నలుపు / ఎరుపు</string>
     <string name="color_scheme_black_monochrome">నలుపు</string>
+    <string name="color_scheme_graphite">గ్రాఫైట్</string>
     <string name="color_scheme_electric_blue_desc">నేవీ బ్లూ మరియు ముదురు నీలం, నీలం యాక్సెంట్</string>
     <string name="color_scheme_red_desc">ముదురు బూడిద మరియు ఎరుపు, ఎరుపు యాక్సెంట్</string>
     <string name="color_scheme_dark_grey_desc">నలుపు మరియు ముదురు బూడిద, ఎరుపు యాక్సెంట్</string>
@@ -1231,6 +1241,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">ముదురు బూడిద మరియు బూడిద, బూడిద యాక్సెంట్</string>
     <string name="color_scheme_black_desc">నలుపు మరియు ఎరుపు, ఎరుపు యాక్సెంట్</string>
     <string name="color_scheme_black_monochrome_desc">పూర్తిగా నలుపు, లేత బూడిద యాక్సెంట్</string>
+    <string name="color_scheme_graphite_desc">పూర్తిగా ముదురు బూడిద, ఎరుపు యాక్సెంట్</string>
     <string name="color_scheme_dark_grey_oled_desc">నలుపు మరియు ముదురు బూడిద, ఎరుపు యాక్సెంట్, లోగో లేదు</string>
     <string name="color_scheme_teal_oled_desc">నలుపు మరియు టీల్, టీల్ యాక్సెంట్, లోగో లేదు</string>
     <string name="color_scheme_dark_blue_oled_desc">నలుపు మరియు ముదురు బూడిద, ఆక్వా యాక్సెంట్, లోగో లేదు</string>
@@ -1571,6 +1582,8 @@
     <string name="client_order">YouTube క్లయింట్‌ల క్రమం</string>
     <string name="client_signed_in">%s (సైన్ ఇన్ చేయబడింది, Premium కోసం ఉత్తమమైనది)</string>
     <string name="player_client">YouTube క్లయింట్</string>
+    <string name="prefer_dash_live_streams">లైవ్ స్ట్రీమ్‌లకు DASHకు ప్రాధాన్యం ఇవ్వండి</string>
+    <string name="prefer_dash_live_streams_desc">YouTube క్లయింట్‌లో DASH ఉన్నప్పుడు లైవ్ స్ట్రీమ్‌లను SABRకు బదులు DASHతో ప్లే చేస్తుంది. SABR వెనక్కి తిప్పలేని వాటినీ తిప్పవచ్చు. DASH ఉన్న క్లయింట్‌లు TV కంటే తరచుగా విఫలమవుతాయి.</string>
     <string name="modern_who_is_watching">ఎవరు చూస్తున్నారు?</string>
     <string name="modern_add_account">ఖాతాను జోడించండి</string>
     <string name="modern_watch_as_guest">అతిథిగా చూడండి</string>

@@ -228,6 +228,8 @@
   <string name="msg_live_no_media">%s-ს არაფერი აქვს ამ პირდაპირი ტრანსლაციის დასაკრავად. ცდილობს სხვა კლიენტს…</string>
   <string name="msg_live_head_switch">პირდაპირი ტრანსლაციის სერვერმა არ უპასუხა: %s. ცდილობს სხვა კლიენტს…</string>
   <string name="msg_live_head_wait">პირდაპირი ეთერი ახლა ვიდეოს არ აგზავნის. ლოდინი…</string>
+  <string name="msg_live_ad_break">პირდაპირ ეთერში სარეკლამო პაუზაა. დასრულების ლოდინი…</string>
+  <string name="msg_live_ad_break_dash">ჩართეთ \"%s\", რომ დაკვრა სარეკლამო პაუზების დროსაც გაგრძელდეს</string>
   <string name="msg_live_no_rewind">ამ პირდაპირი ეთერის უკან გადახვევა შეუძლებელია</string>
   <string name="msg_subtitles_original_for_video">თარგმნილი სუბტიტრები ვერ ჩაიტვირთა: %s. ამ ვიდეოსთვის ორიგინალი ნაჩვენებია.</string>
   <string name="msg_subtitles_off_for_video">სუბტიტრები ვერ ჩაიტვირთა, ამიტომ ამ ვიდეოსთვის გამორთულია.</string>
@@ -400,6 +402,7 @@
   <string name="msg_too_slow_for_format">კავშირი (%s) არჩეული ხარისხისთვის ძალიან ნელია. დასაკრავად აირჩიეთ უფრო დაბალი.</string>
   <string name="msg_too_slow_for_minimum">ნელია %2$s-ისთვის (%1$s): შეამცირეთ მინ. გარჩევადობა.</string>
   <string name="msg_playing_below_minimum">ხარისხი %3$s: კავშირი (%1$s) ძალიან ნელია %2$s-ისთვის.</string>
+  <string name="msg_size_beyond_decoder">ხარისხი %2$s: ეს მოწყობილობა ვერ ახერხებს %1$s-ის დეკოდირებას.</string>
   <string name="msg_no_webview_sign_in">სრულად სანახავად შედით: არ არის Android System WebView.</string>
   <string name="msg_no_webview">დააინსტალირეთ Android System WebView: უმისოდ ვიდეო ჩერდება.</string>
   <string name="msg_device_sound_failing">გადატვირთეთ მოწყობილობა: ხმა შეიძლება მალე გაითიშოს.</string>
@@ -676,7 +679,7 @@
   <string name="collaborations_mark">მონიშვნა</string>
   <string name="collaborations_mark_desc">თანამშრომლობები რჩება არხებში \"Collab\" ნიშნით</string>
   <string name="collaborations_hide">დამალვა</string>
-  <string name="collaborations_desc">ვიდეო, რომლის არხიც ნაჩვენებია როგორც \"X and Y\", სადაც X და Y ორივე არხის სახელია. თითოეული სახელი ერთხელ მოწმდება არხების ძიებით სისტემაში შესვლის გარეშე. მხოლოდ ინგლისურად.</string>
+  <string name="collaborations_desc">ვიდეო, რომლის არხიც ნაჩვენებია როგორც \"X და Y\", სადაც X და Y ორივე არხის სახელია. თითოეული სახელი ერთხელ მოწმდება არხების ძიებით სისტემაში შესვლის გარეშე.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">თანამშრომლები</string>
   <string name="watch_later">მოგვიანებით ნახვა</string>
@@ -1084,6 +1087,8 @@
   <string name="client_order">YouTube კლიენტების თანმიმდევრობა</string>
   <string name="client_signed_in">%s (შესული, საუკეთესო პრემიუმისთვის)</string>
   <string name="player_client">YouTube კლიენტი</string>
+  <string name="prefer_dash_live_streams">DASH-ის უპირატესობა პირდაპირი ეთერებისთვის</string>
+  <string name="prefer_dash_live_streams_desc">პირდაპირ ეთერებს SABR-ის ნაცვლად DASH-ით უკრავს, თუ YouTube-ის რომელიმე კლიენტს აქვს. უკან გადაიხვევა ისიც, რასაც SABR ვერ ახვევს. DASH-ის მქონე კლიენტები TV-ზე ხშირად ფერხდება.</string>
   <string name="cronet_desc">Cronet არის Chromium-ის ქსელური დასტა. Cronet-ს შეუძლია შეამციროს შეყოვნება და გაზარდოს ქსელის მუშაობა, რაც დაგეხმარებათ ბუფერიზაციის პრობლემების მოგვარებაში.</string>
   <string name="unlock_all_formats">ყველა ვიდეოფორმატის განბლოკვა</string>
   <string name="unlock_all_formats_desc">ზოგიერთ მოწყობილობაზე პროგრამული უზრუნველყოფა არასწორად აფიქსირებს ზოგიერთ ფორმატს, როგორც მხარდაუჭერელს, მაშინაც კი, თუ ისინი მხარდაუჭერელია.\n(მაგ. 1080p ჭკვიანი ტელევიზორები, როგორც წესი, 4k ფორმატს, როგორც მხარდაუჭერელს, აფიქსირებენ)</string>
@@ -1099,7 +1104,13 @@
   <string name="sony_frame_drop_fix">კადრების ვარდნის გასწორება #1</string>
   <string name="sony_frame_drop_fix_desc">Sony TV-სა და სხვა ზოგიერთ მოწყობილობაზე შეფერხებების გამოსწორება. შენიშვნა: აუდიო სინქრონიზაციასთან დაკავშირებული შესაძლო პრობლემები. </string>
   <string name="audio_language">აუდიოს ენა</string>
+  <string name="prevent_auto_dubs">ავტომატური დუბლირების აკრძალვა</string>
+  <string name="prevent_auto_dubs_desc">თუ აუდიოს ენაზე მხოლოდ YouTube-ის ავტომატური დუბლირებაა, მის ნაცვლად ორიგინალი აუდიო დაიკვრება. ავტორის დუბლირება კვლავ დაიკვრება.</string>
   <string name="audio_voice_boost">ხმის გაძლიერება</string>
+  <string name="audio_prefer_drc">DRC-ის უპირატესობა</string>
+  <string name="audio_prefer_drc_desc">აახლოებს ხმამაღალი და ჩუმი ხმების სიმძლავრეს. მხოლოდ იმ ვიდეოებისთვის, რომლებსაც ეს აქვს.</string>
+  <string name="audio_prefer_voice_boost">ხმის გაძლიერების უპირატესობა</string>
+  <string name="audio_prefer_voice_boost_desc">საუბარს მუსიკასა და სხვა ხმებზე ხმამაღალს ხდის. მხოლოდ იმ ვიდეოებისთვის, რომლებსაც ეს აქვს. გაფრთხილება: თუ DRC-იც ჩართულია, მის ნაცვლად ხმის გაძლიერება გამოიყენება.</string>
   <string name="video_ai_upscaled">AI-ით გადიდებული</string>
   <string name="old_home_look">მთავარი განყოფილების ძველი სახე</string>
   <string name="old_channel_look">არხის გვერდის ძველი სახე</string>
@@ -1152,6 +1163,7 @@
   <string name="color_scheme_dark_blue_oled">შავი / მუქი რუხი (OLED)</string>
   <string name="color_scheme_black">შავი / წითელი</string>
   <string name="color_scheme_black_monochrome">შავი</string>
+  <string name="color_scheme_graphite">გრაფიტი</string>
   <string name="color_scheme_electric_blue_desc">საზღვაო ლურჯი და მუქი ლურჯი, ლურჯი აქცენტი</string>
   <string name="color_scheme_red_desc">მუქი რუხი და წითელი, წითელი აქცენტი</string>
   <string name="color_scheme_dark_grey_desc">შავი და მუქი რუხი, წითელი აქცენტი</string>
@@ -1160,6 +1172,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">მუქი რუხი და რუხი, რუხი აქცენტი</string>
   <string name="color_scheme_black_desc">შავი და წითელი, წითელი აქცენტი</string>
   <string name="color_scheme_black_monochrome_desc">მთლიანად შავი, ღია რუხი აქცენტი</string>
+  <string name="color_scheme_graphite_desc">მთლიანად მუქი რუხი, წითელი აქცენტი</string>
   <string name="color_scheme_dark_grey_oled_desc">შავი და მუქი რუხი, წითელი აქცენტი, ლოგოს გარეშე</string>
   <string name="color_scheme_teal_oled_desc">შავი და ფირუზისფერი, ფირუზისფერი აქცენტი, ლოგოს გარეშე</string>
   <string name="color_scheme_dark_blue_oled_desc">შავი და მუქი რუხი, აკვამარინისფერი აქცენტი, ლოგოს გარეშე</string>

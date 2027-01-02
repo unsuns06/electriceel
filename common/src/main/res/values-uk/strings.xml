@@ -228,6 +228,8 @@
     <string name="msg_live_no_media">%s не має нічого для відтворення цієї трансляції. Пробуємо інший клієнт…</string>
     <string name="msg_live_head_switch">Сервер трансляції не відповів: %s. Пробуємо інший клієнт…</string>
     <string name="msg_live_head_wait">Трансляція зараз не передає відео. Очікування…</string>
+    <string name="msg_live_ad_break">У трансляції рекламна пауза. Очікування її завершення…</string>
+    <string name="msg_live_ad_break_dash">Увімкніть \"%s\", щоб відтворення тривало під час рекламних пауз</string>
     <string name="msg_live_no_rewind">Цю трансляцію не можна перемотати назад</string>
     <string name="msg_subtitles_original_for_video">Перекладені субтитри не завантажилися: %s. Для цього відео показано оригінальні.</string>
     <string name="msg_subtitles_off_for_video">Субтитри не завантажилися, тому для цього відео вони вимкнені.</string>
@@ -404,6 +406,7 @@
     <string name="msg_too_slow_for_format">З\'єднання (%s) надто повільне для вибраної якості. Виберіть нижчу, щоб відтворити відео.</string>
     <string name="msg_too_slow_for_minimum">Повільно для %2$s (%1$s): зменште мін. роздільну здатність.</string>
     <string name="msg_playing_below_minimum">Якість %3$s: з\'єднання (%1$s) надто повільне для %2$s.</string>
+    <string name="msg_size_beyond_decoder">Якість %2$s: цей пристрій не може декодувати %1$s.</string>
     <string name="msg_no_webview_sign_in">Увійдіть, щоб дивитися повністю: немає Android System WebView.</string>
     <string name="msg_no_webview">Потрібен Android System WebView: установіть або ввімкніть його.</string>
     <string name="msg_device_sound_failing">Перезапустіть пристрій: звук працює зі збоями й може зникнути.</string>
@@ -675,7 +678,7 @@
     <string name="collaborations_mark">Позначати</string>
     <string name="collaborations_mark_desc">Колаборації залишаються у стрічках з міткою «Колаб»</string>
     <string name="collaborations_hide">Приховувати</string>
-    <string name="collaborations_desc">Відео, канал якого показано як «X and Y», де X і Y — обидва назви каналів. Кожна назва перевіряється один раз пошуком каналів без входу. Лише англійською.</string>
+    <string name="collaborations_desc">Відео, канал якого показано як «X і Y», де X і Y — обидва назви каналів. Кожна назва перевіряється один раз пошуком каналів без входу.</string>
     <string name="collaboration_mark">Колаб</string>
     <string name="collaborators">Співавтори</string>
     <string name="watch_later">Переглянути пізніше</string>
@@ -1097,6 +1100,8 @@
     <string name="client_order">Порядок клієнтів YouTube</string>
     <string name="client_signed_in">%s (з входом в обліковий запис, найкращий для Premium)</string>
     <string name="player_client">Клієнт YouTube</string>
+    <string name="prefer_dash_live_streams">Віддавати перевагу DASH для трансляцій</string>
+    <string name="prefer_dash_live_streams_desc">Відтворює трансляції через DASH, а не SABR, якщо він є в клієнта YouTube. Можна перемотувати назад і ті, які SABR не перемотує. Клієнти з DASH збоять частіше, ніж TV.</string>
     <string name="cronet_desc">Cronet — мережевий рушій Chromium. Зазвичай швидше за інших. Це може допомогти у проблемах буферизації.</string>
     <string name="unlock_all_formats">Розблокувати усі відео формати</string>
     <string name="unlock_all_formats_desc">Розблокувати формати, які, ймовірно, не підтримуються вашим пристроєм.</string>
@@ -1113,7 +1118,13 @@
     <string name="sony_frame_drop_fix_desc">Виправляє лагання на тв Соні та деяких інших пристроях. Увага: можливі проблеми с синхронизацією аудіо.
     </string>
     <string name="audio_language">Мова аудіо</string>
+    <string name="prevent_auto_dubs">Заборонити автодубляж</string>
+    <string name="prevent_auto_dubs_desc">Якщо мовою аудіо є лише автоматичний дубляж YouTube, замість нього відтворюється оригінальне аудіо. Дубляж автора відтворюється як звичайно.</string>
     <string name="audio_voice_boost">Посилення голосу</string>
+    <string name="audio_prefer_drc">Надавати перевагу DRC</string>
+    <string name="audio_prefer_drc_desc">Зближує гучність гучних і тихих звуків. Лише для відео, де це є.</string>
+    <string name="audio_prefer_voice_boost">Надавати перевагу посиленню голосу</string>
+    <string name="audio_prefer_voice_boost_desc">Робить мовлення гучнішим за музику та інші звуки. Лише для відео, де це є. Увага: якщо DRC теж увімкнено, замість нього використовується посилення голосу.</string>
     <string name="video_ai_upscaled">Збільшено ШІ</string>
     <string name="old_home_look">Старий вигляд розділу Головна</string>
     <string name="old_channel_look">Старий вигляд сторінки Каналу</string>
@@ -1166,6 +1177,7 @@
     <string name="color_scheme_dark_blue_oled">Чорний / Темно-сірий (OLED)</string>
     <string name="color_scheme_black">Чорний / Червоний</string>
     <string name="color_scheme_black_monochrome">Чорний</string>
+    <string name="color_scheme_graphite">Графіт</string>
     <string name="color_scheme_electric_blue_desc">Синьо-чорний і темно-синій, синій акцент</string>
     <string name="color_scheme_red_desc">Темно-сірий і червоний, червоний акцент</string>
     <string name="color_scheme_dark_grey_desc">Чорний і темно-сірий, червоний акцент</string>
@@ -1174,6 +1186,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Темно-сірий і сірий, сірий акцент</string>
     <string name="color_scheme_black_desc">Чорний і червоний, червоний акцент</string>
     <string name="color_scheme_black_monochrome_desc">Повністю чорний, світло-сірий акцент</string>
+    <string name="color_scheme_graphite_desc">Повністю темно-сірий, червоний акцент</string>
     <string name="color_scheme_dark_grey_oled_desc">Чорний і темно-сірий, червоний акцент, без логотипа</string>
     <string name="color_scheme_teal_oled_desc">Чорний і бірюзовий, бірюзовий акцент, без логотипа</string>
     <string name="color_scheme_dark_blue_oled_desc">Чорний і темно-сірий, аквамариновий акцент, без логотипа</string>

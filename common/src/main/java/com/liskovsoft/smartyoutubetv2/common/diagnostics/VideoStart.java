@@ -81,6 +81,11 @@ public final class VideoStart {
      * SubtitlesLookupController)
      */
     public static final String REASON_SUBTITLES_FOUND = "subtitles_found";
+    /**
+     * Of a reload: its client's server held the live stream for the broadcaster's ad break, and it's asked of another client, or of the
+     * same one after the break (see ErrorFixerController#applyAdHold)
+     */
+    public static final String REASON_AD_BREAK = "ad_break";
 
     /**
      * It played: a frame was shown and the playback ran
@@ -524,6 +529,26 @@ public final class VideoStart {
      */
     @Nullable
     Boolean signedIn;
+    /**
+     * It began with the picture off (see PlayerData#setVideoOff): only its sound plays. 8TRPP6JA: 24 of 53 starts, told only by the
+     * format they lacked.
+     */
+    boolean isPictureOff;
+    /**
+     * See AfrStatus#describeForStart, null when not known
+     */
+    @Nullable
+    String afr;
+    /**
+     * What its requests went over, e.g. "wifi+vpn" (see DeviceCapabilities#getNetworkTransport), and the media networks its formats name,
+     * e.g. "sn-a5mekn6d,sn-a5meknzl" (see GoogleVideoHosts#getNetworks): YouTube picks them by where the requests come out, so a VPN's
+     * other exit shows here. Null when not known. DMXQ7KWJ: the same starts took 0.6 s longer one day, and whether its VPN was on, or came
+     * out elsewhere, was told for its failures only.
+     */
+    @Nullable
+    String transport;
+    @Nullable
+    String mediaNetworks;
 
     /**
      * The kind of a row or a grid a video is in (see MediaGroup's types, VideoGroup#getType), null for none known
@@ -592,6 +617,22 @@ public final class VideoStart {
 
             if (engine != null) {
                 result.put("engine", engine);
+            }
+
+            if (transport != null) {
+                result.put("transport", transport);
+            }
+
+            if (mediaNetworks != null) {
+                result.put("mediaNetworks", mediaNetworks);
+            }
+
+            if (isPictureOff) {
+                result.put("pictureOff", true);
+            }
+
+            if (afr != null) {
+                result.put("afr", afr);
             }
 
             // Of the app that recorded it

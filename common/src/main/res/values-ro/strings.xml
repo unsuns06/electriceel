@@ -222,6 +222,8 @@
   <string name="msg_live_no_media">%s nu are cu ce reda această transmisiune în direct. Se încearcă alt client…</string>
   <string name="msg_live_head_switch">Serverul transmisiunii în direct nu a răspuns: %s. Se încearcă alt client…</string>
   <string name="msg_live_head_wait">Transmisiunea live nu trimite video acum. Se așteaptă…</string>
+  <string name="msg_live_ad_break">Transmisiunea live este în pauză publicitară. Se așteaptă sfârșitul ei…</string>
+  <string name="msg_live_ad_break_dash">Activați \"%s\" pentru a continua redarea în timpul pauzelor publicitare</string>
   <string name="msg_live_no_rewind">Această transmisiune live nu poate fi derulată înapoi</string>
   <string name="msg_subtitles_original_for_video">Subtitrările traduse nu s-au încărcat: %s. Pentru acest videoclip se afișează cele originale.</string>
   <string name="msg_subtitles_off_for_video">Subtitrările nu s-au încărcat, așa că sunt dezactivate pentru acest videoclip.</string>
@@ -396,6 +398,7 @@
   <string name="msg_too_slow_for_format">Conexiunea (%s) este prea lentă pentru calitatea aleasă. Alegeți una mai mică pentru a-l reda.</string>
   <string name="msg_too_slow_for_minimum">Micșorați rezoluția minimă: conexiune prea lentă pentru %2$s (%1$s).</string>
   <string name="msg_playing_below_minimum">Redare la %3$s: conexiunea (%1$s) este prea lentă pentru %2$s.</string>
+  <string name="msg_size_beyond_decoder">Redare la %2$s: acest dispozitiv nu poate decoda %1$s.</string>
   <string name="msg_no_webview_sign_in">Conectați-vă pentru a viziona integral: lipsește Android System WebView.</string>
   <string name="msg_no_webview">Instalați sau activați Android System WebView: fără el, clipurile se opresc.</string>
   <string name="msg_device_sound_failing">Reporniți dispozitivul: sunetul are probleme și s-ar putea opri.</string>
@@ -668,7 +671,7 @@
   <string name="collaborations_mark">Marchează</string>
   <string name="collaborations_mark_desc">Colaborările rămân în fluxuri cu eticheta \"Collab\"</string>
   <string name="collaborations_hide">Ascunde</string>
-  <string name="collaborations_desc">Un videoclip al cărui canal apare ca \"X and Y\", unde X și Y sunt ambele nume de canale. Fiecare nume este verificat o dată printr-o căutare de canale fără autentificare. Doar în engleză.</string>
+  <string name="collaborations_desc">Un videoclip al cărui canal apare ca \"X și Y\", unde X și Y sunt ambele nume de canale. Fiecare nume este verificat o dată printr-o căutare de canale fără autentificare.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">Colaboratori</string>
   <string name="watch_later">Vizionează mai târziu</string>
@@ -1069,6 +1072,8 @@
   <string name="client_order">Ordinea clienților YouTube</string>
   <string name="client_signed_in">%s (conectat, cel mai bun pentru Premium)</string>
   <string name="player_client">Client YouTube</string>
+  <string name="prefer_dash_live_streams">Preferă DASH pentru transmisiunile live</string>
+  <string name="prefer_dash_live_streams_desc">Redă transmisiunile live prin DASH în loc de SABR când un client YouTube îl are. Se pot derula înapoi și cele pe care SABR nu le poate. Clienții cu DASH eșuează mai des decât TV.</string>
   <string name="cronet_desc">Cronet este stiva de rețea Chromium. Cronet poate reduce latența și crește performanța rețelei, ceea ce poate ajuta la problemele de redare.</string>
   <string name="unlock_all_formats">Deblocați toate formatele video</string>
   <string name="unlock_all_formats_desc">Pe unele dispozitive, firmware-ul raportează incorect unele formate ca neacceptate, chiar dacă sunt.\n (de exemplu, televizoarele inteligente 1080p tind să raporteze 4k ca nefiind acceptate).</string>
@@ -1084,7 +1089,13 @@
   <string name="sony_frame_drop_fix">Rezolvați căderea cadrului #1</string>
   <string name="sony_frame_drop_fix_desc">Remediați întârzierile pe televizoarele Sony și pe alte dispozitive. Notă: posibile probleme cu sincronizarea audio.</string>
   <string name="audio_language">Limba audio</string>
+  <string name="prevent_auto_dubs">Evită dublajul automat</string>
+  <string name="prevent_auto_dubs_desc">Când dublajul automat YouTube este singurul în limba audio, se redă în schimb sunetul original. Dublajele creatorului se redau în continuare.</string>
     <string name="audio_voice_boost">Amplificare voce</string>
+    <string name="audio_prefer_drc">Preferați DRC</string>
+    <string name="audio_prefer_drc_desc">Apropie volumul sunetelor puternice de al celor slabe. Doar pentru videoclipurile care îl au.</string>
+    <string name="audio_prefer_voice_boost">Preferați amplificarea vocii</string>
+    <string name="audio_prefer_voice_boost_desc">Face vorbirea mai tare decât muzica și celelalte sunete. Doar pentru videoclipurile care o au. Atenție: dacă este activat și DRC, în locul lui se folosește amplificarea vocii.</string>
     <string name="video_ai_upscaled">Mărit cu IA</string>
   <string name="old_home_look">Aspectul vechi al secțiunii Acasă</string>
   <string name="old_channel_look">Aspectul vechi a paginii Canal</string>
@@ -1256,6 +1267,7 @@
   <string name="color_scheme_dark_blue_oled">Negru / Gri închis (OLED)</string>
   <string name="color_scheme_black">Negru / Roșu</string>
   <string name="color_scheme_black_monochrome">Negru</string>
+  <string name="color_scheme_graphite">Grafit</string>
   <string name="color_scheme_electric_blue_desc">Bleumarin și albastru închis, accent albastru</string>
   <string name="color_scheme_red_desc">Gri închis și roșu, accent roșu</string>
   <string name="color_scheme_dark_grey_desc">Negru și gri închis, accent roșu</string>
@@ -1264,6 +1276,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">Gri închis și gri, accent gri</string>
   <string name="color_scheme_black_desc">Negru și roșu, accent roșu</string>
   <string name="color_scheme_black_monochrome_desc">Complet negru, accent gri deschis</string>
+  <string name="color_scheme_graphite_desc">Complet gri închis, accent roșu</string>
   <string name="color_scheme_dark_grey_oled_desc">Negru și gri închis, accent roșu, fără siglă</string>
   <string name="color_scheme_teal_oled_desc">Negru și turcoaz, accent turcoaz, fără siglă</string>
   <string name="color_scheme_dark_blue_oled_desc">Negru și gri închis, accent acvamarin, fără siglă</string>

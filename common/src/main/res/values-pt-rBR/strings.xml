@@ -228,6 +228,8 @@
   <string name="msg_live_no_media">%s não tem nada para reproduzir esta transmissão ao vivo. Tentando outro cliente…</string>
   <string name="msg_live_head_switch">O servidor da transmissão ao vivo não respondeu: %s. Tentando outro cliente…</string>
   <string name="msg_live_head_wait">A transmissão ao vivo não está enviando vídeo agora. Aguardando…</string>
+  <string name="msg_live_ad_break">A transmissão ao vivo está em um intervalo comercial. Aguardando o fim…</string>
+  <string name="msg_live_ad_break_dash">Ative \"%s\" para continuar a reprodução durante os intervalos comerciais</string>
   <string name="msg_live_no_rewind">Esta transmissão ao vivo não pode ser retrocedida</string>
   <string name="msg_subtitles_original_for_video">As legendas traduzidas não carregaram: %s. As originais são exibidas neste vídeo.</string>
   <string name="msg_subtitles_off_for_video">As legendas não carregaram, então estão desativadas neste vídeo.</string>
@@ -400,6 +402,7 @@
   <string name="msg_too_slow_for_format">A conexão (%s) está lenta demais para a qualidade escolhida. Escolha uma mais baixa para reproduzi-lo.</string>
   <string name="msg_too_slow_for_minimum">Diminua a resolução mínima: conexão lenta demais para %2$s (%1$s).</string>
   <string name="msg_playing_below_minimum">Reproduzindo em %3$s: a conexão (%1$s) é lenta demais para %2$s.</string>
+  <string name="msg_size_beyond_decoder">Reproduzindo em %2$s: este dispositivo não consegue decodificar %1$s.</string>
   <string name="msg_no_webview_sign_in">Faça login para assistir por completo: falta o Android System WebView.</string>
   <string name="msg_no_webview">Instale ou ative o Android System WebView: sem ele, os vídeos param.</string>
   <string name="msg_device_sound_failing">Reinicie o dispositivo: o som está falhando e pode parar em breve.</string>
@@ -672,7 +675,7 @@
   <string name="collaborations_mark">Marcar</string>
   <string name="collaborations_mark_desc">As colaborações ficam nos feeds com o rótulo \"Collab\"</string>
   <string name="collaborations_hide">Ocultar</string>
-  <string name="collaborations_desc">Um vídeo cujo canal aparece como \"X and Y\", em que X e Y são nomes de canais. Cada nome é verificado uma vez com uma busca de canais sem login. Só em inglês.</string>
+  <string name="collaborations_desc">Um vídeo cujo canal aparece como \"X e Y\", em que X e Y são nomes de canais. Cada nome é verificado uma vez com uma busca de canais sem login.</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">Colaboradores</string>
   <string name="watch_later">Assistir mais tarde</string>
@@ -1079,6 +1082,8 @@
   <string name="client_order">Ordem dos clientes do YouTube</string>
   <string name="client_signed_in">%s (conectado, o melhor para Premium)</string>
   <string name="player_client">Cliente do YouTube</string>
+  <string name="prefer_dash_live_streams">Preferir DASH em transmissões ao vivo</string>
+  <string name="prefer_dash_live_streams_desc">Reproduz transmissões ao vivo por DASH em vez de SABR quando um cliente do YouTube o tem. Dá para retroceder as que o SABR não consegue. Os clientes com DASH falham mais que o TV.</string>
   <string name="cronet_desc">Cronet é a rota de rede do Chromium. O Cronet pode reduzir a latência e aumentar a desempenho da rede, o que pode ajudar com problemas de buffering.</string>
   <string name="unlock_all_formats">Desbloquear todos os formatos de vídeo</string>
   <string name="unlock_all_formats_desc">Em alguns dispositivos o firmware apresenta incorretamente alguns formatos como não suportados, mesmo que eles sejam.\n (ex. Smart TVs 1080p costumam reportar o 4K como não suportado).</string>
@@ -1094,7 +1099,13 @@
   <string name="sony_frame_drop_fix">Correção de queda de quadros #1</string>
   <string name="sony_frame_drop_fix_desc">Corrige travamentos em TVs Sony e alguns outros dispositivos. Observação: possíveis problemas com a sincronização de áudio.</string>
   <string name="audio_language">Linguagem do áudio</string>
+  <string name="prevent_auto_dubs">Evitar dublagem automática</string>
+  <string name="prevent_auto_dubs_desc">Quando a dublagem automática do YouTube é a única no idioma do áudio, o áudio original é reproduzido. As dublagens do criador continuam sendo reproduzidas.</string>
     <string name="audio_voice_boost">Realce de voz</string>
+    <string name="audio_prefer_drc">Preferir DRC</string>
+    <string name="audio_prefer_drc_desc">Aproxima o volume dos sons altos e baixos. Somente para vídeos que têm.</string>
+    <string name="audio_prefer_voice_boost">Preferir realce de voz</string>
+    <string name="audio_prefer_voice_boost_desc">Deixa a fala mais alta que a música e os outros sons. Somente para vídeos que têm. Atenção: se o DRC também estiver ativado, o realce de voz será usado no lugar dele.</string>
     <string name="video_ai_upscaled">Ampliado por IA</string>
   <string name="old_home_look">Voltar para a aparência antiga da seção \"Início\"</string>
   <string name="old_channel_look">Voltar para a aparência antiga da seção \"Canal\"</string>
@@ -1334,6 +1345,7 @@
   <string name="color_scheme_dark_blue_oled">Preto / Cinza-escuro (OLED)</string>
   <string name="color_scheme_black">Preto / Vermelho</string>
   <string name="color_scheme_black_monochrome">Preto</string>
+  <string name="color_scheme_graphite">Grafite</string>
   <string name="color_scheme_electric_blue_desc">Azul-marinho e azul-escuro, destaque azul</string>
   <string name="color_scheme_red_desc">Cinza-escuro e vermelho, destaque vermelho</string>
   <string name="color_scheme_dark_grey_desc">Preto e cinza-escuro, destaque vermelho</string>
@@ -1342,6 +1354,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">Cinza-escuro e cinza, destaque cinza</string>
   <string name="color_scheme_black_desc">Preto e vermelho, destaque vermelho</string>
   <string name="color_scheme_black_monochrome_desc">Todo preto, destaque cinza-claro</string>
+  <string name="color_scheme_graphite_desc">Todo cinza-escuro, destaque vermelho</string>
   <string name="color_scheme_dark_grey_oled_desc">Preto e cinza-escuro, destaque vermelho, sem logotipo</string>
   <string name="color_scheme_teal_oled_desc">Preto e azul petróleo, destaque azul petróleo, sem logotipo</string>
   <string name="color_scheme_dark_blue_oled_desc">Preto e cinza-escuro, destaque água-marinha, sem logotipo</string>

@@ -222,6 +222,8 @@
   <string name="msg_live_no_media">%s 没有可用于播放此直播的内容。正在尝试其他客户端…</string>
   <string name="msg_live_head_switch">直播服务器没有响应：%s。正在尝试其他客户端…</string>
   <string name="msg_live_head_wait">直播目前没有发送视频。正在等待…</string>
+  <string name="msg_live_ad_break">直播正在插播广告。正在等待广告结束…</string>
+  <string name="msg_live_ad_break_dash">开启“%s”可在插播广告期间继续播放</string>
   <string name="msg_live_no_rewind">此直播无法回退</string>
   <string name="msg_subtitles_original_for_video">翻译字幕未能加载：%s。此视频显示原始字幕。</string>
   <string name="msg_subtitles_off_for_video">字幕未能加载，因此此视频的字幕已关闭。</string>
@@ -392,6 +394,7 @@
   <string name="msg_too_slow_for_format">连接（%s）对所选画质来说太慢。请选择更低的画质来播放。</string>
   <string name="msg_too_slow_for_minimum">请调低最低分辨率：连接（%1$s）对 %2$s 来说太慢。</string>
   <string name="msg_playing_below_minimum">以 %3$s 播放：连接（%1$s）对 %2$s 来说太慢。</string>
+  <string name="msg_size_beyond_decoder">以 %2$s 播放：此设备无法解码 %1$s。</string>
   <string name="msg_no_webview_sign_in">请登录以完整观看：此设备没有 Android System WebView。</string>
   <string name="msg_no_webview">请安装或启用 Android System WebView：没有它，视频会停止。</string>
   <string name="msg_device_sound_failing">请重启设备：声音出现故障，可能很快会停止。</string>
@@ -662,7 +665,7 @@
   <string name="collaborations_mark">标记</string>
   <string name="collaborations_mark_desc">合作视频以“Collab”标签保留在动态中</string>
   <string name="collaborations_hide">隐藏</string>
-  <string name="collaborations_desc">频道显示为“X and Y”的视频，其中 X 和 Y 都是频道名称。每个名称都会以未登录状态的频道搜索查找一次。仅限英语。</string>
+  <string name="collaborations_desc">频道显示为“X和Y”的视频，其中 X 和 Y 都是频道名称。每个名称都会以未登录状态的频道搜索查找一次。</string>
   <string name="collaboration_mark">Collab</string>
   <string name="collaborators">合作者</string>
   <string name="watch_later">稍后观看</string>
@@ -1048,6 +1051,8 @@
   <string name="client_order">YouTube 客户端顺序</string>
   <string name="client_signed_in">%s（已登录，最适合 Premium 会员）</string>
   <string name="player_client">YouTube 客户端</string>
+  <string name="prefer_dash_live_streams">直播优先使用 DASH</string>
+  <string name="prefer_dash_live_streams_desc">当某个 YouTube 客户端提供 DASH 时，用 DASH 而不是 SABR 播放直播。SABR 无法回退的直播也能回退。提供 DASH 的客户端比 TV 更容易失败。</string>
   <string name="cronet_desc">Cronet是Chromium的网络协议栈。可以降低延迟并提升网络性能，有助于解决缓冲问题。</string>
   <string name="unlock_all_formats">解锁所有视频格式</string>
   <string name="unlock_all_formats_desc">某些设备的固件会错误地将某些格式报告为不受支持，即使这些格式实际上是支持的。\n（例如，1080p智能电视往往会将4k视频报告为不受支持）。</string>
@@ -1063,7 +1068,13 @@
   <string name="sony_frame_drop_fix">丢帧修复 #1</string>
   <string name="sony_frame_drop_fix_desc">修复索尼电视和一些其他设备上的延迟问题。注意：可能存在音频同步问题。</string>
   <string name="audio_language">音频语言</string>
+  <string name="prevent_auto_dubs">阻止自动配音</string>
+  <string name="prevent_auto_dubs_desc">音频语言只有 YouTube 自动配音时，改为播放原始音频。创作者自己的配音仍会播放。</string>
     <string name="audio_voice_boost">人声增强</string>
+    <string name="audio_prefer_drc">首选 DRC</string>
+    <string name="audio_prefer_drc_desc">缩小大声与小声之间的音量差距。仅适用于提供此音轨的视频。</string>
+    <string name="audio_prefer_voice_boost">首选人声增强</string>
+    <string name="audio_prefer_voice_boost_desc">让说话声比音乐和其他声音更大。仅适用于提供此音轨的视频。警告：如果 DRC 也已开启，将使用人声增强，而不是 DRC。</string>
     <string name="video_ai_upscaled">AI 超分</string>
   <string name="old_home_look">旧版首页</string>
   <string name="old_channel_look">旧版频道</string>
@@ -1299,6 +1310,7 @@
   <string name="color_scheme_dark_blue_oled">黑色 / 深灰（OLED）</string>
   <string name="color_scheme_black">黑色 / 红色</string>
   <string name="color_scheme_black_monochrome">黑色</string>
+  <string name="color_scheme_graphite">石墨</string>
   <string name="color_scheme_electric_blue_desc">海军蓝和深蓝，蓝色强调色</string>
   <string name="color_scheme_red_desc">深灰和红色，红色强调色</string>
   <string name="color_scheme_dark_grey_desc">黑色和深灰，红色强调色</string>
@@ -1307,6 +1319,7 @@
   <string name="color_scheme_dark_grey_monochrome_desc">深灰和灰色，灰色强调色</string>
   <string name="color_scheme_black_desc">黑色和红色，红色强调色</string>
   <string name="color_scheme_black_monochrome_desc">全黑，浅灰强调色</string>
+  <string name="color_scheme_graphite_desc">全深灰，红色强调色</string>
   <string name="color_scheme_dark_grey_oled_desc">黑色和深灰，红色强调色，无标志</string>
   <string name="color_scheme_teal_oled_desc">黑色和蓝绿，蓝绿强调色，无标志</string>
   <string name="color_scheme_dark_blue_oled_desc">黑色和深灰，水蓝色强调色，无标志</string>

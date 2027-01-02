@@ -228,6 +228,8 @@
     <string name="msg_live_no_media">%s bu canlı yayımı oynatmaq üçün heç nə tapmadı. Başqa müştəri yoxlanılır…</string>
     <string name="msg_live_head_switch">Canlı yayımın serveri cavab vermədi: %s. Başqa müştəri yoxlanılır…</string>
     <string name="msg_live_head_wait">Canlı yayım hazırda video göndərmir. Gözlənilir…</string>
+    <string name="msg_live_ad_break">Canlı yayımda reklam fasiləsidir. Bitməsi gözlənilir…</string>
+    <string name="msg_live_ad_break_dash">Reklam fasilələrində oxutmanı davam etdirmək üçün \"%s\" seçimini yandırın</string>
     <string name="msg_live_no_rewind">Bu canlı yayımı geri çəkmək olmur</string>
     <string name="msg_subtitles_original_for_video">Tərcümə olunmuş subtitrlər yüklənmədi: %s. Bu video üçün orijinallar göstərilir.</string>
     <string name="msg_subtitles_off_for_video">Subtitrlər yüklənmədi, ona görə də bu video üçün söndürülüb.</string>
@@ -400,6 +402,7 @@
     <string name="msg_too_slow_for_format">Bağlantı (%s) seçilən keyfiyyət üçün çox yavaşdır. Oynatmaq üçün daha aşağısını seçin.</string>
     <string name="msg_too_slow_for_minimum">Minimum görüntü imkanını azaldın: %2$s üçün yavaşdır (%1$s).</string>
     <string name="msg_playing_below_minimum">%3$s ilə oynadılır: bağlantı (%1$s) %2$s üçün çox yavaşdır.</string>
+    <string name="msg_size_beyond_decoder">%2$s ilə oynadılır: bu cihaz %1$s görüntünü dekodlaya bilmir.</string>
     <string name="msg_no_webview_sign_in">Tam baxmaq üçün daxil olun: cihazda Android System WebView yoxdur.</string>
     <string name="msg_no_webview">Android System WebView quraşdırın və ya aktiv edin: onsuz videolar dayanır.</string>
     <string name="msg_device_sound_failing">Cihazı yenidən başladın: səsi pozulur və tezliklə kəsilə bilər.</string>
@@ -673,7 +676,7 @@
     <string name="collaborations_mark">İşarələ</string>
     <string name="collaborations_mark_desc">Əməkdaşlıqlar lentlərdə \"Collab\" etiketi ilə qalır</string>
     <string name="collaborations_hide">Gizlət</string>
-    <string name="collaborations_desc">Kanalı \"X and Y\" kimi göstərilən və X ilə Y-nin hər ikisinin kanal adı olduğu video. Hər ad hesaba daxil olmadan kanal axtarışı ilə bir dəfə yoxlanılır. Yalnız ingiliscə.</string>
+    <string name="collaborations_desc">Kanalı \"X və Y\" kimi göstərilən və X ilə Y-nin hər ikisinin kanal adı olduğu video. Hər ad hesaba daxil olmadan kanal axtarışı ilə bir dəfə yoxlanılır.</string>
     <string name="collaboration_mark">Collab</string>
     <string name="collaborators">Əməkdaşlar</string>
     <string name="watch_later">Sonra izlə</string>
@@ -1085,6 +1088,8 @@
     <string name="client_order">YouTube klientlərinin sırası</string>
     <string name="client_signed_in">%s (hesaba daxil olunub, Premium üçün ən yaxşısı)</string>
     <string name="player_client">YouTube klienti</string>
+    <string name="prefer_dash_live_streams">Canlı yayımlar üçün DASH-a üstünlük ver</string>
+    <string name="prefer_dash_live_streams_desc">YouTube müştərisində varsa, canlı yayımları SABR əvəzinə DASH ilə oxudur. SABR-ın geri çəkə bilmədiyi yayımlar geri çəkilir. DASH olan müştərilər TV-dən daha tez-tez xəta verir.</string>
     <string name="cronet_desc">Cronet Chromium şəbəkə stekidir. Cronet gecikməni azalda və şəbəkə performansını artıra bilər ki, bu da buferləşmə problemlərinin həllinə kömək edir.</string>
     <string name="unlock_all_formats">Bütün video formatlarının kilidini aç</string>
     <string name="unlock_all_formats_desc">Bəzi cihazlarda proqram təminatı səhv olaraq bəzi formatları dəstəklənməyən kimi göstərir, hətta dəstəkləsələr belə.\n(məsələn, 1080p smart televizorlar adətən 4K-nı dəstəklənmədiyini bildirir).</string>
@@ -1100,7 +1105,13 @@
     <string name="sony_frame_drop_fix">Kadr düşməsi düzəlişi #1</string>
     <string name="sony_frame_drop_fix_desc">Sony TV və bəzi digər cihazlarda gecikmələri aradan qaldırır. Qeyd: audio sinxronizasiyasında mümkün problemlər ola bilər.</string>
     <string name="audio_language">Audio dili</string>
+    <string name="prevent_auto_dubs">Avtomatik dublyajın qarşısını al</string>
+    <string name="prevent_auto_dubs_desc">Səs dilində yalnız YouTube-un avtomatik dublyajı olduqda, onun əvəzinə orijinal səs oxudulur. Müəllifin öz dublyajları yenə də oxudulur.</string>
     <string name="audio_voice_boost">Nitq gücləndirmə</string>
+    <string name="audio_prefer_drc">DRC-yə üstünlük ver</string>
+    <string name="audio_prefer_drc_desc">Uca və zəif səslərin səviyyəsini bir-birinə yaxınlaşdırır. Yalnız bu səs olan videolar üçün.</string>
+    <string name="audio_prefer_voice_boost">Nitq gücləndirməyə üstünlük ver</string>
+    <string name="audio_prefer_voice_boost_desc">Nitqi musiqidən və digər səslərdən daha uca edir. Yalnız bu səs olan videolar üçün. Xəbərdarlıq: DRC də aktivdirsə, onun əvəzinə nitq gücləndirmə istifadə olunur.</string>
     <string name="video_ai_upscaled">Sİ ilə böyüdülüb</string>
     <string name="old_home_look">Əsas səhifənin köhnə görünüşü</string>
     <string name="old_channel_look">Kanal səhifəsinin köhnə görünüşü</string>
@@ -1153,6 +1164,7 @@
     <string name="color_scheme_dark_blue_oled">Qara / Tünd boz (OLED)</string>
     <string name="color_scheme_black">Qara / Qırmızı</string>
     <string name="color_scheme_black_monochrome">Qara</string>
+    <string name="color_scheme_graphite">Qrafit</string>
     <string name="color_scheme_electric_blue_desc">Lacivərd və tünd mavi, mavi vurğu</string>
     <string name="color_scheme_red_desc">Tünd boz və qırmızı, qırmızı vurğu</string>
     <string name="color_scheme_dark_grey_desc">Qara və tünd boz, qırmızı vurğu</string>
@@ -1161,6 +1173,7 @@
     <string name="color_scheme_dark_grey_monochrome_desc">Tünd boz və boz, boz vurğu</string>
     <string name="color_scheme_black_desc">Qara və qırmızı, qırmızı vurğu</string>
     <string name="color_scheme_black_monochrome_desc">Tamamilə qara, açıq boz vurğu</string>
+    <string name="color_scheme_graphite_desc">Tamamilə tünd boz, qırmızı vurğu</string>
     <string name="color_scheme_dark_grey_oled_desc">Qara və tünd boz, qırmızı vurğu, loqosuz</string>
     <string name="color_scheme_teal_oled_desc">Qara və firuzəyi, firuzəyi vurğu, loqosuz</string>
     <string name="color_scheme_dark_blue_oled_desc">Qara və tünd boz, akvamarin vurğu, loqosuz</string>
